@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217g" />
+  <link rel="stylesheet" href="./styles.css?v=20261217h" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -44,9 +44,9 @@
   <!-- ==================== PRIMARY TOP NAV ==================== -->
   <nav class="primary-nav" aria-label="Site Pages & Utility Navigation">
     <div class="primary-nav-inner">
-      <button type="button" class="primary-nav-link primary-nav-awards" data-scroll-target="awardsSection">
+      <a class="primary-nav-link primary-nav-awards" href="./awards.html">
         🏆 AWARDS &amp; MEDALS <span class="nav-awards-count" id="navAwardsCount">147</span>
-      </button>
+      </a>
       <span class="nav-star" aria-hidden="true">★</span>
       <button type="button" class="primary-nav-link" data-open-modal="archiveModal">PAST EDITIONS</button>
       <span class="nav-star" aria-hidden="true">★</span>
@@ -110,50 +110,6 @@
     <div id="specialBannerHost"></div>
 
     <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
-
-    <!-- ==================== HALL OF TREMENDOUS PRIZES & MEDALS ==================== -->
-    <section class="awards-section" id="awardsSection" aria-labelledby="awardsHeading">
-      <div class="awards-hero">
-        <div class="awards-hero-left">
-          <span class="awards-kicker">★ OFFICIAL TROPHY VAULT &bull; 100% SELF-CERTIFIED SATIRE ★</span>
-          <h2 class="awards-heading" id="awardsHeading">🏆 HALL OF TREMENDOUS PRIZES, MEDALS &amp; HISTORIC TROPHIES</h2>
-          <p class="awards-subtitle">
-            For 250 glorious years of Vol. 1, No. 1 journalism, prestigious (completely imaginary) academies have struggled to build shelves strong enough to hold our sheer excellence.
-          </p>
-        </div>
-        <div class="awards-stats">
-          <div class="award-stat-box">
-            <span class="award-stat-num" id="awardsTotalStat">147</span>
-            <span class="award-stat-label">TOTAL PRIZES</span>
-          </div>
-          <div class="award-stat-box">
-            <span class="award-stat-num" id="awardsGoldStat">89</span>
-            <span class="award-stat-label">GOLD MEDALS</span>
-          </div>
-          <div class="award-stat-box">
-            <span class="award-stat-num">104%</span>
-            <span class="award-stat-label">UNANIMOUS VOTES</span>
-          </div>
-          <div class="award-stat-box">
-            <span class="award-stat-num">0</span>
-            <span class="award-stat-label">HUMILITY</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="awards-toolbar">
-        <div class="awards-filters" id="awardsFilters" role="tablist" aria-label="Filter prizes by category">
-          <button type="button" class="award-filter-btn active" data-award-filter="all">★ ALL PRIZES</button>
-          <button type="button" class="award-filter-btn" data-award-filter="gold">🥇 GOLD MEDALS</button>
-          <button type="button" class="award-filter-btn" data-award-filter="trophy">🏆 MAJOR TROPHIES</button>
-          <button type="button" class="award-filter-btn" data-award-filter="citation">🎖️ SPECIAL CITATIONS</button>
-          <button type="button" class="award-filter-btn" data-award-filter="historic">📜 HISTORIC (1776–2019)</button>
-        </div>
-        <button type="button" class="btn-primary awards-mint-btn" id="mintAwardBtn">🏆 AWARD US ANOTHER FAKE MEDAL</button>
-      </div>
-
-      <div class="awards-grid" id="awardsGrid" aria-live="polite"></div>
-    </section>
 
     <!-- ==================== INTERACTIVE EXTRAS ==================== -->
     <section class="extras-grid" aria-label="Reader Poll and Headline Generator">
@@ -353,7 +309,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./articles.js?v=20261217g"></script>
-  <script src="./app.js?v=20261217g"></script>
+  <script src="./articles.js?v=20261217h"></script>
+  <script src="./app.js?v=20261217h"></script>
 </body>
 </html>
