@@ -140,7 +140,11 @@
 
   <!-- ==================== ARTICLE READER MODAL ==================== -->
   <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="readerHeadline">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog--reader">
+      <div class="reader-sticky-bar">
+        <span class="reader-sticky-brand">★ THE TREMENDOUS TIMES</span>
+        <button type="button" class="reader-sticky-close" data-close-modal aria-label="Close article">✕ CLOSE</button>
+      </div>
       <div class="modal-header">
         <div>
           <div class="reader-meta-row">
@@ -149,7 +153,6 @@
           </div>
           <h2 class="reader-headline" id="readerHeadline"></h2>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close article">&times;</button>
       </div>
       <div class="modal-body">
         <p class="reader-byline" id="readerByline"></p>
@@ -157,7 +160,10 @@
         <div class="reader-reactions" id="readerReactions"></div>
         <div class="reader-nav">
           <button type="button" class="btn-secondary" id="prevArticleBtn">← PREVIOUS STORY</button>
-          <button type="button" class="btn-secondary" id="shareArticleBtn">SHARE STORY</button>
+          <div class="reader-nav-actions">
+            <button type="button" class="btn-secondary" id="shareArticleBtn">SHARE STORY</button>
+            <button type="button" class="btn-danger" data-close-modal aria-label="Close article">✕ CLOSE</button>
+          </div>
           <button type="button" class="btn-primary" id="nextArticleBtn">NEXT STORY →</button>
         </div>
       </div>
