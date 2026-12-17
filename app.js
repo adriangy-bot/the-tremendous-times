@@ -938,6 +938,21 @@
     });
   }
 
+  // Support deep-linking to a section (?category=...) or modal (?modal=...) from awards.html
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (initialCat && categories.some((c) => c.id === initialCat)) {
+      state.activeCategory = initialCat;
+    }
+    const initialModal = params.get('modal');
+    if (initialModal && ['archiveModal', 'legalModal', 'aboutModal', 'subscribeModal'].includes(initialModal)) {
+      setTimeout(() => openModal(initialModal), 60);
+    }
+  } catch (_) {
+    // Ignore URLSearchParams errors
+  }
+
   // Initial render
   renderDateline();
   renderTicker();

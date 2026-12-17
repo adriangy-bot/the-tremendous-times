@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217h" />
+  <link rel="stylesheet" href="./styles.css?v=20261217k" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -31,14 +31,16 @@
   <!-- ==================== TOP UTILITY NAV ==================== -->
   <nav class="primary-nav" aria-label="Site Pages & Utility Navigation">
     <div class="primary-nav-inner">
-      <a class="primary-nav-link primary-nav-back" href="./index.html">← BACK TO FRONT PAGE</a>
-      <span class="nav-star" aria-hidden="true">★</span>
       <a class="primary-nav-link primary-nav-awards active" href="./awards.html" aria-current="page">
         🏆 AWARDS &amp; MEDALS <span class="nav-awards-count" id="navAwardsCount">147</span>
       </a>
       <span class="nav-star" aria-hidden="true">★</span>
-      <a class="primary-nav-link" href="./index.html?edition=2026-12-16">PAST EDITIONS</a>
-      <a class="primary-nav-link primary-nav-cta" href="./index.html">★ READ TODAY'S NEWS</a>
+      <a class="primary-nav-link" href="./index.html?modal=archiveModal">PAST EDITIONS</a>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <a class="primary-nav-link" href="./index.html?modal=legalModal">VERY LEGAL &amp; VERY COOL</a>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <a class="primary-nav-link" href="./index.html?modal=aboutModal">ABOUT US (WE'RE THE BEST)</a>
+      <a class="primary-nav-link primary-nav-cta" href="./index.html?modal=subscribeModal">★ SUPPORT / DONATE</a>
     </div>
   </nav>
 
@@ -61,6 +63,72 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== CATEGORY SUB-NAV (CONSISTENT ACROSS SITE) ==================== -->
+  <nav class="category-bar" aria-label="News Sections">
+    <div class="category-bar-inner">
+      <a class="category-tab" href="./index.html?category=tremendous-news">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">TREMENDOUS NEWS</span>
+            <span class="category-count">9</span>
+          </span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=perfect-opinions">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">PERFECT OPINIONS</span>
+            <span class="category-count">6</span>
+          </span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=economy">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">ECONOMY</span>
+            <span class="category-count">6</span>
+          </span>
+          <span class="category-tab-sub">DOING GREAT, BELIEVE ME</span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=world-news">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">WORLD NEWS</span>
+            <span class="category-count">9</span>
+          </span>
+          <span class="category-tab-sub">THEY LOVE US</span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=fake-news-corner">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">FAKE NEWS CORNER</span>
+            <span class="category-count">6</span>
+          </span>
+          <span class="category-tab-sub">THAT'S THEM, NOT US</span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=covfefe-watch">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">COVFEFE WATCH</span>
+            <span class="category-count">3</span>
+          </span>
+        </span>
+      </a>
+      <a class="category-tab" href="./index.html?category=weather">
+        <span class="category-tab-text">
+          <span class="category-tab-main">
+            <span class="category-tab-label">WEATHER</span>
+            <span class="category-count">3</span>
+          </span>
+          <span class="category-tab-sub">BEAUTIFUL</span>
+        </span>
+      </a>
+    </div>
+  </nav>
 
   <!-- ==================== MAIN TROPHY HALL ==================== -->
   <main class="main-container">
@@ -169,6 +237,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./awards.js?v=20261217h"></script>
+  <script src="./awards.js?v=20261217k"></script>
 </body>
 </html>
