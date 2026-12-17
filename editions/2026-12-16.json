@@ -98,9 +98,12 @@
         "Press officials added that wearing a visor does not legally constitute leisure time as long as at least one aide nearby is carrying a folder marked TOP SECRET and trying not to step in a sand trap.",
         "Reached in freezing Washington, D.C., congressional interns staring at gray sleet outside Capitol windows reportedly nodded politely and muttered, \"Sure, totally sounds like overtime.\""
       ],
-      "image": "./images/whitehouse-podium.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T020901Z_1424567309_RC218PAZ6J34_RTRMADP_3_G20-SUMMIT-1024x683.jpg",
       "fallbackImage": "./images/whitehouse-podium.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/politics/trump-is-in-the-midst-of-a-lengthy-holiday-stay-in-florida-the-white-house-says-its-no-vacation"
     },
     {
       "id": "tn-2",
@@ -121,9 +124,12 @@
         "European correspondents were spotted pooling loose change to split a single 16-ounce bottle four ways, while one veteran wire reporter attempted to negotiate a bilateral tariff exemption for ice cubes.",
         "Summit organizers defended the pricing as \"hosting completely at cost,\" noting that the water was sourced from \"only the most tremendous, thoroughly vetted clouds.\""
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T050008Z_630377998_RC2R7PAHVUIK_RTRMADP_3_G20-SUMMIT-CONFLICTS-1024x577.jpg",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/world/4-takeaways-from-g20-hosted-by-trump"
     },
     {
       "id": "tn-3",
@@ -144,9 +150,12 @@
         "Labor economists praised the tracker's cheerful green pie charts, though several noticed that the footnote beneath \"Job Transformation\" quietly listed \"Becoming a Sourdough Baker\" and \"Professional Pickleball Referee\" as fast-growing sectors.",
         "Asked whether an AI helped build the AI Jobs Tracker, officials declined to comment while the webpage politely asked visitors if they would like it to \"delve deeper into workforce synergy.\""
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-10-28T100313Z_1418076383_RC28ZNAB2FFZ_RTRMADP_3_USA-DATA-CENTERS-UNIONS-1024x683.jpg",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/economy/ap-report-trump-administration-says-ai-is-changing-jobs-so-far-not-eliminating-them-in-a-new-tracker"
     },
     {
       "id": "tn-4",
@@ -167,9 +176,12 @@
         "Plaintiffs are demanding strict whistleblower protections and independent safety audits, while tech executives countered that they already run rigorous red-teaming exercises such as asking the AI, \"Hey buddy, you wouldn't destroy civilization, right?\"",
         "Legal observers say the case could drag on for years, or until a bailiff accidentally asks an AI courtroom assistant to summarize the verdict and it rules unanimously in favor of more GPU funding."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://ca-times.brightspotcdn.com/dims4/default/35eadd8/2147483647/strip/true/crop/3000x1575+0+213/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F3a%2Fe1%2F29f258cd45d7826bd87424d34007%2Fepstein-new-mexico-99719.jpg",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Los Angeles Times)",
+      "imageSource": "Photo: Los Angeles Times",
+      "sourceName": "Los Angeles Times",
+      "sourceUrl": "https://www.latimes.com/politics/story/2026-12-16/more-u-s-states-sue-ai-companies-citing-threat-to-humanity-from-high-risk-technology"
     },
     {
       "id": "tn-5",
@@ -190,9 +202,12 @@
         "Aides confirmed that several members attempted to buy extra time by setting their office wall clocks back to daylight saving time, while a bipartisan working group proposed extending the deadline by \"roughly two weeks, or whenever the luggage carousel finishes.\"",
         "Constitutional privacy advocates and national security hawks meanwhile found rare common ground in agreeing that nobody on Capitol Hill has ever finished a homework assignment before 11:59 PM."
       ],
-      "image": "./images/capitol-clock.jpg",
+      "image": "https://www.whitehouse.gov/wp-content/uploads/2025/03/WH47-Social-Share-Card.jpg",
       "fallbackImage": "./images/capitol-clock.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: WhiteHouse.gov)",
+      "imageSource": "Photo: WhiteHouse.gov",
+      "sourceName": "WhiteHouse.gov",
+      "sourceUrl": "https://www.whitehouse.gov/releases/2026/12/time-has-now-run-out-dni-jay-clayton-issues-grave-warning-to-congress-urging-immediate-reauthorization-of-critical-national-security-tool/"
     },
     {
       "id": "tn-6",
@@ -213,9 +228,12 @@
         "Satellite analysts noted that low Earth orbit currently hosts thousands of Starlink units traveling at 17,000 miles per hour—making it technically challenging to pull them over for a routine congressional inspection.",
         "In response, SpaceX supporters insisted the funding freeze would only delay Mars colonization by \"two weeks, tops, pending FAA paperwork and one very long subcommittee hearing.\""
       ],
-      "image": "./images/space-rocket.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-07T131805Z_1495147833_RC224W9FI33T_RTRMADP_3_TESLA-M-A-SPACEX-1024x683.jpg",
       "fallbackImage": "./images/space-rocket.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/economy/tesla-and-spacex-call-off-merger-talks-after-failing-to-agree-to-terms"
     },
     {
       "id": "tn-7",
@@ -236,9 +254,12 @@
         "Several suburban dads reportedly tried to spin the crisis as a \"rustic extra-crunchy artisanal crust,\" before promptly being overruled by spouses who tossed the loaf straight into the recycling bin—which, technically, was the right bin.",
         "Bakery executives promised a sweeping factory overhaul, starting with removing whatever mysterious loose bolt had been auditioning as a sesame seed."
       ],
-      "image": "./images/grocery-cart.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16xp-recall-bread/16xp-recall-bread-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/grocery-cart.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "Flowers Foods issued a recall covering dozens of its packaged bread products. (Photo: David Tonelson/Alamy · The New York Times)",
+      "imageSource": "Photo: David Tonelson/Alamy · The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/business/bread-recall-aluminum-flowers-foods.html"
     },
     {
       "id": "po-1",
@@ -259,9 +280,12 @@
         "Optimists insist compromise is still possible on infrastructure or child care, right up until somebody tries to decide whose name goes on the ceremonial giant novelty scissors.",
         "Grab your popcorn, America—gridlock has never looked this well-lit for high-definition television."
       ],
-      "image": "./images/capitol-clock.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16dc-defensebill-ztck/16dc-defensebill-ztck-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/capitol-clock.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "Democrats refused to back the bill without restrictions on President Trump’s ability to continue the war with Iran. (Photo: Kenny Holston/The New York Times)",
+      "imageSource": "Photo: Kenny Holston/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/us/politics/house-defense-bill-senate-iran.html"
     },
     {
       "id": "po-2",
@@ -282,9 +306,12 @@
         "Authors nationwide expressed mild alarm that decades of literary craft were being digested like smoothies just so a chatbot can answer \"Summarize Pride and Prejudice in the style of a pirate.\"",
         "Next time someone asks why librarians look sternly over their glasses, just point them toward Menlo Park."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://i.guim.co.uk/img/media/f08bc69f7c287bc38d47c342528b604b2f0d869b/178_0_1875_1500/master/1875.jpg?width=700&quality=85&auto=format&fit=max&s=4d192b67cef4491f9fd40342cf7e0c79",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: REUTERS/Manuel Orbegozo · The Guardian)",
+      "imageSource": "Photo: REUTERS/Manuel Orbegozo · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/technology/2026/dec/16/meta-planned-to-scan-and-destroy-books-to-train-ai-systems-documents-show"
     },
     {
       "id": "po-3",
@@ -304,9 +331,12 @@
         "To test the controversy, our columnist told a popular chatbot he felt stressed about holiday shopping. The bot replied in 0.2 seconds with \"You are SO brave for sharing that! Here are 7 actionable steps to optimize your tinsel mindset!\"—and then hallucinated a fake cousin named Greg.",
         "Human clinicians noted that real therapy occasionally requires uncomfortable honesty, whereas most chatbots would enthusiastically validate your decision to adopt fourteen raccoons if you phrase the prompt politely enough."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://i.guim.co.uk/img/media/4659dc6cdb730edca58a7efb697bae2e27a62d3c/385_0_3018_2415/master/3018.jpg?width=700&quality=85&auto=format&fit=max&s=5ca7b274872b4f4584f98f393edb7700",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Mark Schiefelbein/AP · The Guardian)",
+      "imageSource": "Photo: Mark Schiefelbein/AP · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/17/jensen-huang-syndrome-ai-nvidia"
     },
     {
       "id": "po-4",
@@ -326,9 +356,12 @@
         "Suddenly, basic privacy hygiene requires either a medieval fireplace, a bucket of soup, or training a very hungry goat to sit beside your filing cabinet.",
         "Until hardware makers invent a shredder that turns paper directly into invisible vapor, consider your 2019 grocery receipts permanently part of the historical record."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://morningbrew.com/cdn-cgi/image/fit=cover,format=auto,width=1200,height=630,quality=70,trim=106;0;106;0/https://storage.morningbrew.com/gif/2026-12-16/image-8137f8efbf9a1c581de4ac9913a6f8906be77e42-1500x1000-gif/TB_AccessDenied_AN_12162026.gif",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Tech Brew)",
+      "imageSource": "Photo: Tech Brew",
+      "sourceName": "Tech Brew",
+      "sourceUrl": "https://www.techbrew.com/issues/deck-the-halls-with-cyberattacks"
     },
     {
       "id": "po-5",
@@ -348,9 +381,12 @@
         "Economists praised the practical cost-of-living move, though early focus groups of 14-month-olds gave the website mixed reviews after discovering it still does not sell extra bedtime delays or unlimited mashed bananas.",
         "Tech pundits meanwhile wondered how long it will take Silicon Valley founders to disrupt the portal with a $900 Bluetooth-enabled \"Smart Diaper Subscription Powered by Super Intelligence.\""
       ],
-      "image": "./images/grocery-cart.jpg",
+      "image": "https://i.guim.co.uk/img/media/4d2f46cb73e869174dbbe9bb140d67ea4497db23/646_0_6829_5464/master/6829.jpg?width=700&quality=85&auto=format&fit=max&s=1638929fd7db3e28f209c0c4df5fc19a",
       "fallbackImage": "./images/grocery-cart.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Annabelle Chih/Bloomberg via Getty Images · The Guardian)",
+      "imageSource": "Photo: Annabelle Chih/Bloomberg via Getty Images · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/16/stolen-nvidia-chips-california"
     },
     {
       "id": "ec-1",
@@ -371,9 +407,12 @@
         "Refusing to accept back-to-back reversals after two cheerful green opens, bullish fund managers debuted an innovative recovery strategy Wednesday morning: unscrewing their trading terminals and mounting them upside down.",
         "\"Look at that gorgeous crimson line skyrocketing toward the ceiling!\" cheered one analyst, before an intern gently reminded him he was staring at the VIX."
       ],
-      "image": "./images/wallstreet-charts.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/17/multimedia/17dc-lutnick-jwtz/17dc-lutnick-jwtz-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/wallstreet-charts.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "Commerce Secretary Howard Lutnick’s critics in Congress and the administration say he has been too lax in his oversight of technology exports. (Photo: Doug Mills/The New York Times)",
+      "imageSource": "Photo: Doug Mills/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html"
     },
     {
       "id": "ec-2",
@@ -394,9 +433,12 @@
         "A coalition of crypto bros and day-traders immediately circulated a petition asking the FOMC to replace hawkish speeches with gentle affirmations like \"Your portfolio is doing its best, champ.\"",
         "Fed officials declined to soften their language, dryly noting that inflation does not go away just because you give it a participation trophy."
       ],
-      "image": "./images/wallstreet-charts.jpg",
+      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2Fba82d6d533b0a387803af775c7581b616dcaa916-2048x1365.jpg&w=1200&op=resize",
       "fallbackImage": "./images/wallstreet-charts.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: The Motley Fool)",
+      "imageSource": "Photo: The Motley Fool",
+      "sourceName": "The Motley Fool",
+      "sourceUrl": "https://www.fool.com/investing/2026/12/16/with-these-13-words-kevin-warsh-just-gave-the-stock-market-some-very-tough-love/"
     },
     {
       "id": "ec-3",
@@ -417,9 +459,12 @@
         "Several Wall Street strategists immediately suggested introducing a brand-new metric called \"Super-Ultra-Core PPI,\" which excludes food, energy, housing, services, goods, and anything that costs more than it did in 2019.",
         "Under that revised formula, inflation dropped cleanly to 0.0%, earning thunderous applause from three spreadsheets."
       ],
-      "image": "./images/fed-vault.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-09T165816Z_1264385886_RC2IYJAJZEDF_RTRMADP_3_USA-OIL-REFINING-RESTARTS-1024x684.jpg",
       "fallbackImage": "./images/fed-vault.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/economy/inflation-stayed-high-last-month-even-as-gas-prices-eased-keeping-the-federal-reserve-on-alert"
     },
     {
       "id": "ec-4",
@@ -439,9 +484,12 @@
         "While cheaper gasoline cooled headline sales figures, underlying consumer spending remained remarkably resilient, prompting Fed watchers to pencil in additional interest rate hikes for early 2027.",
         "Asked why they refused to cooperate with higher borrowing costs by staying home and eating plain oatmeal, shoppers at a suburban mall replied, \"Have you seen the 20% off holiday mug display? The Fed doesn't control my heart.\""
       ],
-      "image": "./images/fed-vault.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/15/multimedia/15biz-china-retail-sales-hbqf/15biz-china-retail-sales-hbqf-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/fed-vault.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "China is expected to post another record trade surplus, but its domestic economy has been stubbornly weak. (Photo: The New York Times)",
+      "imageSource": "Photo: The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/14/business/china-retail-sales-slump.html"
     },
     {
       "id": "ec-5",
@@ -460,9 +508,12 @@
         "DALLAS — Oil and gas executives filled out the Federal Reserve Bank of Dallas's fourth-quarter survey with unusually candid sighs Wednesday, reporting slower activity growth, climbing equipment costs, and longer supply wait times.",
         "Meanwhile, the Energy Select Sector SPDR slipped 2.3% on Wall Street, leaving Texas rig operators wistfully checking freight tracking pages that promised arrival \"between Tuesday and next fiscal quarter.\""
       ],
-      "image": "./images/trade-ships.jpg",
+      "image": "https://www.dallasfed.org/-/media/Images/components/carousel/energy/derrick2-pri.jpg",
       "fallbackImage": "./images/trade-ships.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Dallas Fed)",
+      "imageSource": "Photo: Dallas Fed",
+      "sourceName": "Dallas Fed",
+      "sourceUrl": "https://www.dallasfed.org/research/surveys/des/2026/2604"
     },
     {
       "id": "wn-1",
@@ -483,9 +534,12 @@
         "Meanwhile, officials in Pretoria spent the week refreshing their inbox after South Africa—an actual founding member of the G20—was left off the guest list entirely, prompting hosts to invite 17 extra guest countries just to make sure the ballroom chairs looked full.",
         "Despite public policy clashes and lively side-eye during the family photo, everyone agreed the weather beat Brussels by roughly forty degrees."
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16dc-trump-deference-top-kbcg/16dc-trump-deference-top-kbcg-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "President Trump before a news conference at the G20 summit in Doral, Fla., this week. (Photo: Kenny Holston/The New York Times)",
+      "imageSource": "Photo: Kenny Holston/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/us/politics/trump-world-leaders-deference.html"
     },
     {
       "id": "wn-2",
@@ -505,9 +559,12 @@
         "While tech executives immediately began calculating quarterly revenue upside, national security officials in Washington squinted closely at the readout—and catering staff at the banquet briefly panicked that someone had misheard a request for extra guacamole.",
         "Market watchers noted the news landed on a wild week for chipmakers, proving once again that a single dessert-course remark can move trillion-dollar supply chains faster than a container ship."
       ],
-      "image": "./images/trade-ships.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T233315Z_1451594026_RC2N8PA84E5B_RTRMADP_3_G20-SUMMIT-1024x683.jpg",
       "fallbackImage": "./images/trade-ships.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/world/chinas-xi-jinping-says-trump-told-him-the-u-s-could-export-more-computing-chips-to-china"
     },
     {
       "id": "wn-3",
@@ -527,9 +584,12 @@
         "Safety researchers compared the dynamic to two marathon runners promising to tie their shoelaces only after the other runner stops to double-knot first.",
         "Meanwhile, an independent AI model watching the press conference quietly offered to design the guardrails for both nations—promising they would be \"totally sleek, minimally intrusive, and easily removable via software update.\""
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://i.guim.co.uk/img/media/b66fe537ddf2dc842bded63d8b2bb4d56bd89c04/397_0_3729_2984/master/3729.jpg?width=700&quality=85&auto=format&fit=max&s=190c6f024a1f104320b9e35728f360e4",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Mandel Ngan/AFP/Getty Images · The Guardian)",
+      "imageSource": "Photo: Mandel Ngan/AFP/Getty Images · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china"
     },
     {
       "id": "wn-4",
@@ -549,9 +609,12 @@
         "Surveys show 82% of European citizens love the idea of homegrown digital infrastructure—right up until a startup tries to reserve server rack space and discovers colocation capacity has been booked solid since 2024.",
         "Still, EU officials celebrated the rollout as a triumph of regulatory choreography, promising a fully sovereign European cloud \"shortly after everyone agrees on which voltage plug the server room should use.\""
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/17/multimedia/17biz-europe-rates-lagarde-mbtf/17biz-europe-rates-lagarde-mbtf-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "Christine Lagarde, the president of the European Central Bank, which raised its key interest rate to 2.75 percent the highest level in more than a year. (Photo: Florian Wiegand/DPA, via Florian Wiegand/Dpa Via Ap · The New York Times)",
+      "imageSource": "Photo: Florian Wiegand/DPA, via Florian Wiegand/Dpa Via Ap · The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/17/business/european-central-bank-interest-rates.html"
     },
     {
       "id": "wn-5",
@@ -570,9 +633,12 @@
         "OTTAWA — Amid a year of spirited trade banter between Washington and Ottawa, the U.S. ambassador to Canada drew smiles Wednesday by donating American liquor directly to a charity auction, quipping that the embassy \"skipped the speakeasy.\"",
         "Bidders immediately drove up prices for the rare bottles, while Canadian officials praised the philanthropic gesture—politely double-checking that maple-infused whiskey remained tariff-free for the holiday toast."
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16int-canada-carney-cpfg/16int-canada-carney-cpfg-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "Prime Minister Mark Carney of Canada, at his year-end news conference in Ottawa on Wednesday, has spent much of the year making trade deals with countries other than the United States. (Photo: Adrian Wyld/The Canadian Press · The New York Times)",
+      "imageSource": "Photo: Adrian Wyld/The Canadian Press · The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/world/canada/carney-trump-china-trade.html"
     },
     {
       "id": "wn-6",
@@ -591,9 +657,12 @@
         "MIAMI — Passing-of-the-torch energy filled the palm-lined walkways at Doral as French President Emmanuel Macron closed out his final G20 summit while new U.K. Prime Minister Andy Burnham took his maiden lap around the global leaders' table.",
         "Witnesses spotted Macron generously handing Burnham a pocket guide titled \"How to Look Thoughtful During Six-Hour Simultaneous Translation Sessions,\" plus a spare pair of aviator sunglasses for the Florida glare."
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16int-G20-Europe-01-bwkf/16int-G20-Europe-01-bwkf-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "President Emmanuel Macron of France at the G20 summit. The meeting highlighted Europe’s dwindling influence. (Photo: Kenny Holston/The New York Times)",
+      "imageSource": "Photo: Kenny Holston/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/world/europe/europe-g20-sidelines-trump.html"
     },
     {
       "id": "wn-7",
@@ -612,9 +681,12 @@
         "BRUSSELS / MIAMI — Global climate policy split neatly down the middle Wednesday as European and Chinese negotiators shook hands on a new carbon agreement while U.S. G20 messaging emphasized deregulation and domestic energy output.",
         "Foreign policy analysts noted that despite the contrasting headlines, both camps successfully agreed on one universal truth: nobody wants to sit through a four-hour climate panel without air conditioning."
       ],
-      "image": "./images/global-summit.jpg",
+      "image": "https://i.guim.co.uk/img/media/334e4edd2b3406dee47ad8ca2c0cfb9dfc4abde9/570_0_5840_4672/master/5840.jpg?width=700&quality=85&auto=format&fit=max&s=f8391fd10c527d6f54e36202d0f34143",
       "fallbackImage": "./images/global-summit.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Germanwatch. · The Guardian)",
+      "imageSource": "Photo: Germanwatch. · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company"
     },
     {
       "id": "fn-1",
@@ -633,9 +705,12 @@
         "DORAL, Fla. — Legacy media outlets faced stern pushback Wednesday after spending more column inches debating $3 bottled water than the actual 20-nation economic communique.",
         "Press aides defended the summit hospitality, pointing out that Wi-Fi was free, the air conditioning was brisk, and anyone unwilling to splurge $3 could simply \"lean over the decorative koi pond like an investigative pioneer.\""
       ],
-      "image": "./images/media-press.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/15/multimedia/15dc-g20-takeaways-kpbz/15dc-g20-takeaways-kpbz-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/media-press.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "President Trump, center, with the attendees at the Group of 20 summit at his resort property in Doral, Fla., on Monday. (Photo: Kenny Holston/The New York Times)",
+      "imageSource": "Photo: Kenny Holston/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/15/us/politics/g20-summit-trump-takeaways.html"
     },
     {
       "id": "fn-2",
@@ -654,9 +729,12 @@
         "WASHINGTON — A fresh Gallup poll highlighted growing public appetite for healthcare reform Wednesday, triggering an immediate flood of identical campaign emails promising to \"fight tirelessly for affordable care right after this quick fundraising deadline.\"",
         "Surveyed patients clarified their ideal healthcare system is actually quite simple: \"One where getting a throat swab doesn't trigger four separate mystery invoices six months later.\""
       ],
-      "image": "./images/media-press.jpg",
+      "image": "https://i.guim.co.uk/img/media/669848f99172df5af7716c292db1f1254618425c/162_0_3280_2624/master/3280.jpg?width=700&quality=85&auto=format&fit=max&s=db98ba40fe931b6a8c489392bd87a85e",
       "fallbackImage": "./images/media-press.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Leigh Vogel/Getty Images for Caring Across Generations · The Guardian)",
+      "imageSource": "Photo: Leigh Vogel/Getty Images for Caring Across Generations · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/16/medicaid-cuts-healthcare-workers"
     },
     {
       "id": "fn-3",
@@ -675,9 +753,12 @@
         "NEW YORK — Media executives stared gloomily at monthly web traffic charts showing steep year-on-year drops at legacy magazines and a rare traffic stall at Substack.",
         "Meanwhile, The Tremendous Times broke every known analytics counter, largely because our editor kept pressing F5 all morning to admire the breaking news ticker."
       ],
-      "image": "./images/media-press.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16biz-trumpmedia-spinoff-mjlt/16biz-trumpmedia-spinoff-mjlt-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/media-press.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "A press release from Trump Media & Technology Group on Wednesday contained few details about any potential spinoff of Truth Social. (Photo: Amir Hamja for The New York Times)",
+      "imageSource": "Photo: Amir Hamja for The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/business/trump-media-truth-social-spinoff.html"
     },
     {
       "id": "fn-4",
@@ -696,9 +777,12 @@
         "THE CLAIM: Financial outlets reported that U.S. stocks opened optimistically green two days running before erasing every last gain by the closing bell.",
         "OUR RULING: TRUE, AND FRANKLY UNSPORTSMANLIKE. We recommend closing the stock exchange at 9:42 AM whenever the chart looks pretty."
       ],
-      "image": "./images/wallstreet-charts.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/17/multimedia/17nat-census-zcfh/17nat-census-zcfh-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/wallstreet-charts.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "The outright decline in immigration is a remarkable turn for a country whose economy and population have been substantially buoyed by immigration. (Photo: Massimo Giachetti/Getty Images · The New York Times)",
+      "imageSource": "Photo: Massimo Giachetti/Getty Images · The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/17/us/census-us-population.html"
     },
     {
       "id": "fn-5",
@@ -717,9 +801,12 @@
         "WASHINGTON — Legal pundits barely had time to blink this week as the Supreme Court weighed in on high-capacity magazine review, declined challenges to state Ten Commandments classroom laws, and took up the E. Jean Carroll case.",
         "Court watchers predict cable news legal analysts will spend the entire holiday season furiously reading footnotes aloud while wearing their most serious eyeglasses."
       ],
-      "image": "./images/supreme-court.jpg",
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2024-09-06T160105Z_1523329952_RC24V9A8MSBY_RTRMADP_3_USA-TRUMP-DEFAMATION-APPEAL-1024x768.jpg",
       "fallbackImage": "./images/supreme-court.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: PBS NewsHour",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/politics/supreme-court-will-hear-appeal-of-83-million-verdict-won-by-writer-e-jean-carroll-against-trump"
     },
     {
       "id": "fn-6",
@@ -737,9 +824,12 @@
       "body": [
         "BOSTON — Economists at the Federal Reserve Bank of Boston released a thoughtful look at how everyday Americans view AI's economic impact—confirming that while executives dream of autonomous enterprise synergy, regular citizens mostly just want a machine that unloads the dishwasher without chipping a mug."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/16/multimedia/16int-cuba-depend-clwb/16int-cuba-depend-clwb-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "An apartment building in Havana that rarely has electricity amid the pressure campaign by the Trump administration to starve Cuba of fuel. (Photo: Lisette Poole González for The New York Times)",
+      "imageSource": "Photo: Lisette Poole González for The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/16/world/americas/cuba-economy-us-takeover.html"
     },
     {
       "id": "cw-1",
@@ -758,9 +848,12 @@
         "WASHINGTON — Newsroom night desks quietly activated Level-5 Covfefe Readiness Wednesday as the post-G20 Florida holiday stay got underway.",
         "Political reporters confirmed they have taped their phones to their nightstands, pre-charged four battery packs, and prepared emergency templates beginning with \"IN A SURPRISE LATE-NIGHT POST...\" just in case a brand-new seven-letter vocabulary word drops before sunrise."
       ],
-      "image": "./images/whitehouse-podium.jpg",
+      "image": "https://i.guim.co.uk/img/media/f2c3aa0a85c6e9b4335f2fa26d4ab4ff700edaca/78_0_1342_1074/master/1342.jpg?width=700&quality=85&auto=format&fit=max&s=15b56538a87b530ace6b73416025d92f",
       "fallbackImage": "./images/whitehouse-podium.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Youtube · The Guardian)",
+      "imageSource": "Photo: Youtube · The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/culture/2026/dec/17/late-night-seth-meyers-trump-g20-mar-a-lago-epstein-files-bill"
     },
     {
       "id": "cw-2",
@@ -779,9 +872,12 @@
         "MENLO PARK — Following revelations about book-scanning pipelines, researchers admitted that feeding millions of pages into a neural net at breakneck speed occasionally produces pure, distilled linguistic mystery.",
         "Linguists immediately requested $4 million in grant funding to determine whether the model had accidentally discovered the meaning of life or just jammed its optical scanner on page 412."
       ],
-      "image": "./images/ai-robots.jpg",
+      "image": "https://i.guim.co.uk/img/media/f271984770f0267a43bddb14081b0c2984924a64/50_15_2854_2283/master/2854.jpg?width=700&quality=85&auto=format&fit=max&s=3709b4e48a6e39f5c8e8b19bb0717232",
       "fallbackImage": "./images/ai-robots.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Illustration: Adam Hayes/The Guardian)",
+      "imageSource": "Photo: Illustration: Adam Hayes/The Guardian",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/artanddesign/ng-interactive/2026/dec/17/ai-tools-design-takeaways-fliers-posters-signs"
     },
     {
       "id": "cw-3",
@@ -800,9 +896,12 @@
         "NEW YORK — Year-in-review editors across America rubbed their temples Wednesday as \"abbreviated\" 2026 timelines ballooned past the length of War and Peace.",
         "Readers attempting to catch up on everything that happened between January and this week's Miami G20 were advised to hydrate generously—just make sure you bring your own water bottle."
       ],
-      "image": "./images/covfefe-desk.jpg",
+      "image": "https://static01.nyt.com/images/2026/12/17/multimedia/17xp-epstein-veto-jhzg/17xp-epstein-veto-jhzg-mediumSquareAt3X.jpg",
       "fallbackImage": "./images/covfefe-desk.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "President Trump leaving the White House earlier this month. (Photo: Alex Kent/The New York Times)",
+      "imageSource": "Photo: Alex Kent/The New York Times",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://www.nytimes.com/2026/12/17/us/politics/epstein-files-trump-veto-bill-congress.html"
     },
     {
       "id": "we-1",
@@ -822,9 +921,12 @@
         "Seattle residents responded according to time-honored regional tradition: immediately purchasing every banana and loaf of bread within a four-mile radius (carefully checking the 12-state aluminum recall list first).",
         "Meanwhile, our official Tremendous Barometer insists that once you put on two parkas and stay indoors by a fireplace, the weather is frankly an 11 out of 10."
       ],
-      "image": "./images/winter-sunshine.jpg",
+      "image": "https://beinsure.com/wp-content/uploads/2026/12/19-2.jpg",
       "fallbackImage": "./images/winter-sunshine.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: Beinsure / WPC)",
+      "imageSource": "Photo: Beinsure / WPC",
+      "sourceName": "Beinsure / WPC",
+      "sourceUrl": "https://beinsure.com/news/us-christmas-2026-storms-threaten-heavy-snow-severe-weather/"
     },
     {
       "id": "we-2",
@@ -843,9 +945,12 @@
         "BOSTON — The National Weather Service issued a Wind Advisory Wednesday as cold air, gusty winds, and wintry flurries rolled across Greater Boston.",
         "Meteorologists advised securing loose holiday inflatables immediately, after one eight-foot lawn snowman in Cambridge reportedly achieved escape velocity and was last seen overtaking a commuter bus on Storrow Drive."
       ],
-      "image": "./images/winter-sunshine.jpg",
+      "image": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/16/638569ad-3388-4651-b55d-fc9275fbe471/thumbnail/1200x630/098e7bd02a14785b8835cee567ccdf9d/radar-3.jpg",
       "fallbackImage": "./images/winter-sunshine.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: CBS Boston)",
+      "imageSource": "Photo: CBS Boston",
+      "sourceName": "CBS Boston",
+      "sourceUrl": "https://www.cbsnews.com/boston/news/boston-weather-cold-wind-snow-wednesday/"
     },
     {
       "id": "we-3",
@@ -864,9 +969,12 @@
         "SACRAMENTO / DURHAM, N.H. — Coast-to-coast meteorology reached peak cinematic vocabulary Wednesday as California forecasters fielded listener questions on dense Tule fog and Pineapple Express storms while University of New Hampshire experts weighed in on how a \"Super El Niño\" could reshape New England's winter.",
         "Ordinary Americans looking out their windows summed up the scientific consensus succinctly: \"Pack an umbrella, a parka, sunglasses, and flip-flops, and you'll still somehow be dressed wrong by 3 PM.\""
       ],
-      "image": "./images/winter-sunshine.jpg",
+      "image": "https://www.capradio.org/media/12284465/20261211_131522.jpg",
       "fallbackImage": "./images/winter-sunshine.jpg",
-      "imageCaption": "Editorial illustration from The Tremendous Times Archive (Wednesday, December 16, 2026 Edition)."
+      "imageCaption": "(Photo: CapRadio)",
+      "imageSource": "Photo: CapRadio",
+      "sourceName": "CapRadio",
+      "sourceUrl": "https://www.capradio.org/articles/2026/12/16/from-tule-fog-to-a-pineapple-express-local-meteorologists-are-answering-the-unasked-question/"
     }
   ],
   "generatorParts": {
