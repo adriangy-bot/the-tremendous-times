@@ -56,6 +56,7 @@ Environment Variables (Optional):
 const DRY_RUN = args.has('--dry-run');
 const OFFLINE = args.has('--offline');
 const providerArg = [...args].find((a) => a.startsWith('--provider='))?.split('=')[1] || 'auto';
+const IMAGE_MODE = [...args].find((a) => a.startsWith('--images='))?.split('=')[1] || 'real';
 
 // ============================================================================
 // Curated Bespoke AI Editorial Illustration Library (24 Unique 16:9 Artworks)
@@ -567,6 +568,7 @@ function isSuitableForSatire(title) {
 
 async function collectHeadlinesByCategory() {
   const usedTitles = new Set();
+  const usedPhotoUrls = new Set();
   const result = {};
   let liveFetchedCount = 0;
 
@@ -578,11 +580,16 @@ async function collectHeadlinesByCategory() {
         try {
           const items = await fetchFeed(feedEntry);
           pool.push(...items);
-          if (pool.length >= cat.count * 4) break;
+          const ready = IMAGE_MODE === 'real' ? pool.filter((i) => i.imageUrl).length : pool.length;
+          if (ready >= cat.count * 3) break;
         } catch (err) {
           console.warn(`  [warn] Feed failed (${feedEntry.url || feedEntry}): ${err.message}`);
         }
       }
+    }
+
+    if (IMAGE_MODE === 'real') {
+      pool.sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl)));
     }
 
     const chosen = [];
@@ -590,7 +597,9 @@ async function collectHeadlinesByCategory() {
       if (!isSuitableForSatire(item.title)) continue;
       const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       if (!key || usedTitles.has(key)) continue;
+      if (IMAGE_MODE === 'real' && item.imageUrl && usedPhotoUrls.has(item.imageUrl)) continue;
       usedTitles.add(key);
+      if (item.imageUrl) usedPhotoUrls.add(item.imageUrl);
       chosen.push(item);
       liveFetchedCount++;
       if (chosen.length >= cat.count) break;
@@ -884,6 +893,40 @@ function estimateReadTime(paragraphs) {
   return `${mins} MIN READ`;
 }
 
+function buildPhotoAttribution(item, aiImg) {
+  const useReal = IMAGE_MODE === 'real' && Boolean(item.imageUrl);
+  if (!useReal) {
+    return {
+      image: aiImg.path,
+      fallbackImage: aiImg.path,
+      imageSource: 'AI Editorial Illustration · The Tremendous Times',
+      imageCaption: aiImg.caption,
+      sourceName: item.source || 'U.S. News Wire',
+      sourceUrl: item.link || ''
+    };
+  }
+
+  const rawCredit = (item.imageCredit || '').replace(/^Photograph:\s*/i, '').trim();
+  const publisher = item.source || 'News Wire';
+  const imageSource = rawCredit
+    ? rawCredit.toLowerCase().includes(publisher.toLowerCase())
+      ? `Photo: ${rawCredit}`
+      : `Photo: ${rawCredit} · ${publisher}`
+    : `Photo: ${publisher}`;
+
+  const desc = item.imageDesc && item.imageDesc.length > 18 ? `${item.imageDesc} ` : '';
+  const imageCaption = `${desc}(${imageSource})`.trim();
+
+  return {
+    image: item.imageUrl,
+    fallbackImage: aiImg.path,
+    imageSource,
+    imageCaption,
+    sourceName: publisher,
+    sourceUrl: item.link || ''
+  };
+}
+
 function buildLongFormBuiltin(cat, items, todayShort) {
   const profile = BUILTIN_PROFILES[cat.id] || BUILTIN_PROFILES['tremendous-news'];
   const usedInCategory = new Set();
@@ -900,6 +943,7 @@ function buildLongFormBuiltin(cat, items, todayShort) {
     const expert = EXPERT_VOICES[(idx * 2 + cat.prefix.charCodeAt(0)) % EXPERT_VOICES.length];
 
     const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
+    const photo = buildPhotoAttribution(item, aiImg);
     const cleanTitle = cleanWireTitle(item.title);
     const lowerTopic = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
@@ -944,9 +988,12 @@ function buildLongFormBuiltin(cat, items, todayShort) {
       date: todayShort,
       byline,
       readTime: estimateReadTime(body),
-      image: aiImg.path,
-      fallbackImage: aiImg.path,
-      imageCaption: aiImg.caption,
+      image: photo.image,
+      fallbackImage: photo.fallbackImage,
+      imageSource: photo.imageSource,
+      imageCaption: photo.imageCaption,
+      sourceName: photo.sourceName,
+      sourceUrl: photo.sourceUrl,
       newsPeg: `${item.source} (${todayShort}): ${item.title}`,
       headline,
       subheading,
@@ -979,7 +1026,6 @@ Return ONLY valid JSON: an array of exactly ${items.length} objects matching thi
     "byline": "Funny satirical reporter name and beat",
     "headline": "PUNCHY ALL-CAPS SATIRICAL HEADLINE",
     "subheading": "PUNCHY ALL-CAPS MID-ARTICLE SUBHEADING",
-    "imageCaption": "Witty 1-sentence satirical AI editorial illustration caption matching the story",
     "excerpt": "2-sentence witty newspaper summary excerpt for the front-page card",
     "quote": "\"Funny exaggerated pull quote in quotes\"",
     "facts": ["Funny stat #1", "Funny stat #2", "Funny stat #3"],
@@ -1069,7 +1115,8 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
     const usedInCategory = new Set();
     return aiRows.map((row, idx) => {
       const item = items[idx];
-      const aiImg = pickAiIllustration(cat.id, `${item.title} ${row.headline || ''}`, usedInCategory);
+      const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
+      const photo = buildPhotoAttribution(item, aiImg);
       const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
       return {
         id: `${cat.prefix}-${idx + 1}`,
@@ -1080,9 +1127,12 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
         date: todayShort,
         byline: String(row.byline || 'John Barron, Staff Correspondent'),
         readTime: estimateReadTime(body),
-        image: aiImg.path,
-        fallbackImage: aiImg.path,
-        imageCaption: String(row.imageCaption || aiImg.caption),
+        image: photo.image,
+        fallbackImage: photo.fallbackImage,
+        imageSource: photo.imageSource,
+        imageCaption: photo.imageCaption,
+        sourceName: photo.sourceName,
+        sourceUrl: photo.sourceUrl,
         newsPeg: `${item.source} (${todayShort}): ${item.title}`,
         headline: String(row.headline || item.title).toUpperCase(),
         subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),

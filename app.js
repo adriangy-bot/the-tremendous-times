@@ -293,6 +293,12 @@
       .map((article) => {
         const fallbackSrc = article.fallbackImage || fallbackImages[article.category] || './images/whitehouse-podium.jpg';
         const imgSrc = article.image || fallbackSrc;
+        const creditLabel =
+          article.imageSource ||
+          (article.sourceName ? `Photo: ${article.sourceName}` : 'Editorial Illustration · The Tremendous Times');
+        const sourceLinkHtml = article.sourceUrl
+          ? `<a class="card-photo-credit-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Source ↗</a>`
+          : '';
         return `
           <article
             class="article-card ${article.featured ? 'is-featured' : ''}"
@@ -311,6 +317,10 @@
                 onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
               />
               <span class="${badgeClass(article.badgeTone)} card-image-badge">${escapeHtml(article.badge)}</span>
+            </div>
+            <div class="card-photo-credit">
+              <span class="card-photo-credit-text" title="${escapeHtml(creditLabel)}">📷 ${escapeHtml(creditLabel)}</span>
+              ${sourceLinkHtml}
             </div>
             <div class="card-body">
               <h3 class="card-headline">${escapeHtml(article.headline)}</h3>
@@ -343,7 +353,12 @@
     const fallbackSrc = article.fallbackImage || './images/whitehouse-podium.jpg';
     const imgSrc = article.image || fallbackSrc;
     const captionText =
-      article.imageCaption || 'Editorial illustration by The Tremendous Times Art Department (The Best Artists).';
+      article.imageCaption ||
+      article.imageSource ||
+      'Editorial illustration · The Tremendous Times.';
+    const captionSourceLink = article.sourceUrl
+      ? ` &mdash; <a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original Source (${escapeHtml(article.sourceName || 'Publisher')}) ↗</a>`
+      : '';
     const figureHtml = `
       <figure class="reader-figure">
         <img
@@ -353,12 +368,15 @@
           referrerpolicy="no-referrer"
           onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
         />
-        <figcaption class="reader-caption">${escapeHtml(captionText)}</figcaption>
+        <figcaption class="reader-caption">📷 ${escapeHtml(captionText)}${captionSourceLink}</figcaption>
       </figure>
     `;
 
+    const pegSourceLink = article.sourceUrl
+      ? ` (<a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read Original Report ↗</a>)`
+      : '';
     const pegHtml = article.newsPeg
-      ? `<div style="margin:0 0 18px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}</div>`
+      ? `<div style="margin:0 0 18px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}${pegSourceLink}</div>`
       : '';
 
     const blocks = [];
