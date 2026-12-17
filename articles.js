@@ -10,7 +10,8 @@ window.TREMENDOUS_EDITION = {
   "provider": "builtin",
   "liveHeadlinesUsed": 36,
   "totalArticles": 36,
-  "avgWordsPerArticle": 567
+  "avgWordsPerArticle": 567,
+  "dateKey": "2026-12-17"
 };
 
 window.TREMENDOUS_CATEGORIES = [

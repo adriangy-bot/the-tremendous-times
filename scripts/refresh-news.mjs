@@ -1075,8 +1075,11 @@ async function main() {
     allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
   );
 
+  const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
   const payload = {
     edition: {
+      dateKey,
       dateLabel,
       dateShort: todayShort,
       generatedAt: now.toISOString(),
@@ -1134,17 +1137,57 @@ async function main() {
 
   const jsPath = path.join(ROOT_DIR, 'articles.js');
   const jsonPath = path.join(ROOT_DIR, 'articles.json');
+  const editionsDir = path.join(ROOT_DIR, 'editions');
+  const editionPath = path.join(editionsDir, `${dateKey}.json`);
+  const indexPath = path.join(editionsDir, 'index.json');
   const jsTmp = `${jsPath}.tmp`;
   const jsonTmp = `${jsonPath}.tmp`;
+  const editionTmp = `${editionPath}.tmp`;
+  const indexTmp = `${indexPath}.tmp`;
+
+  const serializedJson = JSON.stringify(payload, null, 2) + '\n';
+
+  await fs.mkdir(editionsDir, { recursive: true });
 
   await fs.writeFile(jsTmp, buildArticlesJsContent(payload), 'utf8');
   await fs.rename(jsTmp, jsPath);
 
-  await fs.writeFile(jsonTmp, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  await fs.writeFile(jsonTmp, serializedJson, 'utf8');
   await fs.rename(jsonTmp, jsonPath);
 
+  await fs.writeFile(editionTmp, serializedJson, 'utf8');
+  await fs.rename(editionTmp, editionPath);
+
+  // Update editions/index.json manifest (newest first, up to 60 days retained)
+  let existingIndex = [];
+  try {
+    const rawIdx = await fs.readFile(indexPath, 'utf8');
+    const parsed = JSON.parse(rawIdx);
+    if (Array.isArray(parsed)) existingIndex = parsed;
+  } catch (_) {
+    existingIndex = [];
+  }
+
+  const entry = {
+    dateKey,
+    dateLabel,
+    dateShort: todayShort,
+    generatedAt: payload.edition.generatedAt,
+    totalArticles: allArticles.length,
+    leadHeadline: allArticles[0]?.headline || '',
+    file: `./editions/${dateKey}.json`
+  };
+
+  const mergedIndex = [entry, ...existingIndex.filter((e) => e && e.dateKey !== dateKey)]
+    .sort((a, b) => String(b.dateKey).localeCompare(String(a.dateKey)))
+    .slice(0, 60);
+
+  await fs.writeFile(indexTmp, JSON.stringify(mergedIndex, null, 2) + '\n', 'utf8');
+  await fs.rename(indexTmp, indexPath);
+
   console.log(`\n✓ Refreshed ${allArticles.length} illustrated long-form stories (~${avgWords} words avg) -> ${jsPath}`);
-  console.log(`✓ Saved JSON snapshot -> ${jsonPath}`);
+  console.log(`✓ Saved JSON snapshot   -> ${jsonPath}`);
+  console.log(`✓ Archived daily edition -> ${editionPath} (${mergedIndex.length} editions in archive)`);
 }
 
 main().catch((err) => {

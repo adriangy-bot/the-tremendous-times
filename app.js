@@ -8,11 +8,14 @@
   let tickerItems = window.TREMENDOUS_TICKER || [];
   let generatorParts = window.TREMENDOUS_GENERATOR_PARTS;
   let edition = window.TREMENDOUS_EDITION || null;
+  let archiveEditions = [];
 
   const state = {
     activeCategory: 'tremendous-news',
     searchQuery: '',
     currentArticleId: null,
+    activeDateKey: (edition && edition.dateKey) || null,
+    latestDateKey: (edition && edition.dateKey) || null,
     selectedTier: 'BIGLY VIP FREE',
     pollVoted: false,
     reactions: loadReactions()
@@ -31,6 +34,13 @@
   const mastheadHomeBtn = document.getElementById('mastheadHomeBtn');
   const satireBadgeBtn = document.getElementById('satireBadgeBtn');
   const toastEl = document.getElementById('toast');
+
+  // Archive switcher elements
+  const editionSelect = document.getElementById('editionSelect');
+  const prevEditionBtn = document.getElementById('prevEditionBtn');
+  const nextEditionBtn = document.getElementById('nextEditionBtn');
+  const archiveNoticeHost = document.getElementById('archiveNoticeHost');
+  const archiveListEl = document.getElementById('archiveList');
 
   // Reader modal elements
   const articleModal = document.getElementById('articleModal');
@@ -645,32 +655,209 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
-  async function loadFreshEdition() {
-    if (window.location.protocol === 'file:') return;
+  function applyEditionPayload(payload, dateKeyOverride) {
+    if (!payload || !Array.isArray(payload.articles) || payload.articles.length === 0) return;
+    if (payload.edition) edition = payload.edition;
+    if (Array.isArray(payload.categories) && payload.categories.length) categories = payload.categories;
+    if (Array.isArray(payload.ticker) && payload.ticker.length) tickerItems = payload.ticker;
+    articles = payload.articles;
+    if (payload.generatorParts) generatorParts = payload.generatorParts;
+
+    state.activeDateKey = dateKeyOverride || (edition && edition.dateKey) || state.activeDateKey;
+    state.searchQuery = '';
+    searchInput.value = '';
+    searchClearBtn.classList.remove('visible');
+
+    renderDateline();
+    renderTicker();
+    renderCategoryTabs();
+    renderArticles();
+    renderArchiveControls();
+    generateHeadline();
+  }
+
+  function renderArchiveControls() {
+    if (!editionSelect) return;
+
+    const list =
+      archiveEditions.length > 0
+        ? archiveEditions
+        : [
+            {
+              dateKey: state.activeDateKey || 'latest',
+              dateLabel: (edition && edition.dateLabel) || 'TODAY\'S EDITION',
+              dateShort: (edition && edition.dateShort) || 'TODAY',
+              totalArticles: articles.length,
+              leadHeadline: (articles[0] && articles[0].headline) || '',
+              file: './articles.json'
+            }
+          ];
+
+    const currentIdx = Math.max(
+      0,
+      list.findIndex((e) => e.dateKey === state.activeDateKey)
+    );
+    const activeEntry = list[currentIdx] || list[0];
+
+    editionSelect.innerHTML = list
+      .map((entry, idx) => {
+        const tag = idx === 0 ? '★ LATEST — ' : 'ARCHIVE — ';
+        const selected = entry.dateKey === activeEntry.dateKey ? 'selected' : '';
+        return `<option value="${escapeHtml(entry.dateKey)}" ${selected}>${tag}${escapeHtml(entry.dateLabel)} (${entry.totalArticles})</option>`;
+      })
+      .join('');
+
+    if (prevEditionBtn) prevEditionBtn.disabled = currentIdx >= list.length - 1;
+    if (nextEditionBtn) nextEditionBtn.disabled = currentIdx <= 0;
+
+    // Show notice banner when viewing an older archived day
+    if (archiveNoticeHost) {
+      if (currentIdx > 0 && list.length > 1) {
+        archiveNoticeHost.innerHTML = `
+          <div class="archive-notice">
+            <div>
+              <strong>📜 VIEWING PAST EDITION: ${escapeHtml(activeEntry.dateLabel)}</strong>
+              &nbsp;— Showing all ${activeEntry.totalArticles} archived stories from this day.
+            </div>
+            <button type="button" class="btn-primary" id="returnTodayBtn">RETURN TO TODAY'S EDITION →</button>
+          </div>
+        `;
+        const returnBtn = document.getElementById('returnTodayBtn');
+        if (returnBtn) {
+          returnBtn.addEventListener('click', () => loadEditionByDateKey(list[0].dateKey));
+        }
+      } else {
+        archiveNoticeHost.innerHTML = '';
+      }
+    }
+
+    // Render Past Editions modal list
+    if (archiveListEl) {
+      archiveListEl.innerHTML = list
+        .map((entry, idx) => {
+          const isCurrent = entry.dateKey === activeEntry.dateKey;
+          const badge = idx === 0 ? '<span class="archive-item-badge archive-item-badge--latest">LATEST EDITION</span>' : `<span class="archive-item-badge">${entry.totalArticles} STORIES</span>`;
+          return `
+            <button type="button" class="archive-item ${isCurrent ? 'active' : ''}" data-edition-key="${escapeHtml(entry.dateKey)}">
+              <span class="archive-item-top">
+                <span class="archive-item-date">${escapeHtml(entry.dateLabel)}</span>
+                ${badge}
+              </span>
+              ${entry.leadHeadline ? `<span class="archive-item-lead">${escapeHtml(entry.leadHeadline)}</span>` : ''}
+            </button>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  async function loadEditionByDateKey(dateKey) {
+    if (!dateKey || window.location.protocol === 'file:') return;
+    const entry = archiveEditions.find((e) => e.dateKey === dateKey);
+    const targetUrl = entry ? `${entry.file}?t=${Date.now()}` : `./editions/${encodeURIComponent(dateKey)}.json?t=${Date.now()}`;
+
+    try {
+      const res = await fetch(targetUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      applyEditionPayload(payload, dateKey);
+
+      // Update shareable URL query parameter cleanly without reloading page
+      try {
+        const url = new URL(window.location.href);
+        if (archiveEditions[0] && dateKey === archiveEditions[0].dateKey) {
+          url.searchParams.delete('edition');
+        } else {
+          url.searchParams.set('edition', dateKey);
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (_) {
+        // Ignore history API restrictions
+      }
+
+      closeAllModals();
+      showToast(`LOADED EDITION: ${payload.edition?.dateShort || dateKey}`);
+    } catch (_) {
+      showToast('COULD NOT LOAD THAT ARCHIVED EDITION');
+    }
+  }
+
+  async function loadArchiveAndLatestEdition() {
+    if (window.location.protocol === 'file:') {
+      renderArchiveControls();
+      return;
+    }
+
+    // 1. Load editions/index.json manifest
+    try {
+      const idxRes = await fetch(`./editions/index.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (idxRes.ok) {
+        const parsed = await idxRes.json();
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          archiveEditions = parsed;
+          state.latestDateKey = parsed[0].dateKey;
+        }
+      }
+    } catch (_) {
+      // Fall back to single current edition
+    }
+
+    // Check if user opened a direct ?edition=YYYY-MM-DD link
+    const requestedKey = new URLSearchParams(window.location.search).get('edition');
+    if (requestedKey && archiveEditions.some((e) => e.dateKey === requestedKey)) {
+      await loadEditionByDateKey(requestedKey);
+      return;
+    }
+
+    // 2. Fetch cache-busted latest articles.json so daily refreshes show immediately
     try {
       const res = await fetch(`./articles.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) return;
-      const payload = await res.json();
-      if (!payload || !Array.isArray(payload.articles) || payload.articles.length === 0) return;
-
-      const currentStamp = edition && edition.generatedAt;
-      const freshStamp = payload.edition && payload.edition.generatedAt;
-      if (freshStamp && freshStamp === currentStamp) return;
-
-      if (payload.edition) edition = payload.edition;
-      if (Array.isArray(payload.categories) && payload.categories.length) categories = payload.categories;
-      if (Array.isArray(payload.ticker) && payload.ticker.length) tickerItems = payload.ticker;
-      articles = payload.articles;
-      if (payload.generatorParts) generatorParts = payload.generatorParts;
-
-      renderDateline();
-      renderTicker();
-      renderCategoryTabs();
-      renderArticles();
-      generateHeadline();
+      if (res.ok) {
+        const payload = await res.json();
+        const currentStamp = edition && edition.generatedAt;
+        const freshStamp = payload?.edition?.generatedAt;
+        if (payload && Array.isArray(payload.articles) && payload.articles.length > 0 && freshStamp !== currentStamp) {
+          applyEditionPayload(payload, payload.edition?.dateKey);
+          return;
+        }
+      }
     } catch (_) {
-      // Silently keep bundled articles.js if offline
+      // Keep bundled articles.js
     }
+
+    renderArchiveControls();
+  }
+
+  // Edition archive UI events
+  if (editionSelect) {
+    editionSelect.addEventListener('change', () => {
+      loadEditionByDateKey(editionSelect.value);
+    });
+  }
+
+  if (prevEditionBtn) {
+    prevEditionBtn.addEventListener('click', () => {
+      const idx = archiveEditions.findIndex((e) => e.dateKey === state.activeDateKey);
+      if (idx >= 0 && idx < archiveEditions.length - 1) {
+        loadEditionByDateKey(archiveEditions[idx + 1].dateKey);
+      }
+    });
+  }
+
+  if (nextEditionBtn) {
+    nextEditionBtn.addEventListener('click', () => {
+      const idx = archiveEditions.findIndex((e) => e.dateKey === state.activeDateKey);
+      if (idx > 0) {
+        loadEditionByDateKey(archiveEditions[idx - 1].dateKey);
+      }
+    });
+  }
+
+  if (archiveListEl) {
+    archiveListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-edition-key]');
+      if (btn) loadEditionByDateKey(btn.getAttribute('data-edition-key'));
+    });
   }
 
   // Initial render
@@ -680,5 +867,6 @@
   renderArticles();
   renderPoll();
   generateHeadline();
-  loadFreshEdition();
+  renderArchiveControls();
+  loadArchiveAndLatestEdition();
 })();

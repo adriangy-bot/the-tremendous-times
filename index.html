@@ -54,6 +54,8 @@
       <span class="nav-star" aria-hidden="true">★</span>
       <button type="button" class="primary-nav-link" data-nav-category="covfefe-watch">COVFEFE WATCH</button>
       <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-open-modal="archiveModal">PAST EDITIONS</button>
+      <span class="nav-star" aria-hidden="true">★</span>
       <button type="button" class="primary-nav-link" data-open-modal="subscribeModal">SUBSCRIBE (IT'S FREE)</button>
     </div>
   </nav>
@@ -76,6 +78,20 @@
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="main-container">
+    <section class="edition-bar" id="editionBar" aria-label="Newspaper Edition Archive">
+      <div class="edition-bar-left">
+        <span class="edition-bar-label">📰 EDITION ARCHIVE:</span>
+        <button type="button" class="edition-step-btn" id="prevEditionBtn" disabled>← OLDER DAY</button>
+        <select id="editionSelect" class="edition-select" aria-label="Select newspaper edition date"></select>
+        <button type="button" class="edition-step-btn" id="nextEditionBtn" disabled>NEWER DAY →</button>
+      </div>
+      <div class="edition-bar-right">
+        <button type="button" class="edition-browse-btn" data-open-modal="archiveModal">ALL PAST EDITIONS</button>
+      </div>
+    </section>
+
+    <div id="archiveNoticeHost"></div>
+
     <div class="section-header-row">
       <div class="section-title-group">
         <h2 class="section-heading" id="sectionHeading">TREMENDOUS NEWS</h2>
@@ -273,6 +289,23 @@
         <p>Congratulations on clicking the tilted yellow sticker! That puts you in the top 1% of attentive newspaper readers.</p>
         <p><strong>The Tremendous Times</strong> is a comedy and satire website. Every headline, fake executive order, penguin tariff, and gold escalator renovation is invented strictly for laughs.</p>
         <p style="margin-bottom:0;">Now go enjoy the front page—everyone says it's the best front page!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAST EDITIONS ARCHIVE MODAL ==================== -->
+  <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-badge card-badge--navy" style="margin-bottom:8px;">★ HISTORICAL VAULT ★</span>
+          <h2 class="reader-headline" id="archiveModalTitle">PAST EDITIONS ARCHIVE</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close archive">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">Select any previous day's edition of <strong>The Tremendous Times</strong> to read its full 36-story front page, breaking ticker, and satirical archive. New editions are archived automatically every morning.</p>
+        <div class="archive-list" id="archiveList"></div>
       </div>
     </div>
   </div>

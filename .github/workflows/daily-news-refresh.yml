@@ -42,10 +42,10 @@ jobs:
         run: |
           git config user.name "tremendous-times-bot"
           git config user.email "bot@tremendoustimes.local"
-          if git diff --quiet articles.js articles.json; then
+          git add articles.js articles.json editions/
+          if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git add articles.js articles.json
           git commit -m "chore: daily news refresh ($(date -u +%Y-%m-%d))"
           git push
