@@ -646,23 +646,76 @@
     }
   });
 
+  // Optional real donation checkout URLs (add your Buy Me a Coffee / Ko-fi / Stripe / PayPal URLs here)
+  const DONATION_LINKS = {
+    '5': '',
+    '25': '',
+    '100': ''
+  };
+
+  const subscribeSubmitBtn = document.getElementById('subscribeSubmitBtn');
+  const donateAckRow = document.getElementById('donateAckRow');
+  const donateAckCheck = document.getElementById('donateAckCheck');
+
+  state.selectedTier = 'BIGLY VIP TYCOON';
+  state.selectedPrice = '25';
+
+  function syncDonateFormUI() {
+    const price = Number(state.selectedPrice || 0);
+    if (donateAckRow) {
+      donateAckRow.style.display = price > 0 ? 'flex' : 'none';
+    }
+    if (subscribeSubmitBtn) {
+      subscribeSubmitBtn.textContent =
+        price > 0
+          ? `💛 DONATE $${price} — I ACCEPT I GET NOTHING`
+          : '★ SUBSCRIBE FOR $0 (FREE FOREVER)';
+    }
+  }
+
   tierGrid.addEventListener('click', (e) => {
     const card = e.target.closest('.tier-card');
     if (!card) return;
     tierGrid.querySelectorAll('.tier-card').forEach((c) => c.classList.remove('selected'));
     card.classList.add('selected');
-    state.selectedTier = card.getAttribute('data-tier');
+    state.selectedTier = card.getAttribute('data-tier') || 'TREMENDOUS READER';
+    state.selectedPrice = card.getAttribute('data-price') || '0';
+    subscribeSuccess.classList.remove('visible');
+    syncDonateFormUI();
   });
 
   subscribeForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const email = subscribeEmail.value.trim();
     if (!email) return;
-    subscribeSuccess.textContent = `★ WELCOME ABOARD, ${email.toUpperCase()}! You are now enrolled in the ${state.selectedTier} tier ($0/month). Many people are saying you're our best subscriber!`;
+    const price = Number(state.selectedPrice || 0);
+
+    if (price > 0 && donateAckCheck && !donateAckCheck.checked) {
+      showToast('PLEASE CHECK THE DISCLAIMER BOX FIRST!');
+      return;
+    }
+
+    const checkoutUrl = DONATION_LINKS[String(price)];
+    if (price > 0 && checkoutUrl) {
+      window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    if (price === 0) {
+      subscribeSuccess.textContent = `★ WELCOME ABOARD, ${email.toUpperCase()}! You are enrolled in ${state.selectedTier} ($0 forever). You get all 42 daily satire stories—and zero yachts!`;
+      showToast('SUBSCRIBED FOR $0 — VERY GENEROUS!');
+    } else if (checkoutUrl) {
+      subscribeSuccess.textContent = `💛 THANK YOU, ${email.toUpperCase()}! Opening your $${price} ${state.selectedTier} donation link. Reminder: 100% voluntary tip—zero golden escalators or yachts will be shipped!`;
+      showToast(`OPENING $${price} DONATION LINK!`);
+    } else {
+      subscribeSuccess.textContent = `💛 THANK YOU, ${email.toUpperCase()}! Your $${price} ${state.selectedTier} pledge is logged in our imaginary solid-gold ledger—and NO money was charged yet (our real payment link isn't hooked up yet). As promised in the disclaimer, you will receive 0 yachts, 0 moon rights, and 104% of our eternal gratitude!`;
+      showToast(`$${price} PLEDGE LOGGED — $0 CHARGED!`);
+    }
+
     subscribeSuccess.classList.add('visible');
     subscribeEmail.value = '';
-    showToast('SUBSCRIBED FOR $0 — VERY GENEROUS!');
   });
+
+  syncDonateFormUI();
 
   // Modal close handlers
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {

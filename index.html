@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217i" />
+  <link rel="stylesheet" href="./styles.css?v=20261217j" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -53,7 +53,7 @@
       <button type="button" class="primary-nav-link" data-open-modal="legalModal">VERY LEGAL &amp; VERY COOL</button>
       <span class="nav-star" aria-hidden="true">★</span>
       <button type="button" class="primary-nav-link" data-open-modal="aboutModal">ABOUT US (WE'RE THE BEST)</button>
-      <button type="button" class="primary-nav-link primary-nav-cta" data-open-modal="subscribeModal">★ SUBSCRIBE (FREE)</button>
+      <button type="button" class="primary-nav-link primary-nav-cta" data-open-modal="subscribeModal">★ SUPPORT / DONATE</button>
     </div>
   </nav>
 
@@ -231,40 +231,85 @@
     </div>
   </div>
 
-  <!-- ==================== SUBSCRIBE MODAL ==================== -->
+  <!-- ==================== SUBSCRIBE & DONATE MODAL ==================== -->
   <div class="modal-backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeModalTitle">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="reader-sticky-bar">
+        <span class="reader-sticky-brand">★ SUPPORT THE TREMENDOUS TIMES</span>
+        <button type="button" class="reader-sticky-close" data-close-modal aria-label="Close modal">✕ CLOSE</button>
+      </div>
       <div class="modal-header">
         <div>
-          <span class="card-badge" style="margin-bottom:8px;">VERY GENEROUS OFFER</span>
-          <h2 class="reader-headline" id="subscribeModalTitle">SUBSCRIBE (IT'S FREE)</h2>
+          <span class="card-badge" style="margin-bottom:8px;">VOLUNTARY DONATION &amp; VIP PLANS</span>
+          <h2 class="reader-headline" id="subscribeModalTitle">SUPPORT THE PRESS (OR READ FREE FOREVER)</h2>
         </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Choose your preferred VIP subscription tier below. Every tier includes unlimited access to all 36 satire stories, breaking covfefe alerts, and our eternal admiration.</p>
+        <p style="margin-top:0;">Reading <strong>The Tremendous Times</strong> is always 100% free. Want to chip in a voluntary donation to keep our satire desk caffeinated? Pick one of our wildly ambitious VIP plans below:</p>
 
         <div class="tier-grid" id="tierGrid">
-          <div class="tier-card" data-tier="TREMENDOUS FREE">
-            <div class="tier-name">TREMENDOUS</div>
-            <div class="tier-price">$0</div>
-            <div class="tier-note">Free forever. Very nice.</div>
+          <div class="tier-card" data-tier="TREMENDOUS READER" data-price="0">
+            <div class="tier-top-tag">ALWAYS FREE</div>
+            <div class="tier-name">TREMENDOUS READER</div>
+            <div class="tier-price">$0 <span class="tier-period">/ forever</span></div>
+            <ul class="tier-perks">
+              <li>Unlimited access to all 42 daily satire stories</li>
+              <li>Breaking 2:14 AM Covfefe Watch alerts</li>
+              <li>104% of our eternal break-room admiration</li>
+              <li><em>Actually delivered:</em> Exact same full website!</li>
+            </ul>
           </div>
-          <div class="tier-card selected" data-tier="BIGLY VIP FREE">
-            <div class="tier-name">★ BIGLY VIP ★</div>
-            <div class="tier-price">$0</div>
-            <div class="tier-note">Still $0, but golder.</div>
+
+          <div class="tier-card" data-tier="PATRIOT COFFEE PATRON" data-price="5">
+            <div class="tier-top-tag tier-top-tag--navy">ESPRESSO FUEL</div>
+            <div class="tier-name">☕ PATRIOT COFFEE PATRON</div>
+            <div class="tier-price">$5 <span class="tier-period">donation</span></div>
+            <ul class="tier-perks">
+              <li>Fuels 1 quadruple-shot espresso for our comedy desk</li>
+              <li>Personal wave from a passing presidential motorcade*</li>
+              <li>Complimentary invisible gold star pinned to your tab*</li>
+              <li>Tomorrow’s weather upgraded to "100% Sunny"*</li>
+            </ul>
           </div>
-          <div class="tier-card" data-tier="GOLDEN ESCALATOR FREE">
-            <div class="tier-name">GOLD ESCALATOR</div>
-            <div class="tier-price">$0</div>
-            <div class="tier-note">Most generous deal in history.</div>
+
+          <div class="tier-card selected" data-tier="BIGLY VIP TYCOON" data-price="25">
+            <div class="tier-top-tag tier-top-tag--crimson">★ MOST TREMENDOUS ★</div>
+            <div class="tier-name">🏆 BIGLY VIP TYCOON</div>
+            <div class="tier-price">$25 <span class="tier-period">donation</span></div>
+            <ul class="tier-perks">
+              <li>Your own imaginary wing in our Hall of Prizes*</li>
+              <li>We will name a gentle breeze or fluffy cloud after you*</li>
+              <li>Velvet VIP seat on our completely fictional Board*</li>
+              <li>Direct hotline to Barnaby (Golden Retriever), Economist*</li>
+            </ul>
+          </div>
+
+          <div class="tier-card" data-tier="GOLDEN ESCALATOR EMPEROR" data-price="100">
+            <div class="tier-top-tag tier-top-tag--gold">MAXIMUM DELUSION</div>
+            <div class="tier-name">👑 GOLDEN ESCALATOR EMPEROR</div>
+            <div class="tier-price">$100 <span class="tier-period">donation</span></div>
+            <ul class="tier-perks">
+              <li>Solid-gold miniature escalator &amp; matching yacht*</li>
+              <li>104%-Certified Honorary Doctorate in Loud Superlatives*</li>
+              <li>We will buy the moon &amp; print your name in 96-pt serif*</li>
+              <li>Lifetime supply of giant brass ribbon-cutting scissors*</li>
+            </ul>
           </div>
         </div>
 
+        <div class="donate-disclaimer" role="note">
+          <strong>⚠️ OFFICIAL VERY LEGAL DISCLAIMER — YOU WILL NOT RECEIVE ANY OF THIS:</strong>
+          Every single promise marked with <code>*</code> above (motorcade waves, invisible gold stars, naming clouds, golden escalators, matching yachts, moon naming rights, dog hotlines, and giant scissors) is <strong>100% satirical comedy</strong>. <strong>You will NOT receive ANY of the extravagant things promised above!</strong> Any donation is strictly a voluntary tip to support independent satire and server hosting—nothing physical, financial, or lunar will ever be shipped to your doorstep.
+        </div>
+
+        <label class="donate-ack-row" id="donateAckRow">
+          <input type="checkbox" id="donateAckCheck" checked />
+          <span>I have read the disclaimer and fully accept that I will <strong>NOT</strong> receive a yacht, golden escalator, moon rights, or motorcade wave.</span>
+        </label>
+
         <form id="subscribeForm" class="form-row">
-          <input type="email" id="subscribeEmail" class="form-input" placeholder="Enter your tremendous email address..." required />
-          <button type="submit" class="btn-primary">SUBSCRIBE FOR $0</button>
+          <input type="email" id="subscribeEmail" class="form-input" placeholder="Enter your email address (for your imaginary gold receipt)..." required />
+          <button type="submit" class="btn-primary" id="subscribeSubmitBtn">💛 DONATE $25 — I ACCEPT I GET NOTHING</button>
         </form>
 
         <div class="subscribe-success" id="subscribeSuccess"></div>
@@ -309,7 +354,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./articles.js?v=20261217i"></script>
-  <script src="./app.js?v=20261217i"></script>
+  <script src="./articles.js?v=20261217j"></script>
+  <script src="./app.js?v=20261217j"></script>
 </body>
 </html>
