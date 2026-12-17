@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tremendous Times — The Best Newspaper. Everyone Says So.</title>
+  <meta name="description" content="The Tremendous Times — Satirical broadsheet featuring Tremendous News, Perfect Opinions, Economy, World News, Fake News Corner, Covfefe Watch, and Beautiful Weather." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ==================== MASTHEAD ==================== -->
+  <header class="masthead" id="top">
+    <button class="satire-badge" id="satireBadgeBtn" type="button" aria-label="Official Satire Notice">
+      ★ SATIRE ★
+    </button>
+
+    <div class="stars-row stars-row--top" aria-hidden="true">
+      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+    </div>
+
+    <div class="dateline" id="datelineBar">
+      WEDNESDAY, DECEMBER 16, 2026
+      <span class="dateline-sep">|</span> VOL. 1, NO. 1
+      <span class="dateline-sep">|</span> THE BEST VOLUME
+      <span class="dateline-sep">|</span> PRICE: FREE (VERY GENEROUS)
+    </div>
+
+    <h1 class="masthead-title" id="mastheadHomeBtn" title="Back to Front Page">
+      THE TREMENDOUS TIMES
+    </h1>
+
+    <p class="masthead-tagline">
+      "THE BEST NEWSPAPER. EVERYONE SAYS SO. BELIEVE ME."
+    </p>
+
+    <div class="stars-row stars-row--bottom" aria-hidden="true">
+      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+    </div>
+  </header>
+
+  <!-- ==================== PRIMARY TOP NAV ==================== -->
+  <nav class="primary-nav" aria-label="Primary Navigation">
+    <div class="primary-nav-inner">
+      <button type="button" class="primary-nav-link active" data-nav-category="tremendous-news">TREMENDOUS NEWS</button>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-nav-category="perfect-opinions">PERFECT OPINIONS</button>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-open-modal="legalModal">VERY LEGAL &amp; VERY COOL</button>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-open-modal="aboutModal">ABOUT US (WE'RE THE BEST)</button>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-nav-category="covfefe-watch">COVFEFE WATCH</button>
+      <span class="nav-star" aria-hidden="true">★</span>
+      <button type="button" class="primary-nav-link" data-open-modal="subscribeModal">SUBSCRIBE (IT'S FREE)</button>
+    </div>
+  </nav>
+
+  <!-- ==================== BREAKING NEWS TICKER ==================== -->
+  <section class="ticker-bar" aria-label="Breaking News Ticker">
+    <div class="ticker-label">
+      <span class="ticker-siren" aria-hidden="true">🚨</span>
+      <span>BREAKING</span>
+    </div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORY SUB-NAV ==================== -->
+  <nav class="category-bar" aria-label="News Sections">
+    <div class="category-bar-inner" id="categoryTabs"></div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-container">
+    <div class="section-header-row">
+      <div class="section-title-group">
+        <h2 class="section-heading" id="sectionHeading">TREMENDOUS NEWS</h2>
+        <span class="section-count-pill" id="sectionCountPill">7 STORIES</span>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search all 36 tremendous stories..."
+          aria-label="Search satire articles"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+    </div>
+
+    <div id="specialBannerHost"></div>
+
+    <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
+
+    <!-- ==================== INTERACTIVE EXTRAS ==================== -->
+    <section class="extras-grid" aria-label="Reader Poll and Headline Generator">
+      <div class="extra-box" id="pollBox">
+        <span class="extra-box-kicker">★ OFFICIAL SCIENTIFIC POLL ★</span>
+        <h3>HOW TREMENDOUS IS THIS NEWSPAPER?</h3>
+        <p class="extra-box-sub">Cast your completely unbiased vote below. Margin of error: 0.00%.</p>
+        <div class="poll-options" id="pollOptions"></div>
+        <p class="poll-footnote" id="pollFootnote">Click an option to reveal our 104%-certified live results.</p>
+      </div>
+
+      <div class="extra-box">
+        <span class="extra-box-kicker">★ BREAKING HEADLINE MACHINE ★</span>
+        <h3>GENERATE A TREMENDOUS HEADLINE</h3>
+        <p class="extra-box-sub">Need tomorrow's front page right now? Spin our patented satire press.</p>
+        <div class="generator-output">
+          <p class="generator-headline" id="generatedHeadline">
+            CLICK BELOW TO PRINT A FRESH, HISTORIC HEADLINE.
+          </p>
+        </div>
+        <div class="generator-actions">
+          <button type="button" class="btn-primary" id="generateHeadlineBtn">★ PRINT NEW HEADLINE</button>
+          <button type="button" class="btn-secondary" id="copyHeadlineBtn">COPY HEADLINE</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">THE TREMENDOUS TIMES</div>
+      <p class="footer-tagline">"THE BEST NEWSPAPER. EVERYONE SAYS SO. BELIEVE ME."</p>
+      <div class="footer-disclaimer">
+        <strong>★ OFFICIAL SATIRE DISCLAIMER ★</strong><br />
+        The Tremendous Times is a 100% satirical parody publication. All stories, headlines, quotes, polls, executive orders, and covfefe alerts on this website are fictional works of comedy and political/media satire intended purely for entertainment.
+      </div>
+      <p class="footer-copy">© 2026 THE TREMENDOUS TIMES — VOL. 1, NO. 1 — ALL RIGHTS RESERVED (THE BEST RIGHTS)</p>
+    </div>
+  </footer>
+
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="readerHeadline">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="reader-meta-row">
+            <span class="card-badge" id="readerBadge" style="margin-bottom:0;">BREAKING</span>
+            <span class="reader-category" id="readerCategory">TREMENDOUS NEWS</span>
+          </div>
+          <h2 class="reader-headline" id="readerHeadline"></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close article">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="reader-byline" id="readerByline"></p>
+        <div class="reader-content" id="readerContent"></div>
+        <div class="reader-reactions" id="readerReactions"></div>
+        <div class="reader-nav">
+          <button type="button" class="btn-secondary" id="prevArticleBtn">← PREVIOUS STORY</button>
+          <button type="button" class="btn-secondary" id="shareArticleBtn">SHARE STORY</button>
+          <button type="button" class="btn-primary" id="nextArticleBtn">NEXT STORY →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERY LEGAL & VERY COOL MODAL ==================== -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-badge card-badge--navy" style="margin-bottom:8px;">OFFICIAL LEGAL DESK</span>
+          <h2 class="reader-headline" id="legalModalTitle">VERY LEGAL &amp; VERY COOL</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Welcome to the Legal Compliance &amp; Parody Certification Department of <strong>The Tremendous Times</strong>. Our attorneys (the finest, sharpest legal minds in satire) have reviewed every pixel of this newspaper and ruled it both <em>very legal</em> and <em>very cool</em>.</p>
+        <ul class="legal-list">
+          <li><strong>100% Protected Parody:</strong> Every headline, quote, and "breaking alert" on this website is completely fictional comedy. Any resemblance to real press briefings is strictly because reality refuses to stop competing with satire.</li>
+          <li><strong>Price Guarantee:</strong> Our subscription price of <em>FREE (VERY GENEROUS)</em> is legally binding. We promise never to charge you, bill your yacht, or put tariffs on your browser cookies.</li>
+          <li><strong>Covfefe Compliance:</strong> No actual strategic covfefe reserves were harmed in the production of this edition.</li>
+          <li><strong>Paperweight Standards:</strong> All legal notices are certified to meet our strict 110-pound imaginary gold-embossed stationery threshold.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT US MODAL ==================== -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-badge card-badge--gold" style="margin-bottom:8px;">EST. WEDNESDAY, DEC 16, 2026</span>
+          <h2 class="reader-headline" id="aboutModalTitle">ABOUT US (WE'RE THE BEST)</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Founded with a single mission—to deliver the biggest, boldest, most tremendously exaggerated satire headlines in broadsheet history—<strong>The Tremendous Times</strong> has already been rated #1 by 104% of people we asked in our own break room.</p>
+        <div class="reader-quote">
+          "Other papers give you news. We give you TREMENDOUS news, with seven gold stars on top and seven more underneath so nobody forgets."
+        </div>
+        <h3 style="font-family:var(--font-condensed);color:var(--navy);text-transform:uppercase;margin:16px 0 8px;">SENIOR MASTHEAD</h3>
+        <ul class="legal-list">
+          <li><strong>John Barron</strong> — Chief Tremendous Correspondent &amp; Self-Appointed Pulitzer Committee</li>
+          <li><strong>David Dennison</strong> — Senior Technology &amp; "Super Intelligence" Editor</li>
+          <li><strong>Barnaby (Golden Retriever)</strong> — Chief Economic Forecaster</li>
+          <li><strong>Stormy Clearsky</strong> — Director of Guaranteed Sunshine</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBSCRIBE MODAL ==================== -->
+  <div class="modal-backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-badge" style="margin-bottom:8px;">VERY GENEROUS OFFER</span>
+          <h2 class="reader-headline" id="subscribeModalTitle">SUBSCRIBE (IT'S FREE)</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Choose your preferred VIP subscription tier below. Every tier includes unlimited access to all 36 satire stories, breaking covfefe alerts, and our eternal admiration.</p>
+
+        <div class="tier-grid" id="tierGrid">
+          <div class="tier-card" data-tier="TREMENDOUS FREE">
+            <div class="tier-name">TREMENDOUS</div>
+            <div class="tier-price">$0</div>
+            <div class="tier-note">Free forever. Very nice.</div>
+          </div>
+          <div class="tier-card selected" data-tier="BIGLY VIP FREE">
+            <div class="tier-name">★ BIGLY VIP ★</div>
+            <div class="tier-price">$0</div>
+            <div class="tier-note">Still $0, but golder.</div>
+          </div>
+          <div class="tier-card" data-tier="GOLDEN ESCALATOR FREE">
+            <div class="tier-name">GOLD ESCALATOR</div>
+            <div class="tier-price">$0</div>
+            <div class="tier-note">Most generous deal in history.</div>
+          </div>
+        </div>
+
+        <form id="subscribeForm" class="form-row">
+          <input type="email" id="subscribeEmail" class="form-input" placeholder="Enter your tremendous email address..." required />
+          <button type="submit" class="btn-primary">SUBSCRIBE FOR $0</button>
+        </form>
+
+        <div class="subscribe-success" id="subscribeSuccess"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SATIRE NOTICE MODAL ==================== -->
+  <div class="modal-backdrop" id="satireModal" role="dialog" aria-modal="true" aria-labelledby="satireModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-badge card-badge--gold" style="margin-bottom:8px;">★ CERTIFIED PARODY ★</span>
+          <h2 class="reader-headline" id="satireModalTitle">YES, THIS IS 100% SATIRE!</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Congratulations on clicking the tilted yellow sticker! That puts you in the top 1% of attentive newspaper readers.</p>
+        <p><strong>The Tremendous Times</strong> is a comedy and satire website. Every headline, fake executive order, penguin tariff, and gold escalator renovation is invented strictly for laughs.</p>
+        <p style="margin-bottom:0;">Now go enjoy the front page—everyone says it's the best front page!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./articles.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

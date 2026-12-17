@@ -1,0 +1,583 @@
+// ============================================================================
+// THE TREMENDOUS TIMES — Interactive Frontend Controller
+// ============================================================================
+
+(function () {
+  const categories = window.TREMENDOUS_CATEGORIES || [];
+  const articles = window.TREMENDOUS_ARTICLES || [];
+  const tickerItems = window.TREMENDOUS_TICKER || [];
+  const generatorParts = window.TREMENDOUS_GENERATOR_PARTS;
+
+  const state = {
+    activeCategory: 'tremendous-news',
+    searchQuery: '',
+    currentArticleId: null,
+    selectedTier: 'BIGLY VIP FREE',
+    pollVoted: false,
+    reactions: loadReactions()
+  };
+
+  // DOM Elements
+  const datelineBar = document.getElementById('datelineBar');
+  const tickerTrack = document.getElementById('tickerTrack');
+  const categoryTabs = document.getElementById('categoryTabs');
+  const sectionHeading = document.getElementById('sectionHeading');
+  const sectionCountPill = document.getElementById('sectionCountPill');
+  const specialBannerHost = document.getElementById('specialBannerHost');
+  const articlesGrid = document.getElementById('articlesGrid');
+  const searchInput = document.getElementById('searchInput');
+  const searchClearBtn = document.getElementById('searchClearBtn');
+  const mastheadHomeBtn = document.getElementById('mastheadHomeBtn');
+  const satireBadgeBtn = document.getElementById('satireBadgeBtn');
+  const toastEl = document.getElementById('toast');
+
+  // Reader modal elements
+  const articleModal = document.getElementById('articleModal');
+  const readerBadge = document.getElementById('readerBadge');
+  const readerCategory = document.getElementById('readerCategory');
+  const readerHeadline = document.getElementById('readerHeadline');
+  const readerByline = document.getElementById('readerByline');
+  const readerContent = document.getElementById('readerContent');
+  const readerReactions = document.getElementById('readerReactions');
+  const prevArticleBtn = document.getElementById('prevArticleBtn');
+  const nextArticleBtn = document.getElementById('nextArticleBtn');
+  const shareArticleBtn = document.getElementById('shareArticleBtn');
+
+  // Poll & Generator elements
+  const pollBox = document.getElementById('pollBox');
+  const pollOptionsEl = document.getElementById('pollOptions');
+  const pollFootnote = document.getElementById('pollFootnote');
+  const generatedHeadlineEl = document.getElementById('generatedHeadline');
+  const generateHeadlineBtn = document.getElementById('generateHeadlineBtn');
+  const copyHeadlineBtn = document.getElementById('copyHeadlineBtn');
+
+  // Subscribe elements
+  const tierGrid = document.getElementById('tierGrid');
+  const subscribeForm = document.getElementById('subscribeForm');
+  const subscribeEmail = document.getElementById('subscribeEmail');
+  const subscribeSuccess = document.getElementById('subscribeSuccess');
+
+  const pollChoices = [
+    { id: 'opt1', label: '1. Tremendous', pct: 26 },
+    { id: 'opt2', label: '2. The Most Tremendous In History', pct: 34 },
+    { id: 'opt3', label: '3. Frankly Unbelievable (Everyone Says So)', pct: 25 },
+    { id: 'opt4', label: '4. Better Than Lincoln\'s Newspaper', pct: 19 }
+  ];
+
+  function loadReactions() {
+    try {
+      const raw = localStorage.getItem('tremendous_times_reactions');
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveReactions() {
+    try {
+      localStorage.setItem('tremendous_times_reactions', JSON.stringify(state.reactions));
+    } catch (_) {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  function getArticleReactionState(articleId) {
+    if (!state.reactions[articleId]) {
+      // Deterministic baseline counts so stories look lively out of the box
+      const seed = articleId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      state.reactions[articleId] = {
+        tremendous: 140 + (seed % 280),
+        bigly: 85 + ((seed * 3) % 190),
+        fakenews: 12 + (seed % 44),
+        userVoted: {}
+      };
+    }
+    return state.reactions[articleId];
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('visible');
+    }, 2600);
+  }
+
+  function renderDateline() {
+    const edition = window.TREMENDOUS_EDITION;
+    const formatted =
+      (edition && edition.dateLabel) ||
+      new Date()
+        .toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        })
+        .toUpperCase();
+
+    datelineBar.innerHTML =
+      formatted +
+      ' <span class="dateline-sep">|</span> VOL. 1, NO. 1' +
+      ' <span class="dateline-sep">|</span> THE BEST VOLUME' +
+      ' <span class="dateline-sep">|</span> PRICE: FREE (VERY GENEROUS)';
+  }
+
+  function renderTicker() {
+    const buildSequence = () =>
+      tickerItems
+        .map(
+          (item) =>
+            `<span class="ticker-item" data-article-id="${item.articleId}">${escapeHtml(item.text)}</span>` +
+            `<span class="ticker-star" aria-hidden="true">★</span>`
+        )
+        .join('');
+
+    // Duplicate sequence for seamless 50% CSS marquee loop
+    tickerTrack.innerHTML = buildSequence() + buildSequence();
+  }
+
+  function getCountForCategory(categoryId) {
+    return articles.filter((a) => a.category === categoryId).length;
+  }
+
+  function renderCategoryTabs() {
+    categoryTabs.innerHTML = categories
+      .map((cat) => {
+        const count = getCountForCategory(cat.id);
+        const isActive = cat.id === state.activeCategory && !state.searchQuery;
+        return `
+          <button
+            type="button"
+            class="category-tab ${isActive ? 'active' : ''}"
+            data-category-id="${cat.id}"
+            aria-pressed="${isActive}"
+          >
+            <span class="category-tab-label">${escapeHtml(cat.label)}</span>
+            <span class="category-count">${count}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    // Sync primary top nav active highlight
+    document.querySelectorAll('[data-nav-category]').forEach((btn) => {
+      const matches = btn.getAttribute('data-nav-category') === state.activeCategory && !state.searchQuery;
+      btn.classList.toggle('active', matches);
+    });
+  }
+
+  function renderSpecialBanner() {
+    if (state.searchQuery) {
+      specialBannerHost.innerHTML = '';
+      return;
+    }
+
+    if (state.activeCategory === 'covfefe-watch') {
+      specialBannerHost.innerHTML = `
+        <div class="special-banner special-banner--covfefe">
+          <div>
+            <h3 class="special-banner-title">☕ OFFICIAL COVFEFE ALERT LEVEL: CODE-GOLD FLORIDA WATCH</h3>
+            <p class="special-banner-desc">Post-G20 West Palm Beach holiday stay underway. Night-shift copy editors standing by for historic 2:14 AM dispatches.</p>
+          </div>
+          <div class="special-banner-meter">
+            <span class="alert-pill">STATUS: ELEVATED</span>
+            <span class="weather-stat">EDITION: <strong>DEC 16, 2026</strong></span>
+          </div>
+        </div>
+      `;
+    } else if (state.activeCategory === 'weather') {
+      specialBannerHost.innerHTML = `
+        <div class="special-banner special-banner--weather">
+          <div>
+            <h3 class="special-banner-title">☀️ OFFICIAL TREMENDOUS NATIONAL FORECAST (DEC 16, 2026)</h3>
+            <p class="special-banner-desc">Ignoring pre-Christmas Rockies snow, Boston wind advisories, and Sacramento Tule fog to report 100% championship sunshine.</p>
+          </div>
+          <div class="special-banner-meter">
+            <span class="weather-stat">WEST: <strong>FESTIVE CONFETTI</strong></span>
+            <span class="weather-stat">BOSTON: <strong>FREE BLOW-DRY</strong></span>
+            <span class="weather-stat">FLORIDA: <strong>NO VACATION</strong></span>
+          </div>
+        </div>
+      `;
+    } else {
+      specialBannerHost.innerHTML = '';
+    }
+  }
+
+  function getVisibleArticles() {
+    const query = state.searchQuery.trim().toLowerCase();
+    if (query) {
+      return articles.filter((a) => {
+        const hay = `${a.headline} ${a.excerpt} ${a.badge} ${a.byline} ${a.newsPeg || ''} ${a.body.join(' ')}`.toLowerCase();
+        return hay.includes(query);
+      });
+    }
+    return articles.filter((a) => a.category === state.activeCategory);
+  }
+
+  function badgeClass(tone) {
+    if (tone === 'navy') return 'card-badge card-badge--navy';
+    if (tone === 'gold') return 'card-badge card-badge--gold';
+    return 'card-badge';
+  }
+
+  function renderArticles() {
+    const list = getVisibleArticles();
+    const catObj = categories.find((c) => c.id === state.activeCategory);
+
+    if (state.searchQuery.trim()) {
+      sectionHeading.textContent = `SEARCH RESULTS: "${state.searchQuery.trim().toUpperCase()}"`;
+    } else {
+      sectionHeading.textContent = catObj ? catObj.label : 'TREMENDOUS NEWS';
+    }
+
+    sectionCountPill.textContent = `${list.length} ${list.length === 1 ? 'STORY' : 'STORIES'}`;
+    renderSpecialBanner();
+
+    if (list.length === 0) {
+      articlesGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>ZERO STORIES FOUND — VERY SAD!</h3>
+          <p>Even our best investigative sources couldn't find a match for "${escapeHtml(state.searchQuery)}".</p>
+          <button type="button" class="btn-primary" id="resetSearchBtn">RETURN TO FRONT PAGE</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('resetSearchBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          searchClearBtn.classList.remove('visible');
+          renderCategoryTabs();
+          renderArticles();
+        });
+      }
+      return;
+    }
+
+    articlesGrid.innerHTML = list
+      .map(
+        (article) => `
+          <article
+            class="article-card ${article.featured ? 'is-featured' : ''}"
+            data-article-id="${article.id}"
+            tabindex="0"
+            role="button"
+            aria-label="Read article: ${escapeHtml(article.headline)}"
+          >
+            <span class="${badgeClass(article.badgeTone)}">${escapeHtml(article.badge)}</span>
+            <h3 class="card-headline">${escapeHtml(article.headline)}</h3>
+            <p class="card-excerpt">${escapeHtml(article.excerpt)}</p>
+            <div class="card-footer">
+              <span class="card-date">${escapeHtml(article.date)}</span>
+              <span class="card-read-more">READ MORE →</span>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function openArticleModal(articleId) {
+    const article = articles.find((a) => a.id === articleId);
+    if (!article) return;
+
+    state.currentArticleId = articleId;
+    const catObj = categories.find((c) => c.id === article.category);
+
+    readerBadge.className = badgeClass(article.badgeTone);
+    readerBadge.style.marginBottom = '0';
+    readerBadge.textContent = article.badge;
+    readerCategory.textContent = catObj ? catObj.label : 'TREMENDOUS NEWS';
+    readerHeadline.textContent = article.headline;
+    readerByline.innerHTML = `By <strong>${escapeHtml(article.byline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
+
+    const paragraphs = article.body.map((p) => `<p>${escapeHtml(p)}</p>`);
+    if (article.quote) {
+      paragraphs.splice(1, 0, `<blockquote class="reader-quote">${escapeHtml(article.quote)}</blockquote>`);
+    }
+    const pegHtml = article.newsPeg
+      ? `<div style="margin:0 0 16px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}</div>`
+      : '';
+    readerContent.innerHTML = pegHtml + paragraphs.join('');
+
+    renderReaderReactions(articleId);
+    openModal('articleModal');
+  }
+
+  function renderReaderReactions(articleId) {
+    const data = getArticleReactionState(articleId);
+    const buttons = [
+      { key: 'tremendous', label: '👍 TREMENDOUS!', count: data.tremendous },
+      { key: 'bigly', label: '🔥 BIGLY!', count: data.bigly },
+      { key: 'fakenews', label: '😤 FAKE NEWS!', count: data.fakenews }
+    ];
+
+    readerReactions.innerHTML = buttons
+      .map(
+        (b) => `
+          <button
+            type="button"
+            class="reaction-btn ${data.userVoted[b.key] ? 'reacted' : ''}"
+            data-reaction-key="${b.key}"
+          >
+            <span>${b.label}</span>
+            <span>(${b.count})</span>
+          </button>
+        `
+      )
+      .join('');
+  }
+
+  function navigateArticle(direction) {
+    const visible = getVisibleArticles();
+    const list = visible.length > 0 ? visible : articles;
+    const idx = list.findIndex((a) => a.id === state.currentArticleId);
+    const nextIdx = idx === -1 ? 0 : (idx + direction + list.length) % list.length;
+    openArticleModal(list[nextIdx].id);
+  }
+
+  function openModal(modalId) {
+    closeAllModals();
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      const dialog = modal.querySelector('.modal-dialog');
+      if (dialog) dialog.scrollTop = 0;
+    }
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop.open').forEach((el) => {
+      el.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+  }
+
+  function renderPoll() {
+    pollBox.classList.toggle('poll-voted', state.pollVoted);
+    pollOptionsEl.innerHTML = pollChoices
+      .map(
+        (opt) => `
+          <button type="button" class="poll-option-btn" data-poll-id="${opt.id}">
+            <span class="poll-option-top">
+              <span>${escapeHtml(opt.label)}</span>
+              <span class="poll-pct">${state.pollVoted ? opt.pct + '%' : 'VOTE →'}</span>
+            </span>
+            <span class="poll-bar-track">
+              <span class="poll-bar-fill" style="width:${state.pollVoted ? Math.min(opt.pct * 2.5, 100) : 0}%"></span>
+            </span>
+          </button>
+        `
+      )
+      .join('');
+
+    if (state.pollVoted) {
+      pollFootnote.textContent = 'TOTAL APPROVAL: 104% — Thank you for participating in democracy (the best democracy).';
+    }
+  }
+
+  function generateHeadline() {
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const headline = `${pick(generatorParts.subjects)} ${pick(generatorParts.actions)} ${pick(generatorParts.tags)}`;
+    generatedHeadlineEl.textContent = headline;
+  }
+
+  function switchCategory(categoryId, shouldScroll) {
+    state.activeCategory = categoryId;
+    state.searchQuery = '';
+    searchInput.value = '';
+    searchClearBtn.classList.remove('visible');
+    renderCategoryTabs();
+    renderArticles();
+    if (shouldScroll) {
+      const bar = document.querySelector('.category-bar');
+      if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // ========================================================================
+  // Event Listeners
+  // ========================================================================
+
+  categoryTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-category-id]');
+    if (!btn) return;
+    switchCategory(btn.getAttribute('data-category-id'), false);
+  });
+
+  document.querySelectorAll('[data-nav-category]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchCategory(btn.getAttribute('data-nav-category'), true);
+    });
+  });
+
+  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal(btn.getAttribute('data-open-modal'));
+    });
+  });
+
+  mastheadHomeBtn.addEventListener('click', () => {
+    switchCategory('tremendous-news', false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  satireBadgeBtn.addEventListener('click', () => openModal('satireModal'));
+
+  tickerTrack.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-article-id]');
+    if (item) {
+      openArticleModal(item.getAttribute('data-article-id'));
+    }
+  });
+
+  articlesGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.article-card');
+    if (card) {
+      openArticleModal(card.getAttribute('data-article-id'));
+    }
+  });
+
+  articlesGrid.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const card = e.target.closest('.article-card');
+      if (card) {
+        e.preventDefault();
+        openArticleModal(card.getAttribute('data-article-id'));
+      }
+    }
+  });
+
+  searchInput.addEventListener('input', () => {
+    state.searchQuery = searchInput.value;
+    searchClearBtn.classList.toggle('visible', state.searchQuery.length > 0);
+    renderCategoryTabs();
+    renderArticles();
+  });
+
+  searchClearBtn.addEventListener('click', () => {
+    state.searchQuery = '';
+    searchInput.value = '';
+    searchClearBtn.classList.remove('visible');
+    renderCategoryTabs();
+    renderArticles();
+    searchInput.focus();
+  });
+
+  readerReactions.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-reaction-key]');
+    if (!btn || !state.currentArticleId) return;
+    const key = btn.getAttribute('data-reaction-key');
+    const data = getArticleReactionState(state.currentArticleId);
+    if (data.userVoted[key]) {
+      data.userVoted[key] = false;
+      data[key] = Math.max(0, data[key] - 1);
+    } else {
+      data.userVoted[key] = true;
+      data[key] += 1;
+    }
+    saveReactions();
+    renderReaderReactions(state.currentArticleId);
+  });
+
+  prevArticleBtn.addEventListener('click', () => navigateArticle(-1));
+  nextArticleBtn.addEventListener('click', () => navigateArticle(1));
+
+  shareArticleBtn.addEventListener('click', () => {
+    const article = articles.find((a) => a.id === state.currentArticleId);
+    if (!article) return;
+    const shareText = `THE TREMENDOUS TIMES (SATIRE): ${article.headline}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).then(
+        () => showToast('HEADLINE COPIED — SHARE IT BIGLY!'),
+        () => showToast('READY TO SHARE: ' + article.badge)
+      );
+    } else {
+      showToast('HEADLINE READY TO SHARE!');
+    }
+  });
+
+  pollOptionsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-poll-id]');
+    if (!btn) return;
+    const chosenId = btn.getAttribute('data-poll-id');
+    if (!state.pollVoted) {
+      const target = pollChoices.find((c) => c.id === chosenId);
+      if (target) target.pct += 1;
+      state.pollVoted = true;
+      renderPoll();
+      showToast('VOTE COUNTED! TOTAL APPROVAL NOW 105%!');
+    } else {
+      showToast('YOU ALREADY VOTED TREMENDOUSLY!');
+    }
+  });
+
+  generateHeadlineBtn.addEventListener('click', generateHeadline);
+
+  copyHeadlineBtn.addEventListener('click', () => {
+    const text = generatedHeadlineEl.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast('GENERATED HEADLINE COPIED!'),
+        () => showToast('HEADLINE COPIED!')
+      );
+    } else {
+      showToast('HEADLINE COPIED!');
+    }
+  });
+
+  tierGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.tier-card');
+    if (!card) return;
+    tierGrid.querySelectorAll('.tier-card').forEach((c) => c.classList.remove('selected'));
+    card.classList.add('selected');
+    state.selectedTier = card.getAttribute('data-tier');
+  });
+
+  subscribeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = subscribeEmail.value.trim();
+    if (!email) return;
+    subscribeSuccess.textContent = `★ WELCOME ABOARD, ${email.toUpperCase()}! You are now enrolled in the ${state.selectedTier} tier ($0/month). Many people are saying you're our best subscriber!`;
+    subscribeSuccess.classList.add('visible');
+    subscribeEmail.value = '';
+    showToast('SUBSCRIBED FOR $0 — VERY GENEROUS!');
+  });
+
+  // Modal close handlers
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', closeAllModals);
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeAllModals();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  // Initial render
+  renderDateline();
+  renderTicker();
+  renderCategoryTabs();
+  renderArticles();
+  renderPoll();
+  generateHeadline();
+})();
