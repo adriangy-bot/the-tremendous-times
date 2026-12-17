@@ -58,93 +58,178 @@ const OFFLINE = args.has('--offline');
 const providerArg = [...args].find((a) => a.startsWith('--provider='))?.split('=')[1] || 'auto';
 
 // ============================================================================
-// Curated Bespoke Editorial Illustration Library (14 Unique 16:9 Artworks)
+// Curated Bespoke AI Editorial Illustration Library (24 Unique 16:9 Artworks)
+// 100% AI-generated broadsheet satire art — ZERO external real news photos.
 // ============================================================================
 
 const ILLUSTRATION_LIBRARY = [
   {
-    id: 'whitehouse-podium',
-    path: './images/whitehouse-podium.jpg',
-    keywords: /\b(white house|president|trump|briefing|cabinet|executive order|oval office|press secretary|administration|florida|mar-a-lago|veto)\b/i,
-    caption: 'Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.'
+    id: 'senate-hearing',
+    path: './images/senate-hearing.jpg',
+    primary: /\b(testif\w*|hearing|subcommittee|oversight|senate committee|witness|grilled|questioned|lutnick)\b/i,
+    secondary: /\b(senate|panel|probe|inquiry|senators?)\b/i,
+    caption: 'AI editorial illustration: Lawmakers lean forward over a mahogany dais while an executive consults towering stacks of emergency folders.'
   },
   {
-    id: 'capitol-clock',
-    path: './images/capitol-clock.jpg',
-    keywords: /\b(congress|senate|house|speaker|lawmaker|bill|capitol|democrat|republican|fisa|legislation|committee|subcommittee|shutdown|deadline|hearing|testif)\b/i,
-    caption: 'Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.'
+    id: 'farm-bill',
+    path: './images/farm-bill.jpg',
+    primary: /\b(farm\w*|agricultur\w*|crop\w*|corn|soybean\w*|ranch\w*|livestock|harvest)\b/i,
+    secondary: /\b(rural|tractor|barn|midwest|food supply)\b/i,
+    caption: 'AI editorial illustration: Washington lawmakers inspect an impossibly long farm bill scroll while heartland farmers look on amused.'
+  },
+  {
+    id: 'healthcare-clinic',
+    path: './images/healthcare-clinic.jpg',
+    primary: /\b(medicaid|medicare|healthcare|health care|hospital\w*|clinic\w*|doctor\w*|medical|maternity|insurance|patient\w*|pharmacy|drug price\w*|vaccine\w*)\b/i,
+    secondary: /\b(health|benefits|billing|care|doctor)\b/i,
+    caption: 'AI editorial illustration: A neighborhood clinic front desk disappears beneath towering cliffs of healthcare paperwork.'
+  },
+  {
+    id: 'memorial-monument',
+    path: './images/memorial-monument.jpg',
+    primary: /\b(memorial|monument|lincoln|promenade|statue|national mall|architect\w*|renovation|ballroom|museum|landmark)\b/i,
+    secondary: /\b(marble|historic|panel|washington d\.c\.|federal panel)\b/i,
+    caption: 'AI editorial illustration: Federal inspectors measure neoclassical marble steps with oversized golden tape measures.'
+  },
+  {
+    id: 'sports-stadium',
+    path: './images/sports-stadium.jpg',
+    primary: /\b(sport\w*|tennis|football|basketball|baseball|soccer|olympic\w*|athlete\w*|ncaa|stadium|coach\w*|tournament|recruitment|championship|nfl|nba|mlb)\b/i,
+    secondary: /\b(player\w*|team|league|trophy|game)\b/i,
+    caption: 'AI editorial illustration: Referees wave oversized whistles across a college sports arena bursting with navy-and-crimson pennants.'
+  },
+  {
+    id: 'tech-chips',
+    path: './images/tech-chips.jpg',
+    primary: /\b(nvidia|semiconductor\w*|microchip\w*|gpu\w*|computing chips?|ai chips?|stolen.*chips?|chip exports?|intel|tsmc)\b/i,
+    secondary: /\b(chips?|silicon|processor\w*|trucks?|hardware)\b/i,
+    caption: 'AI editorial illustration: Sleek freight trucks haul giant glowing golden microchips down a California highway chased by engineers.'
+  },
+  {
+    id: 'school-classroom',
+    path: './images/school-classroom.jpg',
+    primary: /\b(school\w*|student\w*|teacher\w*|classroom\w*|education|campus\w*|university|college|homework|learning|ten commandments)\b/i,
+    secondary: /\b(kids?|youth|class|principal|curriculum)\b/i,
+    caption: 'AI editorial illustration: Retro desktop computers wearing tiny graduation caps raise robotic hands in an American classroom.'
+  },
+  {
+    id: 'philanthropy-gift',
+    path: './images/philanthropy-gift.jpg',
+    primary: /\b(donat\w*|philanthrop\w*|charit\w*|feeding america|food bank|mackenzie scott|nonprofit\w*|gift|foundation|generous)\b/i,
+    secondary: /\b(community|volunteer\w*|aid|grant|billion to)\b/i,
+    caption: 'AI editorial illustration: Community volunteers celebrate a giant crimson-ribboned golden gift crate overflowing with fresh produce.'
+  },
+  {
+    id: 'energy-geothermal',
+    path: './images/energy-geothermal.jpg',
+    primary: /\b(geothermal|fervo|solar|wind farm|nuclear|power grid|clean energy|renewable\w*|oil|gas|energy|electric\w*|utility|drilling|fuel)\b/i,
+    secondary: /\b(power|plant|carbon|emission\w*|green)\b/i,
+    caption: 'AI editorial illustration: A golden geothermal tower in a Western valley vents cheerful steam powering glowing skyline lightbulbs.'
+  },
+  {
+    id: 'broadcast-tv',
+    path: './images/broadcast-tv.jpg',
+    primary: /\b(bbc|fox news|fox|cnn|msnbc|cbs|nbc|abc|tv|television|broadcast\w*|anchor\w*|bartiromo|smartmatic|licence fee|license fee|cable news|network)\b/i,
+    secondary: /\b(studio|ratings|air|host|channel|video)\b/i,
+    caption: 'AI editorial illustration: Animated television anchors gesture dramatically at pie charts beneath towering studio broadcast cameras.'
   },
   {
     id: 'ai-robots',
     path: './images/ai-robots.jpg',
-    keywords: /\b(ai|artificial intelligence|robot|chatbot|openai|anthropic|meta|nvidia|google|silicon valley|algorithm|software|tech|cyber|shredded|data center)\b/i,
-    caption: 'Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.'
+    primary: /\b(ai|artificial intelligence|chatbot\w*|openai|anthropic|claude|chatgpt|meta|algorithm\w*|robot\w*|call cent\w*|genius bar|apple|google|software|cyber\w*|shredded)\b/i,
+    secondary: /\b(tech|silicon valley|app|digital|data|model\w*|computer\w*|online)\b/i,
+    caption: 'AI editorial illustration: Exceptionally polite corporate algorithms gather in navy suits to draft voluntary compliance scrolls.'
   },
   {
     id: 'wallstreet-charts',
     path: './images/wallstreet-charts.jpg',
-    keywords: /\b(dow|s&p|nasdaq|stock|wall street|trader|market|investor|shares|rally|selloff|tech stocks|vix|crypto|bitcoin|equity)\b/i,
-    caption: 'Editorial illustration: Floor traders demonstrate the newly patented 180-degree monitor inversion technique to restore bullish chart trajectories.'
+    primary: /\b(dow|s&p|nasdaq|stock\w*|wall street|trader\w*|shares|rally|selloff|vix|crypto\w*|bitcoin|investor\w*|bull market|bear market|ipo)\b/i,
+    secondary: /\b(market\w*|equity|finance|portfolio|index|earnings)\b/i,
+    caption: 'AI editorial illustration: Wall Street floor traders demonstrate the 180-degree monitor inversion technique to restore bullish charts.'
   },
   {
     id: 'fed-vault',
     path: './images/fed-vault.jpg',
-    keywords: /\b(fed|federal reserve|interest rate|inflation|ppi|cpi|warsh|powell|treasury|dollar|mortgage|recession|central bank|yield|gdp|economy|economic)\b/i,
-    caption: 'Editorial illustration: Central bankers carefully weigh America\'s unstoppable iced-latte habit against traditional monetary restraint.'
+    primary: /\b(fed|federal reserve|interest rate\w*|inflation|ppi|cpi|warsh|powell|treasury|dollar|mortgage\w*|recession|central bank|yield\w*|gdp|monetary)\b/i,
+    secondary: /\b(economy|economic|bank\w*|spending|jobs|tracker|wage\w*|payroll)\b/i,
+    caption: 'AI editorial illustration: Central bankers carefully weigh America\'s iced-latte habit against traditional monetary restraint.'
   },
   {
     id: 'global-summit',
     path: './images/global-summit.jpg',
-    keywords: /\b(g20|summit|nato|un|united nations|diplomat|macron|europe|britain|uk|canada|france|germany|ukraine|russia|allies|foreign|leader|miami|doral)\b/i,
-    caption: 'Editorial illustration: World leaders test forearm endurance beside a high-gloss golden lectern during coastal summit photo ops.'
+    primary: /\b(g20|summit|nato|united nations|diplomat\w*|macron|europe\w*|eu|britain|uk|canada|france|germany|ukraine|russia|zelenskyy|cuba|china|xi jinping|beijing|paris|foreign|allies|global|international)\b/i,
+    secondary: /\b(world|miami|doral|treaty|embassy|ambassador|overseas|nations?)\b/i,
+    caption: 'AI editorial illustration: Diplomats gather around an antique brass world globe ringed by international flags.'
   },
   {
     id: 'supreme-court',
     path: './images/supreme-court.jpg',
-    keywords: /\b(supreme court|scotus|judge|justice|court|lawsuit|sue|legal|attorney|doj|prison|trial|appeal|defamation|constitution|ruling|oath)\b/i,
-    caption: 'Editorial illustration: Clerks install an industrial espresso machine directly atop towering winter dockets outside the courthouse.'
+    primary: /\b(supreme court|scotus|indict\w*|judge\w*|justice\w*|court\w*|lawsuit\w*|sue\w*|suing|legal|attorney\w*|doj|trial\w*|appeal\w*|defamation|ruling\w*|oath|pardon\w*|criminal|ftc|settlement|investigati\w*)\b/i,
+    secondary: /\b(law\w*|constitution\w*|case|verdict|gavel|jury)\b/i,
+    caption: 'AI editorial illustration: Courthouse clerks balance an espresso machine atop towering winter dockets and leather law volumes.'
+  },
+  {
+    id: 'capitol-clock',
+    path: './images/capitol-clock.jpg',
+    primary: /\b(congress\w*|house|speaker|lawmaker\w*|capitol|democrat\w*|republican\w*|fisa|deadline|shutdown|censure|senate race|election\w*|voting|ballot|bipartisan|parliament)\b/i,
+    secondary: /\b(legislat\w*|committee|vote|budget|washington|hill|bill)\b/i,
+    caption: 'AI editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill carrying rolls of red tape.'
   },
   {
     id: 'space-rocket',
     path: './images/space-rocket.jpg',
-    keywords: /\b(space|spacex|starlink|rocket|nasa|mars|orbit|satellite|pentagon|defense|aerospace|launch|moon|airline|aviation|flight)\b/i,
-    caption: 'Editorial illustration: Federal auditors affix a ceremonial crimson parking clamp to an orbital booster pending Subcommittee Form 402-B.'
+    primary: /\b(space|spacex|starlink|rocket\w*|nasa|mars|orbit\w*|satellite\w*|aerospace|launch\w*|moon|airline\w*|aviation|flight\w*|airport\w*|pentagon|missile\w*)\b/i,
+    secondary: /\b(sky|defense|jet|astronaut|planet)\b/i,
+    caption: 'AI editorial illustration: Federal auditors affix a ceremonial crimson parking clamp to an orbital booster on the launchpad.'
   },
   {
     id: 'covfefe-desk',
     path: './images/covfefe-desk.jpg',
-    keywords: /\b(covfefe|midnight|late-night|social media|post|viral|timeline|2026|book|library|dictionary|language|typo|sleep|night|holiday)\b/i,
-    caption: 'Editorial illustration: Ambient covfefe steam rises across an ornate midnight study while overnight fact-checkers stay on high alert.'
+    primary: /\b(covfefe|midnight|late-night|social media|viral|timeline|2026|typo|uncanny|poster\w*|takeaway|signs? of the times|book\w*|dictionary)\b/i,
+    secondary: /\b(post|night|coffee|language|trend\w*|internet)\b/i,
+    caption: 'AI editorial illustration: Mysterious covfefe steam rises across a moonlit mahogany study as overnight editors stay alert.'
   },
   {
     id: 'winter-sunshine',
     path: './images/winter-sunshine.jpg',
-    keywords: /\b(weather|storm|snow|blizzard|wind|cold|winter|rain|fog|el nino|forecast|temperature|climate|hurricane|heat|flood|boston|seattle|california)\b/i,
-    caption: 'Editorial illustration: Chief meteorologists hold firm to a 100% sunshine outlook despite minor gusts and airborne lawn decor.'
+    primary: /\b(weather|storm\w*|snow\w*|blizzard\w*|wind\w*|cold|winter|rain\w*|fog|el nino|forecast\w*|temperature\w*|hurricane\w*|heat|flood\w*|climate|drought|ice|boston|seattle|wildlife|bird\w*|extinct\w*|species|forest\w*|ocean\w*|glacier\w*)\b/i,
+    secondary: /\b(environment|season\w*|sky|sunshine|wildfire|arctic|alaska|nature)\b/i,
+    caption: 'AI editorial illustration: Meteorologists hold up a giant golden cardboard sun while winter gusts sweep across town.'
   },
   {
     id: 'media-press',
     path: './images/media-press.jpg',
-    keywords: /\b(media|press|journalist|news|bbc|cnn|poll|gallup|survey|traffic|substack|newspaper|broadcast|reporter|water|fact check|ratings)\b/i,
-    caption: 'Editorial illustration: Investigative broadsheet inspectors deploy an oversized brass lens to verify that rival papers lack sufficient gold stars.'
+    primary: /\b(media|press|journalist\w*|newspaper\w*|poll\w*|gallup|survey\w*|traffic|substack|cartoon\w*|fact check|editorial|guardian view|newsroom|reporter\w*)\b/i,
+    secondary: /\b(news|headline\w*|publish\w*|magazine|reader\w*|article\w*)\b/i,
+    caption: 'AI editorial illustration: Broadsheet inspectors deploy a giant brass magnifying glass across a swirling newsroom.'
   },
   {
     id: 'trade-ships',
     path: './images/trade-ships.jpg',
-    keywords: /\b(trade|tariff|china|xi|chip|semiconductor|export|import|oil|gas|energy|supply chain|port|cargo|farm|farmer|agriculture|bailout)\b/i,
-    caption: 'Editorial illustration: Mega-freighters haul towering golden microchips into harbor while diplomats wave enthusiastically from the pier.'
+    primary: /\b(trade|tariff\w*|export\w*|import\w*|supply chain|port\w*|cargo|shipping|customs|freight|container\w*)\b/i,
+    secondary: /\b(commerce|goods|factory|manufactur\w*|global trade)\b/i,
+    caption: 'AI editorial illustration: Cargo ships haul towering golden crates into harbor under crimson cranes while diplomats wave.'
   },
   {
     id: 'grocery-cart',
     path: './images/grocery-cart.jpg',
-    keywords: /\b(price|grocery|bread|egg|retail|shop|consumer|recall|food|diaper|family|cost|housing|rent|healthcare|billing|maternity|hospital|cost of living)\b/i,
-    caption: 'Editorial illustration: Shoppers marvel at a luxury-trimmed grocery cart overflowing with fiercely priced breakfast staples.'
+    primary: /\b(grocery|groceries|bread|egg\w*|retail|shop\w*|consumer\w*|recall|food|diaper\w*|cost of living|supermarket|price tag\w*|store\w*|prices)\b/i,
+    secondary: /\b(family|household|wallet|cart|market|buy\w*)\b/i,
+    caption: 'AI editorial illustration: Shoppers marvel at a gold-trimmed grocery cart overflowing with fiercely priced staples.'
   },
   {
     id: 'opinion-podium',
     path: './images/opinion-podium.jpg',
-    keywords: /\b(opinion|op-ed|debate|editorial|essay|psychologist|therapy|school|student|sport|culture|essay|critic|column|viewpoint|divided)\b/i,
-    caption: 'Editorial illustration: Pundits assemble around the velvet opinion soapbox armed with brass megaphones and 100% certainty.'
+    primary: /\b(opinion|op-ed|debate\w*|essay|psychologist\w*|therap\w*|genius|critic\w*|column\w*|viewpoint|knowledge|human|philosophy|culture|syndrome)\b/i,
+    secondary: /\b(view|argument|ideas?|think|mind|why|should)\b/i,
+    caption: 'AI editorial illustration: Commentators gather around a velvet opinion soapbox armed with antique brass megaphones.'
+  },
+  {
+    id: 'whitehouse-podium',
+    path: './images/whitehouse-podium.jpg',
+    primary: /\b(white house|oval office|executive order|press secretary|press briefing|mar-a-lago|west palm beach|cabinet|veto|presidential)\b/i,
+    secondary: /\b(president|trump|administration|florida|briefing|podium|federal)\b/i,
+    caption: 'AI editorial illustration: Press pool correspondents lean forward with notepads before an extra-gilded briefing podium.'
   }
 ];
 
@@ -158,23 +243,45 @@ const CATEGORY_FALLBACK_IMAGE = {
   'weather': 'winter-sunshine'
 };
 
-function pickFallbackIllustration(catId, headlineText) {
-  let best = null;
-  let bestScore = 0;
+function pickAiIllustration(catId, headlineTitle, usedInCategory) {
+  const scored = ILLUSTRATION_LIBRARY.map((img) => {
+    const pMatches = headlineTitle.match(new RegExp(img.primary.source, 'gi'));
+    const sMatches = headlineTitle.match(new RegExp(img.secondary.source, 'gi'));
+    const score = (pMatches ? pMatches.length * 4 : 0) + (sMatches ? sMatches.length : 0);
+    return { img, score };
+  }).sort((a, b) => b.score - a.score);
 
-  for (const img of ILLUSTRATION_LIBRARY) {
-    const matches = headlineText.match(new RegExp(img.keywords.source, 'gi'));
-    const score = matches ? matches.length : 0;
-    if (score > bestScore) {
-      bestScore = score;
-      best = img;
+  const topScore = scored[0]?.score || 0;
+
+  // Prefer an unused illustration ONLY if it is genuinely relevant (at least >= 4 and close to topScore)
+  if (topScore >= 4) {
+    const minAcceptable = Math.max(4, Math.ceil(topScore * 0.75));
+    const bestUnused = scored.find((entry) => entry.score >= minAcceptable && !usedInCategory.has(entry.img.id));
+    if (bestUnused) {
+      usedInCategory.add(bestUnused.img.id);
+      return bestUnused.img;
     }
+    usedInCategory.add(scored[0].img.id);
+    return scored[0].img;
   }
 
-  if (best && bestScore > 0) return best;
+  // Secondary match when headline has moderate topical signal
+  const secondaryUnused = scored.find((entry) => entry.score >= 2 && !usedInCategory.has(entry.img.id));
+  if (secondaryUnused) {
+    usedInCategory.add(secondaryUnused.img.id);
+    return secondaryUnused.img;
+  }
 
+  if (topScore >= 2) {
+    usedInCategory.add(scored[0].img.id);
+    return scored[0].img;
+  }
+
+  // Clean category default when headline is completely general
   const defaultId = CATEGORY_FALLBACK_IMAGE[catId] || 'whitehouse-podium';
-  return ILLUSTRATION_LIBRARY.find((img) => img.id === defaultId) || ILLUSTRATION_LIBRARY[0];
+  const fallback = ILLUSTRATION_LIBRARY.find((img) => img.id === defaultId) || ILLUSTRATION_LIBRARY[0];
+  usedInCategory.add(fallback.id);
+  return fallback;
 }
 
 // ============================================================================
@@ -452,7 +559,7 @@ async function fetchFeed(feedEntry) {
 }
 
 const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
+  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
 
 function isSuitableForSatire(title) {
   return !SENSITIVE_OR_PROMO_REGEX.test(title);
@@ -460,7 +567,6 @@ function isSuitableForSatire(title) {
 
 async function collectHeadlinesByCategory() {
   const usedTitles = new Set();
-  const usedImages = new Set();
   const result = {};
   let liveFetchedCount = 0;
 
@@ -472,24 +578,19 @@ async function collectHeadlinesByCategory() {
         try {
           const items = await fetchFeed(feedEntry);
           pool.push(...items);
-          if (pool.filter((i) => i.imageUrl).length >= cat.count * 3) break;
+          if (pool.length >= cat.count * 4) break;
         } catch (err) {
           console.warn(`  [warn] Feed failed (${feedEntry.url || feedEntry}): ${err.message}`);
         }
       }
     }
 
-    // Prioritize items that carry their own real story photo
-    pool.sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl)));
-
     const chosen = [];
     for (const item of pool) {
       if (!isSuitableForSatire(item.title)) continue;
       const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       if (!key || usedTitles.has(key)) continue;
-      if (item.imageUrl && usedImages.has(item.imageUrl)) continue;
       usedTitles.add(key);
-      if (item.imageUrl) usedImages.add(item.imageUrl);
       chosen.push(item);
       liveFetchedCount++;
       if (chosen.length >= cat.count) break;
@@ -783,20 +884,9 @@ function estimateReadTime(paragraphs) {
   return `${mins} MIN READ`;
 }
 
-function buildStoryCaption(item, fallbackImg) {
-  if (item.imageUrl) {
-    if (item.imageDesc && item.imageDesc.length > 20) {
-      const credit = item.imageCredit ? ` (${item.imageCredit})` : ` (${item.source})`;
-      return `${item.imageDesc}${credit}`;
-    }
-    const credit = item.imageCredit ? `Photo: ${item.imageCredit} via ${item.source}` : `Photo via ${item.source}`;
-    return `${credit} — File scene connected to today's report: "${cleanWireTitle(item.title)}."`;
-  }
-  return fallbackImg.caption;
-}
-
 function buildLongFormBuiltin(cat, items, todayShort) {
   const profile = BUILTIN_PROFILES[cat.id] || BUILTIN_PROFILES['tremendous-news'];
+  const usedInCategory = new Set();
 
   return items.map((item, idx) => {
     const badgeObj = profile.badges[idx % profile.badges.length];
@@ -809,9 +899,7 @@ function buildLongFormBuiltin(cat, items, todayShort) {
     const citizen = CITIZEN_VOICES[(idx + cat.count) % CITIZEN_VOICES.length];
     const expert = EXPERT_VOICES[(idx * 2 + cat.prefix.charCodeAt(0)) % EXPERT_VOICES.length];
 
-    const fallbackImg = pickFallbackIllustration(cat.id, `${item.title} ${item.description || ''}`);
-    const imageSrc = item.imageUrl || fallbackImg.path;
-    const imageCaption = buildStoryCaption(item, fallbackImg);
+    const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
     const cleanTitle = cleanWireTitle(item.title);
     const lowerTopic = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
@@ -856,9 +944,9 @@ function buildLongFormBuiltin(cat, items, todayShort) {
       date: todayShort,
       byline,
       readTime: estimateReadTime(body),
-      image: imageSrc,
-      fallbackImage: fallbackImg.path,
-      imageCaption,
+      image: aiImg.path,
+      fallbackImage: aiImg.path,
+      imageCaption: aiImg.caption,
       newsPeg: `${item.source} (${todayShort}): ${item.title}`,
       headline,
       subheading,
@@ -891,7 +979,7 @@ Return ONLY valid JSON: an array of exactly ${items.length} objects matching thi
     "byline": "Funny satirical reporter name and beat",
     "headline": "PUNCHY ALL-CAPS SATIRICAL HEADLINE",
     "subheading": "PUNCHY ALL-CAPS MID-ARTICLE SUBHEADING",
-    "imageCaption": "Witty 1-sentence satirical newspaper illustration caption matching the story",
+    "imageCaption": "Witty 1-sentence satirical AI editorial illustration caption matching the story",
     "excerpt": "2-sentence witty newspaper summary excerpt for the front-page card",
     "quote": "\"Funny exaggerated pull quote in quotes\"",
     "facts": ["Funny stat #1", "Funny stat #2", "Funny stat #3"],
@@ -978,9 +1066,10 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
       throw new Error(`Expected ${items.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
     }
 
+    const usedInCategory = new Set();
     return aiRows.map((row, idx) => {
       const item = items[idx];
-      const fallbackImg = pickFallbackIllustration(cat.id, `${item.title} ${row.headline || ''}`);
+      const aiImg = pickAiIllustration(cat.id, `${item.title} ${row.headline || ''}`, usedInCategory);
       const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
       return {
         id: `${cat.prefix}-${idx + 1}`,
@@ -991,9 +1080,9 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
         date: todayShort,
         byline: String(row.byline || 'John Barron, Staff Correspondent'),
         readTime: estimateReadTime(body),
-        image: item.imageUrl || fallbackImg.path,
-        fallbackImage: fallbackImg.path,
-        imageCaption: String(row.imageCaption || buildStoryCaption(item, fallbackImg)),
+        image: aiImg.path,
+        fallbackImage: aiImg.path,
+        imageCaption: String(row.imageCaption || aiImg.caption),
         newsPeg: `${item.source} (${todayShort}): ${item.title}`,
         headline: String(row.headline || item.title).toUpperCase(),
         subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),
