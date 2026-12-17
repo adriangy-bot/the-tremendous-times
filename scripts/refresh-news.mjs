@@ -279,7 +279,7 @@ async function fetchFeed(url) {
 
 // Automatically skip tragic violent crime, fatalities, obituaries, and podcast promos
 const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now)\b/i;
+  /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now)\b/i;
 
 function isSuitableForSatire(title) {
   return !SENSITIVE_OR_PROMO_REGEX.test(title);

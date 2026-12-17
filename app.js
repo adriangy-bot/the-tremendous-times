@@ -3,10 +3,11 @@
 // ============================================================================
 
 (function () {
-  const categories = window.TREMENDOUS_CATEGORIES || [];
-  const articles = window.TREMENDOUS_ARTICLES || [];
-  const tickerItems = window.TREMENDOUS_TICKER || [];
-  const generatorParts = window.TREMENDOUS_GENERATOR_PARTS;
+  let categories = window.TREMENDOUS_CATEGORIES || [];
+  let articles = window.TREMENDOUS_ARTICLES || [];
+  let tickerItems = window.TREMENDOUS_TICKER || [];
+  let generatorParts = window.TREMENDOUS_GENERATOR_PARTS;
+  let edition = window.TREMENDOUS_EDITION || null;
 
   const state = {
     activeCategory: 'tremendous-news',
@@ -106,7 +107,6 @@
   }
 
   function renderDateline() {
-    const edition = window.TREMENDOUS_EDITION;
     const formatted =
       (edition && edition.dateLabel) ||
       new Date()
@@ -118,10 +118,21 @@
         })
         .toUpperCase();
 
+    let updatedTag = 'THE BEST VOLUME';
+    if (edition && edition.generatedAt) {
+      const updatedDate = new Date(edition.generatedAt);
+      if (!Number.isNaN(updatedDate.getTime())) {
+        const timeStr = updatedDate
+          .toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+          .toUpperCase();
+        updatedTag = `REFRESHED ${timeStr}`;
+      }
+    }
+
     datelineBar.innerHTML =
       formatted +
       ' <span class="dateline-sep">|</span> VOL. 1, NO. 1' +
-      ' <span class="dateline-sep">|</span> THE BEST VOLUME' +
+      ` <span class="dateline-sep">|</span> ${updatedTag}` +
       ' <span class="dateline-sep">|</span> PRICE: FREE (VERY GENEROUS)';
   }
 
@@ -573,6 +584,34 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
+  async function loadFreshEdition() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const res = await fetch(`./articles.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (!payload || !Array.isArray(payload.articles) || payload.articles.length === 0) return;
+
+      const currentStamp = edition && edition.generatedAt;
+      const freshStamp = payload.edition && payload.edition.generatedAt;
+      if (freshStamp && freshStamp === currentStamp) return;
+
+      if (payload.edition) edition = payload.edition;
+      if (Array.isArray(payload.categories) && payload.categories.length) categories = payload.categories;
+      if (Array.isArray(payload.ticker) && payload.ticker.length) tickerItems = payload.ticker;
+      articles = payload.articles;
+      if (payload.generatorParts) generatorParts = payload.generatorParts;
+
+      renderDateline();
+      renderTicker();
+      renderCategoryTabs();
+      renderArticles();
+      generateHeadline();
+    } catch (_) {
+      // Silently keep bundled articles.js if offline
+    }
+  }
+
   // Initial render
   renderDateline();
   renderTicker();
@@ -580,4 +619,5 @@
   renderArticles();
   renderPoll();
   generateHeadline();
+  loadFreshEdition();
 })();
