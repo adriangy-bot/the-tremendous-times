@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adriangy-bot.github.io/the-tremendous-times/sitemap.xml

@@ -417,8 +417,58 @@
 
     readerContent.innerHTML = figureHtml + pegHtml + blocks.join('');
 
+    updateArticleShareLinks(article);
+    syncArticleUrl(article.id);
+    document.title = `${article.headline} | The Tremendous Times`;
+
     renderReaderReactions(articleId);
     openModal('articleModal');
+  }
+
+  function getArticleShareUrl(article) {
+    const base =
+      window.location.protocol === 'file:'
+        ? 'https://adriangy-bot.github.io/the-tremendous-times/'
+        : `${window.location.origin}${window.location.pathname}`;
+    const params = new URLSearchParams();
+    const dateKey = state.activeDateKey || (edition && edition.dateKey);
+    if (dateKey) params.set('edition', dateKey);
+    if (article && article.id) params.set('article', article.id);
+    return `${base}?${params.toString()}`;
+  }
+
+  function syncArticleUrl(articleId) {
+    if (window.location.protocol === 'file:' || !window.history || !window.history.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      if (articleId) {
+        const dateKey = state.activeDateKey || (edition && edition.dateKey);
+        if (dateKey) url.searchParams.set('edition', dateKey);
+        url.searchParams.set('article', articleId);
+      } else {
+        url.searchParams.delete('article');
+      }
+      window.history.replaceState(null, '', url.toString());
+    } catch (_) {
+      // Ignore URL update errors
+    }
+  }
+
+  function updateArticleShareLinks(article) {
+    const shareUrl = getArticleShareUrl(article);
+    const shareText = `${article.headline} (The Tremendous Times — 100% Satire)`;
+    const shareXBtn = document.getElementById('shareXBtn');
+    const shareWaBtn = document.getElementById('shareWaBtn');
+    const shareRedditBtn = document.getElementById('shareRedditBtn');
+    if (shareXBtn) {
+      shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+    }
+    if (shareWaBtn) {
+      shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+    }
+    if (shareRedditBtn) {
+      shareRedditBtn.href = `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
+    }
   }
 
   function renderReaderReactions(articleId) {
@@ -454,7 +504,7 @@
   }
 
   function openModal(modalId) {
-    closeAllModals();
+    closeAllModals(modalId === 'articleModal');
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.classList.add('open');
@@ -464,11 +514,15 @@
     }
   }
 
-  function closeAllModals() {
+  function closeAllModals(keepArticleUrl) {
     document.querySelectorAll('.modal-backdrop.open').forEach((el) => {
       el.classList.remove('open');
     });
     document.body.style.overflow = '';
+    if (!keepArticleUrl) {
+      syncArticleUrl(null);
+      document.title = 'The Tremendous Times — The Best Newspaper. Everyone Says So.';
+    }
   }
 
   function renderPoll() {
@@ -613,14 +667,15 @@
   shareArticleBtn.addEventListener('click', () => {
     const article = articles.find((a) => a.id === state.currentArticleId);
     if (!article) return;
-    const shareText = `THE TREMENDOUS TIMES (SATIRE): ${article.headline}`;
+    const shareUrl = getArticleShareUrl(article);
+    const shareText = `${article.headline} — ${shareUrl}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareText).then(
-        () => showToast('HEADLINE COPIED — SHARE IT BIGLY!'),
-        () => showToast('READY TO SHARE: ' + article.badge)
+      navigator.clipboard.writeText(shareUrl).then(
+        () => showToast('🔗 DIRECT STORY LINK COPIED — SHARE IT BIGLY!'),
+        () => showToast('🔗 LINK READY: ' + shareUrl)
       );
     } else {
-      showToast('HEADLINE READY TO SHARE!');
+      showToast('🔗 LINK READY: ' + shareText.slice(0, 60));
     }
   });
 
@@ -886,10 +941,26 @@
       // Fall back to single current edition
     }
 
-    // Check if user opened a direct ?edition=YYYY-MM-DD link
-    const requestedKey = new URLSearchParams(window.location.search).get('edition');
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedKey = urlParams.get('edition');
+    const requestedArticleId = urlParams.get('article');
+
+    const maybeOpenDeepLinkedArticle = () => {
+      if (!requestedArticleId) return;
+      const target = articles.find((a) => a.id === requestedArticleId);
+      if (target) {
+        if (target.category && state.activeCategory !== target.category) {
+          state.activeCategory = target.category;
+          renderCategoryTabs();
+          renderArticles();
+        }
+        openArticleModal(target.id);
+      }
+    };
+
     if (requestedKey && archiveEditions.some((e) => e.dateKey === requestedKey)) {
       await loadEditionByDateKey(requestedKey);
+      maybeOpenDeepLinkedArticle();
       return;
     }
 
@@ -900,9 +971,9 @@
         const payload = await res.json();
         const currentStamp = edition && edition.generatedAt;
         const freshStamp = payload?.edition?.generatedAt;
-        const hasCachedLocalImg = articles.some((a) => a.image && !/^https?:\/\//i.test(a.image));
-        if (payload && Array.isArray(payload.articles) && payload.articles.length > 0 && (freshStamp !== currentStamp || hasCachedLocalImg)) {
+        if (payload && Array.isArray(payload.articles) && payload.articles.length > 0 && freshStamp !== currentStamp) {
           applyEditionPayload(payload, payload.edition?.dateKey);
+          maybeOpenDeepLinkedArticle();
           return;
         }
       }
@@ -911,6 +982,7 @@
     }
 
     renderArchiveControls();
+    maybeOpenDeepLinkedArticle();
   }
 
   // Edition archive UI events

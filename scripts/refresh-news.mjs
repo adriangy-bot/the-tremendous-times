@@ -40,6 +40,7 @@ import {
   UNIQUE_FACT_GENERATORS
 } from './satire-pools.mjs';
 import { createPhotoDedupState, fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
+import { generateRssAndSitemap } from './generate-feeds.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1652,6 +1653,9 @@ async function main() {
 
   await fs.writeFile(indexTmp, JSON.stringify(mergedIndex, null, 2) + '\n', 'utf8');
   await fs.rename(indexTmp, indexPath);
+
+  const feeds = await generateRssAndSitemap(ROOT_DIR, payload, mergedIndex);
+  console.log(`✓ Updated RSS & Sitemap  -> ${feeds.rssPath} (${feeds.itemCount} items)`);
 
   const pruned = await pruneUnusedPhotos(ROOT_DIR);
   if (pruned > 0) {

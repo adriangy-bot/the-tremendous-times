@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "tremendous-times-bot"
           git config user.email "bot@tremendoustimes.local"
-          git add -A articles.js articles.json editions/ images/photos/
+          git add -A articles.js articles.json editions/ images/photos/ rss.xml sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

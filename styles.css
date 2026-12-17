@@ -2255,12 +2255,117 @@ a {
   color: #f0f4ff;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-condensed);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 .footer-copy {
   font-size: 11.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #9fb3d9;
   margin: 0;
+}
+
+.reader-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #f5f7fc;
+  border: 1.5px solid #d5ddf0;
+  border-left: 4px solid var(--navy);
+}
+
+.reader-share-label {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.reader-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 5px;
+  border: 1.5px solid var(--navy);
+  background: #ffffff;
+  color: var(--navy);
+  font-family: var(--font-condensed);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.share-pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.share-pill-btn--copy {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+}
+
+.share-pill-btn--copy:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+.share-pill-btn--x:hover {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.share-pill-btn--wa:hover {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.share-pill-btn--reddit:hover {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
 }
 
 /* ==========================================================================

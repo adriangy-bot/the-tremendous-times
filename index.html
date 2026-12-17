@@ -4,11 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Tremendous Times — The Best Newspaper. Everyone Says So.</title>
-  <meta name="description" content="The Tremendous Times — Satirical broadsheet featuring Tremendous News, Perfect Opinions, Economy, World News, Fake News Corner, Covfefe Watch, and Beautiful Weather." />
+  <meta name="description" content="The Tremendous Times — 100% satirical U.S. broadsheet refreshed daily with 42 custom AI satire stories, editorial cartoons, fake classifieds, horoscopes, and open-licensed photos." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://adriangy-bot.github.io/the-tremendous-times/" />
+  <link rel="alternate" type="application/rss+xml" title="The Tremendous Times — Daily Satire RSS" href="./rss.xml" />
+  <meta name="theme-color" content="#08245c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Tremendous Times" />
+  <meta property="og:title" content="The Tremendous Times — The Best Newspaper. Everyone Says So." />
+  <meta property="og:description" content="Daily 100% satirical U.S. broadsheet featuring 42 fresh stories, editorial cartoon caption contest, fake classifieds, horoscopes, and 147 fake trophies." />
+  <meta property="og:url" content="https://adriangy-bot.github.io/the-tremendous-times/" />
+  <meta property="og:image" content="https://adriangy-bot.github.io/the-tremendous-times/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Tremendous Times — 100% Satire Daily U.S. News Parody" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Tremendous Times — Daily U.S. News Satire" />
+  <meta name="twitter:description" content="42 fresh satirical U.S. news stories daily, editorial cartoon caption contest, fake ads, horoscopes, and 147 fake trophies." />
+  <meta name="twitter:image" content="https://adriangy-bot.github.io/the-tremendous-times/images/og-cover.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "The Tremendous Times",
+      "alternateName": "The Best Newspaper. Everyone Says So.",
+      "url": "https://adriangy-bot.github.io/the-tremendous-times/",
+      "description": "100% satirical parody broadsheet covering top daily U.S. news, economy, world diplomacy, media, tech, and weather.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "The Tremendous Times",
+        "url": "https://adriangy-bot.github.io/the-tremendous-times/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://adriangy-bot.github.io/the-tremendous-times/images/og-cover.jpg"
+        }
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217p" />
+  <link rel="stylesheet" href="./styles.css?v=20261217q" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -245,6 +282,13 @@
         <strong>★ OFFICIAL SATIRE DISCLAIMER ★</strong><br />
         The Tremendous Times is a 100% satirical parody publication. All stories, headlines, quotes, polls, executive orders, and covfefe alerts on this website are fictional works of comedy and political/media satire intended purely for entertainment.
       </div>
+      <div class="footer-links">
+        <a href="./awards.html">🏆 Trophy Vault</a>
+        <span aria-hidden="true">•</span>
+        <a href="./rss.xml" target="_blank" rel="noopener noreferrer">📡 Daily RSS Feed</a>
+        <span aria-hidden="true">•</span>
+        <a href="./sitemap.xml" target="_blank" rel="noopener noreferrer">🗺️ Sitemap</a>
+      </div>
       <p class="footer-copy">© 2026 THE TREMENDOUS TIMES — VOL. 1, NO. 1 — ALL RIGHTS RESERVED (THE BEST RIGHTS)</p>
     </div>
   </footer>
@@ -269,10 +313,18 @@
         <p class="reader-byline" id="readerByline"></p>
         <div class="reader-content" id="readerContent"></div>
         <div class="reader-reactions" id="readerReactions"></div>
+        <div class="reader-share-bar" id="readerShareBar" aria-label="Share this satirical article">
+          <span class="reader-share-label">📣 SHARE THIS STORY:</span>
+          <div class="reader-share-buttons">
+            <button type="button" class="share-pill-btn share-pill-btn--copy" id="shareArticleBtn">🔗 COPY DIRECT LINK</button>
+            <a class="share-pill-btn share-pill-btn--x" id="shareXBtn" href="#" target="_blank" rel="noopener noreferrer">𝕏 POST ON X</a>
+            <a class="share-pill-btn share-pill-btn--wa" id="shareWaBtn" href="#" target="_blank" rel="noopener noreferrer">💬 WHATSAPP</a>
+            <a class="share-pill-btn share-pill-btn--reddit" id="shareRedditBtn" href="#" target="_blank" rel="noopener noreferrer">🟠 REDDIT</a>
+          </div>
+        </div>
         <div class="reader-nav">
           <button type="button" class="btn-secondary" id="prevArticleBtn">← PREVIOUS STORY</button>
           <div class="reader-nav-actions">
-            <button type="button" class="btn-secondary" id="shareArticleBtn">SHARE STORY</button>
             <button type="button" class="btn-danger" data-close-modal aria-label="Close article">✕ CLOSE</button>
           </div>
           <button type="button" class="btn-primary" id="nextArticleBtn">NEXT STORY →</button>
@@ -453,7 +505,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./articles.js?v=20261217p"></script>
-  <script src="./app.js?v=20261217p"></script>
+  <script src="./articles.js?v=20261217q"></script>
+  <script src="./app.js?v=20261217q"></script>
 </body>
 </html>
