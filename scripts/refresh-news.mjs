@@ -1388,14 +1388,22 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
         const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
         const photo = buildPhotoAttribution(item, aiImg);
         const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
+        const rawBadge = String(row.badge || 'BREAKING').toUpperCase().replace(/\s+/g, ' ').trim();
+        const safeBadge =
+          rawBadge.length <= 24
+            ? rawBadge
+            : rawBadge.slice(0, 24).replace(/\s+\S*$/, '').trim() || 'BREAKING';
+        const safeByline = String(row.byline || 'John Barron, Staff Correspondent')
+          .replace(/^By\s+/i, '')
+          .trim();
         results.push({
           id: `${cat.prefix}-${idx + 1}`,
           category: cat.id,
-          badge: String(row.badge || 'BREAKING').toUpperCase().slice(0, 20),
+          badge: safeBadge,
           badgeTone: ['crimson', 'navy', 'gold'].includes(row.badgeTone) ? row.badgeTone : 'crimson',
           featured: idx === 0,
           date: todayShort,
-          byline: String(row.byline || 'John Barron, Staff Correspondent'),
+          byline: safeByline,
           readTime: estimateReadTime(body),
           image: photo.image,
           fallbackImage: photo.fallbackImage,

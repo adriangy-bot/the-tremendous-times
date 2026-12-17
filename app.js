@@ -357,7 +357,8 @@
     readerBadge.textContent = article.badge;
     readerCategory.textContent = catObj ? catObj.label : 'TREMENDOUS NEWS';
     readerHeadline.textContent = article.headline;
-    readerByline.innerHTML = `By <strong>${escapeHtml(article.byline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
+    const cleanByline = String(article.byline || 'Staff Correspondent').replace(/^By\s+/i, '').trim();
+    readerByline.innerHTML = `By <strong>${escapeHtml(cleanByline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
 
     const imgSrc = article.image || '';
     const captionText =

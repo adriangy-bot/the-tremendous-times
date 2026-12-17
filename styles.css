@@ -283,6 +283,12 @@ a {
   z-index: 2;
 }
 
+.ticker-label--trophy {
+  background: var(--navy);
+  color: var(--gold);
+  border-right: 2px solid var(--gold);
+}
+
 .ticker-siren {
   display: inline-block;
   font-size: 13px;
@@ -296,16 +302,19 @@ a {
 
 .ticker-viewport {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   position: relative;
+  padding-left: 16px;
 }
 
 .ticker-track {
   display: flex;
   align-items: center;
   white-space: nowrap;
+  padding-left: 12px;
   will-change: transform;
   animation: ticker-scroll 48s linear infinite;
 }
@@ -489,6 +498,8 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .edition-bar-label {
@@ -501,6 +512,8 @@ a {
 }
 
 .edition-select {
+  max-width: 100%;
+  min-width: 0;
   padding: 6px 10px;
   border: 1.5px solid var(--navy);
   background: #ffffff;
@@ -509,6 +522,7 @@ a {
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  text-overflow: ellipsis;
 }
 
 .edition-step-btn,
@@ -2813,12 +2827,105 @@ a {
     padding: 46px 14px 16px;
   }
 
+  .ticker-label {
+    padding: 6px 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    gap: 5px;
+  }
+
+  .nav-star {
+    display: none;
+  }
+
+  .primary-nav-inner {
+    gap: 6px 8px;
+    padding: 8px 10px;
+  }
+
+  .primary-nav-link {
+    font-size: 10.5px;
+    padding: 3px 6px;
+  }
+
+  .primary-nav-cta {
+    margin-left: 0;
+  }
+
+  /* Un-stick category bar on phones so it doesn't consume 20%+ of screen height while reading */
+  .category-bar {
+    position: static;
+  }
+
+  .category-bar-inner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .category-tab {
+    padding: 6px 9px;
+  }
+
+  .category-tab-label {
+    font-size: 11px;
+  }
+
+  .category-tab-sub {
+    display: none;
+  }
+
+  .edition-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .edition-bar-left,
+  .edition-bar-right {
+    width: 100%;
+  }
+
+  .edition-select {
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 11.5px;
+  }
+
+  .edition-step-btn,
+  .edition-browse-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .cartoon-nav-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .cartoon-nav-controls .feature-action-btn {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .cartoon-counter-pill {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
   .horoscope-shell {
-    padding: 18px 16px;
+    padding: 18px 14px;
   }
 
   .zodiac-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .zodiac-btn {
+    padding: 8px 6px;
+    font-size: 11.5px;
   }
 
   .horoscope-meta-grid {
@@ -2826,7 +2933,12 @@ a {
   }
 
   .awards-hero {
-    padding: 20px 18px;
+    padding: 18px 14px;
+  }
+
+  .awards-hero-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
   }
 
   .awards-stats {
@@ -2846,34 +2958,8 @@ a {
     line-height: 1.5;
   }
 
-  .primary-nav-inner {
-    gap: 6px 10px;
-    padding: 9px 10px;
-  }
-
-  .primary-nav-link {
-    font-size: 10.5px;
-  }
-
-  .category-bar-inner {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-
-  .category-tab {
-    padding: 6px 9px;
-  }
-
-  .category-tab-label {
-    font-size: 11.5px;
-  }
-
-  .category-tab-sub {
-    display: none;
-  }
-
   .main-container {
-    padding: 20px 14px 40px;
+    padding: 18px 14px 40px;
   }
 
   .articles-grid,
