@@ -701,3 +701,223 @@ export const UNIQUE_FACT_GENERATORS = [
     `104% — Certified sarcasm purity verified on today's ${src} story.`
   ]
 ];
+
+// ============================================================================
+// Expand all 14 pools from 36 -> 42 unique entries matching 9/6/6/9/6/3/3 rows
+// Insertion indices (working back-to-front so indices never shift):
+//   after 23 (world-news +2), after 16 (economy +1),
+//   after 11 (perfect-opinions +1), after 6 (tremendous-news +2)
+// ============================================================================
+
+function expandPoolTo42(arr, { tn2, po1, ec1, wn2 }) {
+  arr.splice(24, 0, ...wn2);
+  arr.splice(17, 0, po1 && false ? po1 : ec1);
+  arr.splice(12, 0, po1);
+  arr.splice(7, 0, ...tn2);
+}
+
+expandPoolTo42(UNIQUE_BYLINES, {
+  tn2: [
+    'Maverick Quorum, Emergency Cloture Correspondent',
+    'Prescott Binder, Ceremonial Signing Desk'
+  ],
+  po1: 'Clarissa Contrarian, Viral Hot-Take Bureau',
+  ec1: 'Reginald Liquidity, Interest-Rate Translation Beat',
+  wn2: [
+    'Sabine Motorcade, Bilateral Handshake Correspondent',
+    'Marco Tariffs, Global Customs & Buffet Bureau'
+  ]
+});
+
+expandPoolTo42(UNIQUE_PUNCHES, {
+  tn2: [
+    'CAPITOL STAFFERS IMMEDIATELY ISSUE 44-PAGE MEMO EXPLAINING WHY IT WAS SOMEBODY ELSE',
+    'OFFICIALS CELEBRATE "HISTORIC BIPARTISAN URGENCY" BEFORE LEAVING EARLY FOR LUNCH'
+  ],
+  po1: 'COLUMNISTS UNANIMOUSLY AGREE REGULAR PEOPLE SHOULD SIMPLY TRY HARDER',
+  ec1: 'ANALYSTS ASSURE FAMILIES THAT HIGHER BILLS ARE JUST "PREMIUM ECONOMIC CHARACTER"',
+  wn2: [
+    'ENVOYS SIGN HISTORIC JOINT PLEDGE TO REVISIT THE TOPIC AFTER NEXT SUMMER',
+    'ALLIES APPLAUD LOUDLY ON CAMERA WHILE QUIETLY CHECKING BACKUP TRADE ROUTES'
+  ]
+});
+
+expandPoolTo42(UNIQUE_SUBHEADINGS, {
+  tn2: [
+    'INSIDE THE EMERGENCY CAPITOL BLAME-SHIFTING SPRINT',
+    'HOW WASHINGTON REBRANDED GRIDLOCK AS "STRATEGIC PATIENCE"'
+  ],
+  po1: 'UNSOLICITED ADVICE FROM PEOPLE WHO NEVER RIDE THE BUS',
+  ec1: 'WHY FINANCIAL EXPERTS LOVE LECTURING YOUR GROCERY CART',
+  wn2: [
+    'THE ART OF SMILING THROUGH FORTY MINUTES OF DIPLOMATIC FREEZE',
+    'NON-BINDING PROMISES REACH BOLD NEW FRONTIERS'
+  ]
+});
+
+expandPoolTo42(UNIQUE_QUOTES, {
+  tn2: [
+    '"We didn’t miss the deadline—we boldly liberated the calendar from outdated chronological expectations."',
+    '"Every single citizen can sleep soundly knowing we formed two competing task forces to glare at each other."'
+  ],
+  po1: '"The secret to fixing modern society is simple: everybody else needs to adopt my exact opinions by Tuesday."',
+  ec1: '"Your checking account isn’t shrinking—it’s merely adopting a sleek, minimalist lifestyle favored by top economists."',
+  wn2: [
+    '"We achieved 100% alignment on the catering menu and agreed to passionately disagree on literally everything else."',
+    '"Our alliance has never been stronger, which is why we are prudently stockpiling three independent backup plans."'
+  ]
+});
+
+expandPoolTo42(UNIQUE_DESC_TAGS, {
+  tn2: [
+    '—sending Capitol press secretaries sprinting for their tallest emergency podium.',
+    '—which senior advisors swiftly hailed as "a bold stress-test of democratic flexibility."'
+  ],
+  po1: '—sparking a fierce midday race among columnists to sound most solemnly unsurprised.',
+  ec1: '—prompting market strategists to unveil a soothing pastel chart with all minus signs removed.',
+  wn2: [
+    '—leaving summit interpreters quietly requesting extra lozenges and a longer coffee break.',
+    '—triggering an instant flurry of warmly worded, completely unenforceable press cables.'
+  ]
+});
+
+expandPoolTo42(UNIQUE_EXCERPTS, {
+  tn2: [
+    (src, topic) => `Seconds after ${src} reported that ${topic}, Capitol Hill leaders mobilized their finest weapon: an indignant hallway press gaggle promising tough talk and zero actual votes.`,
+    (src, topic) => `Confronted with ${src} details showing ${topic}, Washington aides swiftly rebranded the whole episode as "bold institutional improvisation" and distributed glossy folders.`
+  ],
+  po1: (src, topic) => `Seizing on ${src} reporting that ${topic}, America’s loudest pundit class immediately rushed to lecture regular citizens from comfortably catered studio green rooms.`,
+  ec1: (src, topic) => `Shrugging off ${src} numbers revealing that ${topic}, Wall Street cheerleaders assured working families that tightening their belts builds thrilling macroeconomic grit.`,
+  wn2: [
+    (src, topic) => `Across international capitals, ${src} reports that ${topic} triggered an immediate barrage of warm camera smiles and frantic behind-the-scenes contingency memos.`,
+    (src, topic) => `Reacting to ${src} dispatches that ${topic}, seasoned diplomats heroically drafted a 14-page joint declaration containing zero deadlines and maximum applause.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_LEADS, {
+  tn2: [
+    (dl, src, topic, desc) => `${dl} — Capitol Hill’s legendary speed at dodging responsibility hit Mach 2 before 10 AM today after ${src} reported that ${topic}.${desc} Within minutes, press aides had assembled three competing blame charts and one sternly worded fundraising alert demanding immediate outrage.`,
+    (dl, src, topic, desc) => `${dl} — Bureaucratic confidence achieved lift-off once again today following ${src} reports that ${topic}.${desc} Determined to stay ahead of stubborn facts, senior spokespeople solemnly assured reporters that what appears chaotic to normal eyes is actually "high-level legislative jazz."`
+  ],
+  po1: (dl, src, topic, desc) => `${dl} — America’s booming industry of unsolicited certainty worked double shifts today after ${src} reported that ${topic}.${desc} Before breakfast dishes were cleared, think-tank fellows and newsletter moguls had already published seventeen bold prescriptions requiring zero sacrifices from themselves.`,
+  ec1: (dl, src, topic, desc) => `${dl} — Regular paychecks and Wall Street fairy tales drifted another light-year apart today after ${src} revealed that ${topic}.${desc} Equity cheerleaders barely flinched, soothing anxious households with glossy slides proving everything looks splendid if you earn eight figures.`,
+  wn2: [
+    (dl, src, topic, desc) => `${dl} — International summits once again proved that smiling warmly while quietly panicking is an Olympic sport after ${src} reported that ${topic}.${desc} Envoys spent the afternoon polishing lofty phrases carefully engineered to commit zero countries to any measurable action.`,
+    (dl, src, topic, desc) => `${dl} — Foreign-ministry spin doctors fired up every translator on payroll today in the wake of ${src} dispatches showing ${topic}.${desc} Publicly, delegations hailed "unbreakable synergy"; privately, trade lawyers began redrawing shipping maps before dessert arrived.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_OFFICIAL_SPIN, {
+  tn2: [
+    (t) => `Addressing reporters outside a mahogany committee door, a senior Hill strategist dismissed alarms over "${t}" as "textbook media nitpicking." "Sure, nobody passed anything," he admitted cheerfully, "but did you see the energy on our fundraising livestream?"`,
+    (t) => `Press aides handling fallout from "${t}" unveiled a shiny tri-fold pamphlet titled "WHY EVERYTHING IS FINE (PLEASE STOP CHECKING)." Inside, four full pages were devoted to bold star icons and a QR code linking to an unrelated ribbon-cutting video.`
+  ],
+  po1: (t) => `Speaking at a sunlit symposium on "${t}," three bestselling commentators solemnly agreed that everyday Americans suffer from "excessive realism." Their proposed cure: subscribe to three $15/month newsletters explaining why you should feel calmer.`,
+  ec1: (t) => `Pressed on how "${t}" squeezes ordinary family budgets, a veteran portfolio chief adjusted his silk cufflinks and urged households to "view rising prices as an inspiring invitation to optimize pantry efficiency."`,
+  wn2: [
+    (t) => `Emerging onto the marble steps after talks on "${t}," two foreign ministers read identical three-minute statements praising "candid momentum"—diplomatic shorthand for agreeing exclusively on the location of the coat check.`,
+    (t) => `Briefing international correspondents on "${t}," summit aides proudly unveiled a bold 2045 exploratory framework whose sole immediate deliverable is booking a noticeably nicer coastal hotel for next autumn.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_ESCALATIONS, {
+  tn2: [
+    (src, t) => `Within an hour of ${src} breaking "${t}," Capitol corridors turned into a full-contact press-release relay. Four caucuses demanded urgent hearings, three committees fought over jurisdiction, and exactly zero lawmakers offered to cancel their afternoon flights home.`,
+    (src, t) => `Behind closed doors, seasoned staffers tracking "${t}" sighed in unison as leadership rejected a simple two-page fix in favor of a televised 90-minute showdown guaranteed to generate fiery 15-second clips for evening cable.`
+  ],
+  po1: (src, t) => `Across opinion pages and morning podcasts, "${t}" instantly sparked a fierce competition to see who could deliver the most sweeping lecture about working-class America without once visiting a laundromat or grocery checkout lane.`,
+  ec1: (src, t) => `Meanwhile, corporate earnings analysts seized on "${t}" to debut an impressive new jargon cluster—"proactive margin elasticity"—which regular shoppers quickly decoded as paying 14% more for a box that somehow got two ounces lighter.`,
+  wn2: [
+    (src, t) => `Inside the summit press tent, veteran correspondents traded knowing grins as delegations turned "${t}" into a dazzling display of multilateral choreography: warm handshakes at noon, sharp counter-leaks to foreign papers by 12:15.`,
+    (src, t) => `By late afternoon, customs brokers and trade ministries watching "${t}" had already drafted three competing retaliation spreadsheets—proving once more that diplomatic warmth stops sharply at the shipping container terminal.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_EXPERTS, {
+  tn2: [
+    (t) => `Capitol analyst Dr. Franklin Cloture of the Center for Endless Subcommittees called "${t}" classic Washington theater. "Why solve a headache quietly," Cloture chuckled, "when you can keep it alive through three election cycles and four donor galas?"`,
+    (t) => `Former press deputy Eleanor Spinwheel applauded the choreography around "${t}." "You need world-class poise to look straight into a lens, point at a blazing dumpster, and call it a cozy community bonfire," she admired.`
+  ],
+  po1: (t) => `Essayist and professional scold Prof. Sebastian Loftytower declared "${t}" a triumph for the commentary economy. "Every messy news cycle guarantees twelve book proposals and forty-five podcast invitations before Friday," he beamed.`,
+  ec1: (t) => `Macro-analyst Dr. Beatrice UpsideDown of Bullish Spin Partners told viewers not to panic over "${t}." "If you exclude rent, food, fuel, and insurance," she explained brightly, "the average American is practically swimming in surplus cash!"`,
+  wn2: [
+    (t) => `Veteran envoy Ambassador Henri Communique smiled knowingly at the language surrounding "${t}." "When diplomats promise \x27deeper future dialogue,\x27" he translated, "it means nobody agreed on anything except avoiding eye contact at dinner."`,
+    (t) => `Global-trade scholar Prof. Mei-Ling Harbor noted that "${t}" sparked instant realism at major ports. "Leaders trade grand speeches on the red carpet," she observed, "while freight captains quietly book alternative routes before the applause fades."`
+  ]
+});
+
+expandPoolTo42(UNIQUE_CITIZENS, {
+  tn2: [
+    (topic) => `"I watched ten minutes of lawmakers spinning ${topic} and genuinely felt my car insurance go up," laughed Derek Kowalczyk, a mechanic in Cleveland. "If I fixed brakes the way Congress fixes deadlines, nobody would leave the driveway."`,
+    (topic) => `Sipping diner coffee in Richmond, Virginia, postal worker Valerie Brooks shook her head at the latest Washington theatrics around ${topic}. "Every week they act stunned by the exact mess they voted for last season," she said.`
+  ],
+  po1: (topic) => `"Nothing brightens my commute like a guy making $900,000 a year writing a column about ${topic} telling me to stop buying muffins," deadpanned Luis Ramirez, an electrician in San Antonio.`,
+  ec1: (topic) => `Bagging groceries in Kansas City, high-school nurse Rachel Boone snorted at Wall Street cheerleaders spinning ${topic}. "Tell those analysts to come push a cart down aisle six and explain my total with a straight face," she joked.`,
+  wn2: [
+    (topic) => `"Diplomats really do live in a magical universe," chuckled Henrik Lindqvist, a bakery owner in Seattle reading about ${topic}. "Four hundred private jets just to agree on holding another nice lunch next year."`,
+    (topic) => `Waiting for a ferry in Portland, Maine, marine technician Sean Murphy shrugged at the global drama over ${topic}. "World leaders trade speeches, stock tickers bounce, and somehow lobster traps still cost twice as much," he grinned.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_RIVAL_ROASTS, {
+  tn2: [
+    `Rival Beltway tip-sheets immediately breathless-bulleted the episode as "PLAYBOOK SCOOP: Staffers are whispering!"—omitting that the whispering consisted entirely of asking who took the last blueberry muffin from the press lounge.`,
+    `Over at competing Washington desks, editors spent thirty minutes debating whether to call the fiasco "controversial" or "contentious," ultimately settling on the world’s bravest hedge: "drawing mixed reactions."`
+  ],
+  po1: `Competing Sunday opinion sections promptly rolled out four 1,800-word essays wagging fingers at regular voters—heroically preserving the sacred tradition of blaming audiences whenever institutions stumble.`,
+  ec1: `Financial cable channels greeted the numbers with urgent orchestral drums and three different scrolling green-and-red ribbons, ensuring viewers felt maximum anxiety without learning a single practical tip for their grocery budget.`,
+  wn2: [
+    `Rival international desks solemnly dissected the exact millimeter length of every summit handshake for forty minutes, treating routine protocol fatigue like a coded message from a 1960s spy novel.`,
+    `Global policy magazines rushed out stately essays stuffed with Latin phrases and maps covered in menacing arrows, somehow stretching a simple dispute over egos and tariffs into an eight-page treatise.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_CLOSERS, {
+  tn2: [
+    (dl) => `As evening shadows stretched across ${dl}, lawmakers packed their briefcases feeling thoroughly heroic—having solved nothing, blamed everybody else, and scheduled another dramatic press conference for next Tuesday.`,
+    (dl) => `Closing out another unforgettable shift in ${dl}, spin aides dimmed the podium spotlights and congratulated themselves on turning a glaring headache into twelve gleaming bullet points nobody plans to verify.`
+  ],
+  po1: (dl) => `By nightfall in ${dl}, the hot-take mills finally cooled down just long enough to recharge for tomorrow’s moral panic—leaving ordinary Americans happily ignoring the lectures and getting on with real life.`,
+  ec1: (dl) => `When trading desks locked up in ${dl}, spreadsheets once again glowed reassuring pastel green, executives felt bravely misunderstood, and everyday households went right back to clipping digital coupons.`,
+  wn2: [
+    (dl) => `With diplomatic motorcades gliding smoothly out of ${dl}, foreign ministries archived another exquisitely vague statement—already penciling in next year’s coastal resort dates to revisit the exact same stalemate.`,
+    (dl) => `As night fell over ${dl}, interpreters rested their voices, trade lawyers updated Plan B, and global allies toasted another triumphant afternoon of smiling warmly while agreeing to nothing binding.`
+  ]
+});
+
+expandPoolTo42(UNIQUE_FACT_GENERATORS, {
+  tn2: [
+    (src, s) => [
+      `44 Pages — Length of today’s Capitol memo blaming literally every department except its own.`,
+      `0 — Lawmakers willing to cancel an afternoon flight home to fix "${s}."`,
+      `104% — Certainty the exact same emergency press gaggle returns next month.`
+    ],
+    (src, s) => [
+      `2 — Competing congressional task forces launched solely to glare at each other over ${src} reports.`,
+      `15 Seconds — Target viral clip length prioritized over passing an actual two-page fix.`,
+      `9 — Uses of "high-level legislative jazz" spotted in unofficial talking points.`
+    ]
+  ],
+  po1: (src, s) => [
+    `17 — Unsolicited op-eds published before breakfast telling regular folks to "embrace grit."`,
+    `$15/Month — Suggested newsletter fee to hear pundits calmly explain "${s}."`,
+    `0 — Commentators spotted actually riding a city bus to test their bold theories.`
+  ],
+  ec1: (src, s) => [
+    `14% — Price jump quietly disguised as "proactive margin elasticity" after ${src} dropped "${s}."`,
+    `2 Ounces — Mysterious shrinkage observed in grocery boxes while corporate profits cheered.`,
+    `100% — Odds Wall Street calls your shrinking budget "character-building."`
+  ],
+  wn2: [
+    (src, s) => [
+      `14 Pages — Length of today’s historic joint summit declaration featuring zero deadlines.`,
+      `15 Minutes — Gap between a warm red-carpet handshake and sharp backstage counter-leaks.`,
+      `2045 — Bold target year chosen for an exploratory committee to reconvene on "${s}."`
+    ],
+    (src, s) => [
+      `3 — Independent backup shipping spreadsheets drafted before summit dessert arrived.`,
+      `100% — Multilateral agreement achieved exclusively on the location of the coat check.`,
+      `400 — Delegates already voting on which seaside resort hosts next autumn’s sequel.`
+    ]
+  ]
+});

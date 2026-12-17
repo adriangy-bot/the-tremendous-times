@@ -309,20 +309,21 @@ const CATEGORIES = [
   {
     id: 'tremendous-news',
     prefix: 'tn',
-    count: 7,
+    count: 9,
     label: 'TREMENDOUS NEWS',
     navLabel: 'TREMENDOUS NEWS',
     description: "Today's biggest U.S. headlines—reimagined with maximum superlatives.",
     feeds: [
       { url: 'https://www.pbs.org/newshour/feeds/rss/politics', label: 'PBS NewsHour' },
       { url: 'https://www.theguardian.com/us-news/us-politics/rss', label: 'The Guardian US' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
+      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' },
+      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
     ]
   },
   {
     id: 'perfect-opinions',
     prefix: 'po',
-    count: 5,
+    count: 6,
     label: 'PERFECT OPINIONS',
     navLabel: 'PERFECT OPINIONS',
     description: "100% correct viewpoints on today's biggest American debates.",
@@ -335,7 +336,7 @@ const CATEGORIES = [
   {
     id: 'economy',
     prefix: 'ec',
-    count: 5,
+    count: 6,
     label: 'ECONOMY (DOING GREAT, BELIEVE ME)',
     navLabel: 'ECONOMY (DOING GREAT, BELIEVE ME)',
     description: "Today's Wall Street swings, Fed signals, and inflation—viewed upside down.",
@@ -348,7 +349,7 @@ const CATEGORIES = [
   {
     id: 'world-news',
     prefix: 'wn',
-    count: 7,
+    count: 9,
     label: 'WORLD NEWS (THEY LOVE US)',
     navLabel: 'WORLD NEWS (THEY LOVE US)',
     description: 'Global summits, trade diplomacy, and international reactions.',
@@ -1302,8 +1303,9 @@ async function main() {
   console.log(`  Provider: ${provider} ${OFFLINE ? '(offline seeds)' : '(live U.S. RSS feeds)'}`);
   console.log(`  Mode:     ${DRY_RUN ? 'DRY RUN (no files written)' : 'WRITE'}`);
 
+  const targetTotal = CATEGORIES.reduce((sum, c) => sum + c.count, 0);
   const { byCategory, liveFetchedCount } = await collectHeadlinesByCategory();
-  console.log(`  Headlines collected: 36 (${liveFetchedCount} live RSS, ${36 - liveFetchedCount} fallback seeds)`);
+  console.log(`  Headlines collected: ${targetTotal} (${liveFetchedCount} live RSS, ${Math.max(0, targetTotal - liveFetchedCount)} fallback seeds)`);
 
   const dateSalt = now.getDate() + now.getMonth() * 31;
   const allArticles = [];

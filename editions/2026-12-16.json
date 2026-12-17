@@ -6,8 +6,9 @@
     "generatedAt": "2026-12-16T21:12:00.000Z",
     "provider": "editorial",
     "liveHeadlinesUsed": 36,
-    "totalArticles": 36,
-    "upgradedAt": "2026-12-17T17:08:22.111Z"
+    "totalArticles": 42,
+    "upgradedAt": "2026-12-17T17:08:22.111Z",
+    "avgWordsPerArticle": 175
   },
   "categories": [
     {
@@ -326,6 +327,74 @@
       ]
     },
     {
+      "id": "tn-8",
+      "category": "tremendous-news",
+      "badge": "CAPITOL WATCH",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Chester Quorum, Year-End Recess Desk",
+      "newsPeg": "Capitol Hill Wire (Dec 16, 2026): Lawmakers scramble to clear year-end bipartisan bills before departing Washington for the holiday break.",
+      "headline": "CONGRESS SPRINTS THROUGH YEAR-END CHECKLIST LIKE STUDENTS FINISHING A BOOK REPORT ON THE SCHOOL BUS",
+      "subheading": "THE ANNUAL DECEMBER MIRACLE OF SUDDENLY DISCOVERING URGENCY",
+      "excerpt": "After spending eleven months passionately debating what color folders to order, lawmakers heroically jammed 900 pages of legislation into forty-eight frantic hours before boarding flights home.",
+      "quote": "\"Nothing unlocks bipartisan teamwork on Capitol Hill quite like realizing your holiday airport shuttle leaves at 5:15 PM.\"",
+      "body": [
+        "CAPITOL HILL — With holiday flights boarding by Friday afternoon, both chambers of Congress abruptly discovered an astonishing new superpower Wednesday: actually showing up in the same hallway at the same time.",
+        "Staffers wheeled steaming carts of 900-page draft bills down marble corridors at highway speeds while lawmakers proudly vowed to \"read every single comma\"—a feat mathematically requiring reading roughly 48,000 words per minute.",
+        "Floor leaders hailed the frantic pre-recess sprint as proof that American democracy works best under mild panic and looming baggage-check cutoffs.",
+        "Parliamentary scholar Dr. Wendell Recess chuckled at the December ritual. \"If we simply moved the holiday break to every second Thursday,\" he suggested, \"Congress might accidentally fix the highway system by April.\"",
+        "Commuters watching from home marveled at how quickly gridlock evaporates the exact moment lawmakers risk missing their own Christmas Eve dinner.",
+        "By sunset, three compromises were hailed as \"historic,\" two amendments were quietly tucked behind page 840, and every representative was already refreshing their airline boarding app."
+      ],
+      "facts": [
+        "48,000 WPM — Reading speed required to actually finish today's 900-page year-end omnibus before the vote.",
+        "5:15 PM — Exact departure time of the airport shuttle that finally broke six months of gridlock.",
+        "11 Months — Time spent warming up before suddenly sprint-passing bills in December."
+      ],
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-17T131603Z_713074858_RC2O9PAL1R2E_RTRMADP_3_USA-TRUMP-EPSTEIN-1024x638.jpg",
+      "fallbackImage": "",
+      "imageSource": "Photo: PBS NewsHour",
+      "imageCaption": "House votes overwhelmingly to override Trump's Epstein transparency bill veto. Senate comes next (Photo: PBS NewsHour)",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/politics/house-votes-overwhelmingly-to-override-trumps-epstein-transparency-bill-veto-senate-comes-next",
+      "readTime": "4 MIN READ"
+    },
+    {
+      "id": "tn-9",
+      "category": "tremendous-news",
+      "badge": "TRAVEL ALERT",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Baggage Claimson, Holiday Concourse Bureau",
+      "newsPeg": "U.S. Aviation Desk (Dec 16, 2026): Record pre-holiday passenger volume tests airport screening lines and winter airline schedules nationwide.",
+      "headline": "AIRPORTS BRACE FOR RECORD HOLIDAY CROWDS — OFFICIALS REBRAND 90-MINUTE SECURITY LINE AS \"PATRIOTIC STANDING YOGA\"",
+      "subheading": "TERMINAL B ENTERS ITS CHARACTER-BUILDING ERA",
+      "excerpt": "Facing a massive surge of December travelers, aviation spokespeople urged flyers to embrace slow-moving stanchions as an inspiring opportunity to stretch their calves beside Gate 14.",
+      "quote": "\"You aren't stuck behind 240 people removing their boots—you're participating in America's grandest communal mindfulness exercise!\"",
+      "body": [
+        "WASHINGTON — With millions of Americans packing suitcases for holiday reunions, aviation officials offered a remarkably upbeat briefing Wednesday: airport queues are not congested, merely \"vibrantly well-attended.\"",
+        "Airline executives quickly joined the optimism wave, assuring cramped passengers in seat 34E that shrinking legroom actually promotes \"ergonomic togetherness\" at 35,000 feet.",
+        "At major hubs from Chicago to Atlanta, travelers clutching $16 terminal pretzels nodded with weary sarcasm as gate loudspeakers cheerfully announced a \"brief, character-building two-hour crew adjustment.\"",
+        "Transport analyst Prof. Carla Concourse decoded the airline vocabulary cleanly. \"Whenever a carrier says 'we appreciate your patience,'\" she warned, \"immediately check the nearest hotel app and buy a spare phone charger.\"",
+        "Outside baggage claim, families greeting exhausted relatives agreed that arriving on the same calendar day as your suitcase now counts as an unmitigated aviation miracle.",
+        "Still, officials wrapped up the press briefing declaring holiday travel \"smoother than ever,\" speaking comfortably from a private hangar with zero security lines in sight."
+      ],
+      "facts": [
+        "$16.50 — Going rate for one lukewarm airport pretzel during today's \"vibrantly well-attended\" boarding delay.",
+        "Seat 34E — Official laboratory for testing human knee flexibility at 35,000 feet.",
+        "100% — Odds your suitcase chooses a scenic layover in Denver without consulting you."
+      ],
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/alexpretti-1-1024x683.jpg",
+      "fallbackImage": "",
+      "imageSource": "Photo: PBS NewsHour",
+      "imageCaption": "Minnesota charges against agent in Pretti killing set up state-federal legal battle (Photo: PBS NewsHour)",
+      "sourceName": "PBS NewsHour",
+      "sourceUrl": "https://www.pbs.org/newshour/show/minnesota-charges-against-agent-in-pretti-killing-set-up-state-federal-legal-battle",
+      "readTime": "4 MIN READ"
+    },
+    {
       "id": "po-1",
       "category": "perfect-opinions",
       "badge": "OP-ED",
@@ -498,6 +567,40 @@
       ]
     },
     {
+      "id": "po-6",
+      "category": "perfect-opinions",
+      "badge": "UNSOLICITED OP-ED",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Baxter Punditry, Modern Etiquette Desk",
+      "newsPeg": "Culture Commentary (Dec 16, 2026): Rising debate over smartphone etiquette, automated customer-service menus, and subscription fatigue in daily American life.",
+      "headline": "OPINION: IF ONE MORE COMPANY ASKS ME TO RATE MY 45-MINUTE HOLD MUSIC ON A SCALE OF 1 TO 10, I AM MOVING TO A LIGHTHOUSE",
+      "subheading": "HOW CUSTOMER SERVICE BECAME A MARATHON ESCAPE ROOM",
+      "excerpt": "After spending forty minutes shouting \"REPRESENTATIVE!\" at a cheerful robot that insisted on sending a link to its FAQ page, our columnist unveils a bold constitutional amendment for human phone operators.",
+      "quote": "\"Your call is extremely important to us—just not important enough to hire a single human being to answer it before Thursday.\"",
+      "body": [
+        "NEW YORK — Somewhere around minute thirty-seven of listening to muffled jazz interrupted every twelve seconds by a robotic voice praising its own website, a quiet truth dawns on every modern American: we are living inside an automated prank.",
+        "Companies that proudly boast about \"revolutionary AI customer experience\" somehow still deploy phone trees requiring nine menu presses just to inform you that your billing question can be solved by reading a broken webpage.",
+        "Even better is the inevitable text survey arriving three seconds after the bot disconnects you: \"How thrilled were you with today's seamless support journey?\" Spoiler: violently underwhelmed.",
+        "Consumer psychologist Dr. Arthur Holdmusic confirmed that shouting \"AGENT!\" into a speakerphone is now America's fastest-growing cardio workout. \"It raises heart rates faster than jogging and requires zero gym membership,\" he noted.",
+        "Until corporations rediscover the exotic ancient technology known as a human being with a headset, our editorial board recommends a simple rule: every CEO must personally navigate their own cancellation hotline once a month live on C-SPAN.",
+        "Watch how swiftly wait times drop from forty-five minutes to four seconds flat."
+      ],
+      "facts": [
+        "12 Seconds — Interval between cheerful reminders that your call is \"very important\" while nobody answers.",
+        "9 — Button presses required to reach a robot that tells you to visit the exact website that crashed.",
+        "104% — Bipartisan public support for forcing CEOs to call their own cancellation hotlines."
+      ],
+      "image": "https://i.guim.co.uk/img/media/823432e599b2c9dcbdb0cbb52e2a9d90c5c86056/84_0_3780_3024/master/3780.jpg?width=700&quality=85&auto=format&fit=max&s=af4d2cf6d6a8413ee704278dbeb400ad",
+      "fallbackImage": "",
+      "imageSource": "Photo: Jack Snape/The Guardian · The Guardian Opinion",
+      "imageCaption": "Demise of Oakland Roots speaks to US soccer’s lack of concern for community (Photo: Jack Snape/The Guardian · The Guardian Opinion)",
+      "sourceName": "The Guardian Opinion",
+      "sourceUrl": "https://www.theguardian.com/football/2026/dec/16/demise-of-oakland-roots-speaks-to-us-soccers-lack-of-concern-for-community",
+      "readTime": "4 MIN READ"
+    },
+    {
       "id": "ec-1",
       "category": "economy",
       "badge": "MARKET WATCH",
@@ -668,6 +771,40 @@
         "I-35 — Official scapegoat for delayed oil-rig equipment stuck somewhere near Waco.",
         "$2 Million — Consulting budget pitched to confirm steel pipes cannot teleport."
       ]
+    },
+    {
+      "id": "ec-6",
+      "category": "economy",
+      "badge": "RETAIL BEAT",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Meredith Checkout, Holiday Price-Tag Desk",
+      "newsPeg": "U.S. Consumer Spending (Dec 16, 2026): Holiday shoppers hunt steep discounts and buy-now-pay-later plans as household budgets tighten in mid-December.",
+      "headline": "HOLIDAY SHOPPERS DISCOVER \"BUY NOW, PAY LATER\" FOR GROCERY SANDWICHES — WALL STREET HAILS \"INNOVATIVE LUNCH FINANCING\"",
+      "subheading": "FOUR EASY INSTALLMENTS FOR ONE TURKEY CLUB",
+      "excerpt": "As mid-December shoppers hunt every coupon code on earth, fintech executives celebrate letting Americans split a $14 deli combo into four bite-sized biweekly payments.",
+      "quote": "\"Why pay $14 today for lunch when you can enjoy the thrilling sophistication of carrying sandwich debt into February?\"",
+      "body": [
+        "CHICAGO — Holiday retail analysts cheered resilient December foot traffic Wednesday, carefully glossing over the tiny footnote that half the checkout kiosks now offer four-installment financing on socks and holiday wrapping paper.",
+        "Fintech founders hailed the boom as \"democratized liquidity,\" proudly unveiling sleek pastel apps that turn an ordinary trip to the pharmacy into a structured multi-month credit portfolio.",
+        "Regular shoppers squinting at checkout screens were slightly less enchanted. \"I just wanted toothpaste and a greeting card,\" laughed one Illinois parent, \"not a solemn financial commitment with an APR disclosure.\"",
+        "Personal-finance scholar Prof. Nigel Layaway observed that modern branding simply repackages old household stress in friendlier fonts. \"Call it credit fatigue and investors frown,\" he explained. \"Call it frictionless micro-flexibility and stocks jump 4%.\"",
+        "Meanwhile, retail chains unveiled \"doorbuster savings\" featuring items mysteriously marked up 30% last Tuesday so they could proudly advertise a thrilling 25% discount today.",
+        "By evening, economists agreed American consumers remain heroically determined—mostly determined to find whichever aisle still sells cookies without requiring a financing plan."
+      ],
+      "facts": [
+        "4 Easy Payments — New Wall Street-approved financing plan for one airport sandwich and a bag of chips.",
+        "30% Up, 25% Off — Sacred mathematical formula powering every modern holiday \"mega-sale.\"",
+        "0 — Economists spotted actually using four installments to buy wrapping paper."
+      ],
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/AP26348748111470-1024x683.jpg",
+      "fallbackImage": "",
+      "imageSource": "Photo: PBS Economy",
+      "imageCaption": "WATCH: U.S. and Vietnam sign trade deal that ends nearly all tariffs on American goods (Photo: PBS Economy)",
+      "sourceName": "PBS Economy",
+      "sourceUrl": "https://www.pbs.org/newshour/politics/watch-u-s-and-vietnam-sign-trade-deal-that-ends-nearly-all-tariffs-on-american-goods",
+      "readTime": "4 MIN READ"
     },
     {
       "id": "wn-1",
@@ -904,6 +1041,74 @@
         "5 — Encrypted group chats lighting up the instant plenary microphones click off.",
         "0 — World leaders volunteering to compromise before dessert."
       ]
+    },
+    {
+      "id": "wn-8",
+      "category": "world-news",
+      "badge": "EUROPEAN DESK",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Claudette Brussels, Continental Bureaucracy Beat",
+      "newsPeg": "European Policy Desk (Dec 16, 2026): European ministers debate competitiveness rules, tech compliance frameworks, and joint energy strategy before year-end recess.",
+      "headline": "EUROPEAN MINISTERS UNVEIL 600-PAGE PLAN TO CUT RED TAPE — REQUIRES SEVEN NEW FORMS TO READ SUMMARY",
+      "subheading": "SIMPLIFICATION ENTERS ITS BAROQUE PHASE",
+      "excerpt": "Vowing to turbocharge competitiveness before the new year, Brussels officials proudly debuted a sleek deregulation blueprint accompanied by twelve sub-appendices and a fresh compliance committee.",
+      "quote": "\"We are fiercely committed to streamlining paperwork, right after every member state signs this 48-page streamlining charter in triplicate.\"",
+      "body": [
+        "BRUSSELS — European ministers gathered beneath gleaming glass ceilings Wednesday with one urgent mission: cutting bureaucratic red tape once and for all—a bold crusade immediately celebrated by publishing a 600-page directive explaining how.",
+        "Spokespeople beamed as aides wheeled out twin binders detailing the new \"Rapid Simplification Task Force,\" which will convene quarterly starting next autumn to evaluate which forms might eventually become slightly shorter by 2029.",
+        "Small-business founders across the continent applauded politely while quietly hiring two additional compliance officers just to figure out whether the simplification rules apply to them.",
+        "Regulatory historian Dr. Otto Triplicate admired the pure institutional poetry. \"Only a master-level bureaucracy,\" he marveled, \"can fight paperwork by inventing an entirely new genus of paperwork.\"",
+        "Reporters asked whether an executive summary existed, and were promptly directed to Annex IV-B, Section 9, accessible only after accepting forty-two cookie preferences.",
+        "Still, delegates left the hall thoroughly pleased, declaring continental agility officially restored just in time for the holiday recess."
+      ],
+      "facts": [
+        "600 Pages — Length of today's urgent blueprint dedicated strictly to reducing paperwork.",
+        "42 — Cookie consent toggles required before downloading the deregulation summary.",
+        "2029 — Target year for deciding whether Form 19-C can safely lose two checkboxes."
+      ],
+      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/naza-1024x576.jpg",
+      "fallbackImage": "",
+      "imageSource": "Photo: PBS World",
+      "imageCaption": "Documentary 'NAZA' examines the civilian casualties of Israel's war in Gaza (Photo: PBS World)",
+      "sourceName": "PBS World",
+      "sourceUrl": "https://www.pbs.org/newshour/show/documentary-naza-examines-the-civilian-casualties-of-israels-war-in-gaza",
+      "readTime": "4 MIN READ"
+    },
+    {
+      "id": "wn-9",
+      "category": "world-news",
+      "badge": "PACIFIC BEAT",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 16, 2026",
+      "byline": "Kenji Harbor, Pacific Shipping & Tech Desk",
+      "newsPeg": "Asia-Pacific Economy (Dec 16, 2026): Asian exporters and chipmakers rebalance global supply chains ahead of 2027 trade and semiconductor policy shifts.",
+      "headline": "PACIFIC SUPPLY CHAINS PLAY HIGH-SPEED MUSICAL CHAIRS — CARGO SHIPS NOW CARRYING SPARE FLAGS \"JUST IN CASE\"",
+      "subheading": "GLOBAL LOGISTICS ENTERS ITS IMPROVISATIONAL ERA",
+      "excerpt": "Bracing for fresh 2027 trade twists, Asia-Pacific factories and shipping brokers unveiled a nimble new strategy: putting factories on wheels and checking tariff tweets every twelve minutes.",
+      "quote": "\"Our five-year trade forecast has officially been shortened to whatever happens before lunch in Washington.\"",
+      "body": [
+        "TOKYO — Supply-chain executives across the Pacific Rim spent Wednesday sharpening their favorite survival skill: redesigning ten-billion-dollar factory maps faster than politicians can draft a fresh press release.",
+        "From Seoul to Singapore, shipping coordinators confirmed that modern global commerce now relies equally on container cranes, semiconductor lithography, and refreshing breaking-news alerts every ninety seconds.",
+        "One freight director joked that cargo vessels crossing the Pacific have started packing spare customs stamps, three backup port reservations, and an onboard economist strictly to explain why tariffs changed mid-voyage.",
+        "Trade strategist Prof. Kenzo Manifest praised the region's stoic humor. \"Politicians assume supply chains are neat straight lines on a map,\" he noted. \"In reality, they look like a caffeinated squirrel dodging lawn sprinklers.\"",
+        "Chipmakers, meanwhile, quietly diversified assembly lines across four countries at once so every headline can technically be greeted with a serene smile and an investor slide reading \"Fully Hedged.\"",
+        "As night fell over Yokohama's illuminated container piers, global trade hummed right along—proving that whatever speeches echo from podiums, the freight still finds a way."
+      ],
+      "facts": [
+        "90 Seconds — Average refresh interval for Pacific customs desks checking Washington headlines.",
+        "4 Countries — Minimum factory backup locations required to keep investor slides reading \"Fully Hedged.\"",
+        "100% — Chance global cargo keeps moving while trade ministries argue over adjectives."
+      ],
+      "image": "https://i.guim.co.uk/img/media/cf13b842e1e60225e6d8cacd4ae0fb4c8c0cebd8/15_0_1650_1320/master/1650.jpg?width=700&quality=85&auto=format&fit=max&s=23138a55701d27c7c6ff157b81cfd8e3",
+      "fallbackImage": "",
+      "imageSource": "Photo: AP · The Guardian World",
+      "imageCaption": "Museveni’s son calls for repeal of Uganda’s draconian anti-gay laws (Photo: AP · The Guardian World)",
+      "sourceName": "The Guardian World",
+      "sourceUrl": "https://www.theguardian.com/global-development/2026/dec/17/musevenis-son-calls-for-repeal-of-ugandas-draconian-anti-gay-laws",
+      "readTime": "4 MIN READ"
     },
     {
       "id": "fn-1",
