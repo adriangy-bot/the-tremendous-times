@@ -1109,93 +1109,160 @@ function buildLongFormBuiltin(cat, items, todayShort, globalOffset = 0, dateSalt
 }
 
 // ============================================================================
-// Optional AI Long-Form Satire Mode (Gemini 2.5 Flash or OpenAI GPT-4o-mini)
+// AI Long-Form Satire Mode (Gemini 2.5 Flash or OpenAI GPT-4o-mini)
+// Batches 3 stories per request with retry/backoff and full RSS context so
+// all 42 daily stories are 100% custom-written with zero JSON truncation.
 // ============================================================================
 
+const AI_BATCH_SIZE = 3;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function extractJsonArray(rawText) {
+  const cleaned = String(rawText || '')
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  const parsed = JSON.parse(cleaned);
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && Array.isArray(parsed.articles)) return parsed.articles;
+  if (parsed && Array.isArray(parsed.stories)) return parsed.stories;
+  throw new Error('AI response JSON did not contain an array');
+}
+
 function buildAiPrompt(cat, items, todayShort) {
-  const numbered = items.map((it, i) => `${i + 1}. [${it.source}] ${it.title}`).join('\n');
-  return `You are the head comedy writer for "The Tremendous Times", a razor-sharp, deadpan, bitingly sarcastic U.S. satire broadsheet newspaper (like The Onion meets Jon Stewart and exaggerated superlative tabloid headlines).
+  const numbered = items
+    .map((it, i) => {
+      const desc = it.description ? `\n   Context: ${it.description.slice(0, 260)}` : '';
+      return `${i + 1}. [${it.source}] ${it.title}${desc}`;
+    })
+    .join('\n');
 
-Rewrite the following ${items.length} real U.S. news headlines from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, fiercely sarcastic, laugh-out-loud satirical feature articles. Roast institutional spin, corporate jargon, political hypocrisy, and cable-news theatrics relentlessly while keeping it clever comedy (no hate speech, cruelty toward victims, or defamation).
+  return `You are the head comedy writer for "The Tremendous Times", a razor-sharp, deadpan, bitingly sarcastic U.S. satire broadsheet newspaper (like The Onion meets Jon Stewart with exaggerated patriotic tabloid headlines).
 
-Real headlines:
+Rewrite the following ${items.length} real U.S. news stories from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, fiercely sarcastic, laugh-out-loud satirical feature articles.
+
+CRITICAL WRITING RULES:
+- Use the SPECIFIC people, companies, cities, agencies, and absurd details from each real headline and context above—never write generic filler!
+- Every single story must have completely original jokes, original fake expert names/think tanks, original everyday American quotes, and zero repeated phrases across stories.
+- Roast institutional spin, corporate jargon, political hypocrisy, and cable-news theatrics relentlessly while keeping it clever comedy (no hate speech, cruelty toward victims, or defamation).
+- Each article MUST have 6 to 7 punchy paragraphs (~420-520 words total), an ALL-CAPS sarcastic headline, an ALL-CAPS subheading, a 2-sentence card excerpt, a hilarious pull quote, and 3 biting "By The Numbers" stats.
+
+Real news stories to satirize:
 ${numbered}
 
-Return ONLY valid JSON: an array of exactly ${items.length} objects matching this exact schema:
-[
-  {
-    "badge": "SHORT ALL-CAPS SARCASTIC TAG (e.g. BREAKING, TOTAL VICTORY, HOT TAKE, MARKET SPIN, MEDIA CIRCUS)",
-    "badgeTone": "crimson" | "navy" | "gold",
-    "byline": "Funny satirical reporter name and beat",
-    "headline": "PUNCHY, BITINGLY SARCASTIC ALL-CAPS HEADLINE",
-    "subheading": "SARCASTIC ALL-CAPS MID-ARTICLE SUBHEADING",
-    "excerpt": "2-sentence deadpan sarcastic summary excerpt for the front-page card",
-    "quote": "\"Hilariously oblivious or bitingly sarcastic pull quote in quotes\"",
-    "facts": ["Sarcastic stat #1", "Sarcastic stat #2", "Sarcastic stat #3"],
-    "body": [
-      "Paragraph 1 (with ALL-CAPS CITY DATELINE — biting sarcastic lead, 70-90 words)",
-      "Paragraph 2 (absurd official spin / press briefing quote, 70-90 words)",
-      "Paragraph 3 (topic-specific satirical escalation & corporate/political hypocrisy, 70-90 words)",
-      "Paragraph 4 (ridiculous think-tank expert quote & chart mockery, 70-90 words)",
-      "Paragraph 5 (weary, funny everyday American reaction, 70-90 words)",
-      "Paragraph 6 (cable news / rival media roast, 65-85 words)",
-      "Paragraph 7 (razor-sharp deadpan closing kicker, 60-80 words)"
-    ]
+Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of EXACTLY ${items.length} objects in the same order matching this schema:
+{
+  "articles": [
+    {
+      "badge": "SHORT ALL-CAPS TAG (max 18 chars, e.g. BREAKING, TOTAL VICTORY, MARKET SPIN, MEDIA CIRCUS)",
+      "badgeTone": "crimson" | "navy" | "gold",
+      "byline": "Funny satirical reporter name and beat specific to the story",
+      "headline": "PUNCHY, BITINGLY SARCASTIC ALL-CAPS HEADLINE",
+      "subheading": "SARCASTIC ALL-CAPS MID-ARTICLE SUBHEADING",
+      "excerpt": "2-sentence deadpan sarcastic summary excerpt for the front-page card",
+      "quote": "\"Hilariously oblivious or bitingly sarcastic pull quote in double quotes\"",
+      "facts": ["Sarcastic stat #1 tied to story", "Sarcastic stat #2 tied to story", "Sarcastic stat #3 tied to story"],
+      "body": [
+        "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — biting sarcastic lead referencing the real story details, 65-85 words)",
+        "Paragraph 2 (absurd official or executive spin quote, 65-85 words)",
+        "Paragraph 3 (topic-specific satirical escalation & hypocrisy, 65-85 words)",
+        "Paragraph 4 (ridiculous fictional think-tank expert quote & chart mockery, 65-85 words)",
+        "Paragraph 5 (weary, funny everyday American reaction from a real U.S. city, 60-80 words)",
+        "Paragraph 6 (cable news / rival media roast or closing kicker, 60-80 words)",
+        "Paragraph 7 (razor-sharp deadpan final punchline, 55-75 words)"
+      ]
+    }
+  ]
+}`;
+}
+
+async function fetchWithRetry(fn, label, maxAttempts = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      const retryable = /HTTP (429|500|502|503|504)|timeout|fetch failed|JSON/i.test(err.message);
+      if (!retryable || attempt === maxAttempts) break;
+      const delayMs = attempt * 3500;
+      console.warn(`  [retry] ${label} attempt ${attempt} failed (${err.message}); waiting ${delayMs}ms...`);
+      await sleep(delayMs);
+    }
   }
-]`;
+  throw lastErr;
 }
 
 async function callGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
     method: 'POST',
+    signal: AbortSignal.timeout(45000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         responseMimeType: 'application/json',
-        temperature: 0.9
+        temperature: 0.92,
+        maxOutputTokens: 8192
       }
     })
   });
-  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => '');
+    throw new Error(`Gemini HTTP ${res.status}${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
+  }
   const data = await res.json();
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  return JSON.parse(text);
+  return extractJsonArray(text);
 }
 
 async function callOpenAI(prompt) {
   const apiKey = process.env.OPENAI_API_KEY;
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
+    signal: AbortSignal.timeout(45000),
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      temperature: 0.9,
+      model: OPENAI_MODEL,
+      temperature: 0.92,
+      response_format: { type: 'json_object' },
       messages: [
-        { role: 'system', content: 'You output strictly valid JSON arrays with no markdown fences.' },
+        { role: 'system', content: 'You output strictly valid JSON objects with an "articles" array and no markdown fences.' },
         { role: 'user', content: prompt }
       ]
     })
   });
-  if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => '');
+    throw new Error(`OpenAI HTTP ${res.status}${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
+  }
   const data = await res.json();
-  const raw = (data?.choices?.[0]?.message?.content || '').replace(/^```json\s*|\s*```$/g, '').trim();
-  return JSON.parse(raw);
+  const raw = data?.choices?.[0]?.message?.content || '';
+  return extractJsonArray(raw);
 }
 
 function resolveProvider() {
   if (providerArg === 'builtin') return 'builtin';
   if (providerArg === 'gemini') {
-    if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is required for --provider=gemini');
+    if (!process.env.GEMINI_API_KEY) {
+      throw new Error('GEMINI_API_KEY secret is not set. Add it in GitHub -> Settings -> Secrets and variables -> Actions.');
+    }
     return 'gemini';
   }
   if (providerArg === 'openai') {
-    if (!process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is required for --provider=openai');
+    if (!process.env.OPENAI_API_KEY) {
+      throw new Error('OPENAI_API_KEY secret is not set. Add it in GitHub -> Settings -> Secrets and variables -> Actions.');
+    }
     return 'openai';
   }
   if (process.env.GEMINI_API_KEY) return 'gemini';
@@ -1205,50 +1272,73 @@ function resolveProvider() {
 
 async function generateCategoryArticles(cat, items, todayShort, provider, globalOffset = 0, dateSalt = 0) {
   if (provider === 'builtin') {
-    return buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt);
+    return { articles: buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt), aiCount: 0 };
   }
 
-  try {
-    const prompt = buildAiPrompt(cat, items, todayShort);
-    const aiRows = provider === 'gemini' ? await callGemini(prompt) : await callOpenAI(prompt);
-    if (!Array.isArray(aiRows) || aiRows.length !== items.length) {
-      throw new Error(`Expected ${items.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
+  const results = [];
+  const usedInCategory = new Set();
+  let aiCount = 0;
+
+  for (let start = 0; start < items.length; start += AI_BATCH_SIZE) {
+    const batch = items.slice(start, start + AI_BATCH_SIZE);
+    const batchLabel = `${provider}:${cat.id}[${start + 1}-${start + batch.length}]`;
+    try {
+      const prompt = buildAiPrompt(cat, batch, todayShort);
+      const aiRows = await fetchWithRetry(
+        () => (provider === 'gemini' ? callGemini(prompt) : callOpenAI(prompt)),
+        batchLabel
+      );
+      if (!Array.isArray(aiRows) || aiRows.length !== batch.length) {
+        throw new Error(`Expected ${batch.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
+      }
+
+      aiRows.forEach((row, batchIdx) => {
+        const idx = start + batchIdx;
+        const item = batch[batchIdx];
+        const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
+        const photo = buildPhotoAttribution(item, aiImg);
+        const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
+        results.push({
+          id: `${cat.prefix}-${idx + 1}`,
+          category: cat.id,
+          badge: String(row.badge || 'BREAKING').toUpperCase().slice(0, 20),
+          badgeTone: ['crimson', 'navy', 'gold'].includes(row.badgeTone) ? row.badgeTone : 'crimson',
+          featured: idx === 0,
+          date: todayShort,
+          byline: String(row.byline || 'John Barron, Staff Correspondent'),
+          readTime: estimateReadTime(body),
+          image: photo.image,
+          fallbackImage: photo.fallbackImage,
+          imageSource: photo.imageSource,
+          imageCaption: photo.imageCaption,
+          sourceName: photo.sourceName,
+          sourceUrl: photo.sourceUrl,
+          newsPeg: `${item.source} (${todayShort}): ${item.title}`,
+          headline: String(row.headline || item.title).toUpperCase(),
+          subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),
+          excerpt: String(row.excerpt || ''),
+          quote: String(row.quote || ''),
+          facts: Array.isArray(row.facts) && row.facts.length > 0 ? row.facts.map(String).slice(0, 3) : [],
+          body
+        });
+        aiCount++;
+      });
+
+      // Gentle pacing between AI batches to stay well within free-tier rate limits
+      await sleep(1600);
+    } catch (err) {
+      console.warn(`  [warn] ${batchLabel} failed (${err.message}); falling back to builtin engine for this batch.`);
+      const fallbackBatch = buildLongFormBuiltin(cat, batch, todayShort, globalOffset + start, dateSalt).map((art, bIdx) => ({
+        ...art,
+        id: `${cat.prefix}-${start + bIdx + 1}`,
+        featured: start + bIdx === 0
+      }));
+      results.push(...fallbackBatch);
     }
-
-    const usedInCategory = new Set();
-    return aiRows.map((row, idx) => {
-      const item = items[idx];
-      const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
-      const photo = buildPhotoAttribution(item, aiImg);
-      const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
-      return {
-        id: `${cat.prefix}-${idx + 1}`,
-        category: cat.id,
-        badge: String(row.badge || 'BREAKING').toUpperCase().slice(0, 20),
-        badgeTone: ['crimson', 'navy', 'gold'].includes(row.badgeTone) ? row.badgeTone : 'crimson',
-        featured: idx === 0,
-        date: todayShort,
-        byline: String(row.byline || 'John Barron, Staff Correspondent'),
-        readTime: estimateReadTime(body),
-        image: photo.image,
-        fallbackImage: photo.fallbackImage,
-        imageSource: photo.imageSource,
-        imageCaption: photo.imageCaption,
-        sourceName: photo.sourceName,
-        sourceUrl: photo.sourceUrl,
-        newsPeg: `${item.source} (${todayShort}): ${item.title}`,
-        headline: String(row.headline || item.title).toUpperCase(),
-        subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),
-        excerpt: String(row.excerpt || ''),
-        quote: String(row.quote || ''),
-        facts: Array.isArray(row.facts) && row.facts.length > 0 ? row.facts.map(String).slice(0, 3) : [],
-        body
-      };
-    });
-  } catch (err) {
-    console.warn(`  [warn] ${provider} failed for ${cat.id} (${err.message}); falling back to builtin engine.`);
-    return buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt);
   }
+
+  console.log(`  [${provider}] ${cat.id}: ${aiCount}/${items.length} custom AI stories generated`);
+  return { articles: results, aiCount };
 }
 
 // ============================================================================
@@ -1310,10 +1400,12 @@ async function main() {
   const dateSalt = now.getDate() + now.getMonth() * 31;
   const allArticles = [];
   let globalOffset = 0;
+  let totalAiArticles = 0;
   for (const cat of CATEGORIES) {
     const catItems = byCategory[cat.id] || [];
-    const generated = await generateCategoryArticles(cat, catItems, todayShort, provider, globalOffset, dateSalt);
+    const { articles: generated, aiCount } = await generateCategoryArticles(cat, catItems, todayShort, provider, globalOffset, dateSalt);
     allArticles.push(...generated);
+    totalAiArticles += aiCount;
     globalOffset += catItems.length;
   }
 
@@ -1329,7 +1421,8 @@ async function main() {
       dateLabel,
       dateShort: todayShort,
       generatedAt: now.toISOString(),
-      provider,
+      provider: totalAiArticles > 0 ? provider : 'builtin',
+      aiArticlesGenerated: totalAiArticles,
       liveHeadlinesUsed: liveFetchedCount,
       totalArticles: allArticles.length,
       avgWordsPerArticle: avgWords

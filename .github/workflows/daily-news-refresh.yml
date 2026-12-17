@@ -7,9 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: 'Satire generator mode (auto, gemini, openai, builtin)'
+        description: 'Satire generator mode'
         required: false
         default: 'auto'
+        type: choice
+        options:
+          - auto
+          - gemini
+          - openai
+          - builtin
 
 permissions:
   contents: write
@@ -31,12 +37,33 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
         run: |
           PROVIDER="${{ github.event.inputs.provider || 'auto' }}"
           node scripts/refresh-news.mjs --provider="$PROVIDER"
 
       - name: Verify generated articles.js syntax
         run: node --check articles.js
+
+      - name: Write Edition Summary
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const d = JSON.parse(fs.readFileSync("./articles.json", "utf8"));
+            const ed = d.edition || {};
+            const lines = [
+              "## ★ The Tremendous Times — Daily Refresh Summary",
+              `- **Edition:** ${ed.dateLabel || ed.dateKey}`,
+              `- **Provider:** \`${ed.provider}\` (${ed.aiArticlesGenerated || 0} / ${ed.totalArticles} custom AI-written stories)`,
+              `- **Average Length:** ~${ed.avgWordsPerArticle} words/article`,
+              `- **Live Site:** https://adriangy-bot.github.io/the-tremendous-times/`
+            ];
+            if ((ed.aiArticlesGenerated || 0) === 0) {
+              lines.push("", "> ℹ️ Running in built-in satire mode. To enable full custom AI daily writing, add a `GEMINI_API_KEY` (or `OPENAI_API_KEY`) repository secret in **Settings → Secrets and variables → Actions**.");
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
 
       - name: Commit and push updated edition
         run: |
