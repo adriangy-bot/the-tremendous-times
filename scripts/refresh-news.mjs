@@ -39,7 +39,7 @@ import {
   UNIQUE_CLOSERS,
   UNIQUE_FACT_GENERATORS
 } from './satire-pools.mjs';
-import { fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
+import { createPhotoDedupState, fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1502,13 +1502,13 @@ async function main() {
   let copyrightSafePhotos = 0;
   if (IMAGE_MODE === 'real' && !OFFLINE && !DRY_RUN) {
     console.log(`  Fetching copyright-safe Wikimedia Commons photographs (Public Domain / CC BY / CC BY-SA)...`);
-    const usedFiles = new Set();
+    const dedupState = createPhotoDedupState();
     for (const art of allArticles) {
       const safe = await fetchCopyrightSafePhoto({
         text: `${art.newsPeg || ''} ${art.headline || ''}`,
         category: art.category,
         rootDir: ROOT_DIR,
-        usedFiles
+        dedupState
       });
       if (safe) {
         art.image = safe.image;

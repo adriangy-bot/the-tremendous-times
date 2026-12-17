@@ -1,5 +1,5 @@
 /**
- * THE TREMENDOUS TIMES — Copyright-Safe Real Photography Engine
+ * THE TREMENDOUS TIMES — Copyright-Safe Real Photography Engine (Zero-Duplicate Edition)
  *
  * Searches Wikimedia Commons for genuine, landscape JPEG camera photographs
  * released under commercial- & parody-safe open licenses ONLY:
@@ -7,13 +7,21 @@
  *   - Creative Commons Attribution (CC BY)
  *   - Creative Commons Attribution-ShareAlike (CC BY-SA)
  *
- * Strictly rejects non-commercial (NC), no-derivatives (ND), fair-use,
- * paintings, drawings, logos, maps, scans, and portraits.
+ * Multi-layer duplicate & quality protection:
+ *   1. Rejects non-commercial (NC), no-derivatives (ND), fair-use, paintings,
+ *      drawings, logos, maps, scans, and "derivative work" / cropped clones.
+ *   2. Query diversity: rotates queries so unused queries always run first and
+ *      no single Wikimedia query is reused within the same category (max 1/cat,
+ *      max 2/edition).
+ *   3. Filename stem & token-overlap deduplication: blocks burst/series photos
+ *      (e.g., smokestack.jpg + smokestack1.jpg, 4x Putin G20, 5x Silicon Valley,
+ *      3x NYSE entrance, 2x BBC Broadcasting House).
+ *   4. Photographer diversity: blocks reusing the same photographer within a
+ *      category.
  *
  * Downloads 960px optimized local copies into ./images/photos/ with a polite
  * User-Agent so GitHub Pages serves every photo reliably (zero hotlink/429
- * blocks) while displaying full photographer credit, license badge, and a
- * direct verification link to the Wikimedia Commons file page.
+ * blocks) with full photographer credit, license badge, and Wikimedia link.
  */
 
 import crypto from 'node:crypto';
@@ -32,94 +40,121 @@ const UNSAFE_LICENSE_RE =
 const NON_PHOTO_RE =
   /\b(painting|oil on canvas|engraving|etching|lithograph|woodcut|watercolor|drawing|illustration|poster|stamp|postage|map of|locator map|coat of arms|flag of|logo|wordmark|seal of|signature|document|press release|page \d+|scanned|scan of|caricature|cartoon|sketch|diagram|chart|graph|screenshot|icon|emblem|medal|coin|banknote|book cover|newspaper front page|frontpage|sheet music|portrait painting|bust of|engraved|plan of|blueprint|floorplan|comic|svg|pdf|tiff)\b/i;
 
-// Ordered topic matchers: first matching rule(s) provide crisp Wikimedia search queries
+const DERIVATIVE_RE =
+  /\b(derivative work|cropped|retouched|colorized|edited version|adjusted|re-?upload|copy of)\b/i;
+
+const STOP_TOKENS = new Set([
+  'file', 'jpg', 'jpeg', 'png', 'the', 'and', 'for', 'with', 'from', 'into', 'over',
+  'under', 'near', 'view', 'photo', 'image', 'picture', 'building', 'city', 'street',
+  'usa', 'united', 'states', 'new', 'york', 'washington', 'london', 'california',
+  'national', 'center', 'centre', 'house', 'hall', 'office', 'room', 'day', 'night',
+  'in', 'on', 'at', 'of', 'to', 'by', 'as', 'an', 'or', 'de', 'la', 'el', 'al'
+]);
+
+// Rich, visually distinct topic matchers (split weather/snow from power plants!)
 const TOPIC_QUERIES = [
-  { re: /\blincoln memorial\b/i, queries: ['Lincoln Memorial', 'National Mall Washington'] },
-  { re: /\b(united nations|un ambassador|security council)\b/i, queries: ['United Nations Headquarters New York', 'United Nations General Assembly'] },
-  { re: /\b(sudan|sudanese|immigration|asylum|deport|border|refugee)\b/i, queries: ['US Customs', 'Statue of Liberty New York', 'White House Washington'] },
-  { re: /\b(medicaid|medicare|healthcare|hospital|clinic|medical|doctor|maternity|pharmacy|drug|patient)\b/i, queries: ['hospital building', 'medical clinic', 'pharmacy'] },
-  { re: /\b(farm bill|agriculture|farmer|crop|corn|soybean|livestock|pesticide|insecticide|bayer)\b/i, queries: ['corn field farm', 'tractor agriculture', 'farm harvest USA'] },
-  { re: /\b(alaska|anchorage|juneau)\b/i, queries: ['Anchorage Alaska', 'Alaska State Capitol', 'Alaska mountains'] },
-  { re: /\b(nvidia|semiconductor|microchip|gpu|computing chips?|chip exports?|tsmc|intel)\b/i, queries: ['integrated circuit microchip', 'computer motherboard processor', 'semiconductor wafer'] },
-  { re: /\b(datacenter|data center|server farm)\b/i, queries: ['server rack', 'data center', 'power plant'] },
-  { re: /\b(lake tahoe|forest service|national forest|wildfire|timber|national park|wildlife)\b/i, queries: ['Lake Tahoe', 'Emerald Bay Lake Tahoe', 'United States Forest Service'] },
-  { re: /\b(tennis|college sports|ncaa|stadium|football|basketball|baseball|olympic|athlete)\b/i, queries: ['tennis court stadium', 'US Open tennis', 'college football stadium'] },
-  { re: /\b(call cent|customer service|chatbot|openai|anthropic|claude|chatgpt|ai mode|ai search|artificial intelligence|\bai\b)\b/i, queries: ['computer office desk', 'Silicon Valley', 'server rack'] },
-  { re: /\b(google|alphabet)\b/i, queries: ['Googleplex', 'Google headquarters', 'school classroom'] },
-  { re: /\b(apple|genius bar|iphone|macbook)\b/i, queries: ['Apple Store', 'Apple Park', 'MacBook laptop'] },
-  { re: /\b(tiktok|european union|brussels|\beu\b|regulator)\b/i, queries: ['European Commission Brussels', 'European Parliament Brussels', 'smartphone screen'] },
-  { re: /\b(philippine|manila|duterte)\b/i, queries: ['Philippine Senate', 'Manila skyline', 'Philippines flag Manila'] },
-  { re: /\b(house of lords|uk parliament|westminster|britain|british|burnham)\b/i, queries: ['Palace of Westminster', 'Houses of Parliament London', 'Big Ben London'] },
-  { re: /\b(\bbbc\b|licence fee|license fee|broadcasting house)\b/i, queries: ['BBC Broadcasting House', 'television broadcast studio', 'radio studio microphone'] },
-  { re: /\b(fox news|smartmatic|cable news|anchor|television|studio)\b/i, queries: ['television news studio', 'TV camera studio', 'Times Square New York'] },
-  { re: /\b(newspaper|journalist|press freedom|editorial|newsroom|substack|unbought and unbossed)\b/i, queries: ['newspaper printing press', 'newsstand newspapers', 'journalists microphones'] },
-  { re: /\b(cuba|havana)\b/i, queries: ['Capitolio Havana', 'Havana Cuba', 'Cuba coastline'] },
-  { re: /\b(macron|france|paris|elysee)\b/i, queries: ['Emmanuel Macron', 'Elysee Palace Paris', 'Paris Eiffel'] },
-  { re: /\b(ukraine|zelenskyy|kyiv|missile)\b/i, queries: ['Volodymyr Zelenskyy', 'Kyiv Ukraine', 'NATO headquarters'] },
-  { re: /\b(russia|lavrov|kremlin|moscow)\b/i, queries: ['Moscow Kremlin', 'Red Square Moscow', 'Sergey Lavrov'] },
-  { re: /\b(china|xi jinping|beijing|taiwan)\b/i, queries: ['Great Hall of the People', 'Beijing skyline', 'Shanghai Pudong'] },
-  { re: /\b(g20|summit|nato|diplomat|foreign minister|rubio|state department)\b/i, queries: ['G20 summit', 'US Department of State', 'international flags summit'] },
-  { re: /\b(feeding america|food bank|philanthrop|donat|charity|mackenzie scott)\b/i, queries: ['food bank', 'grocery store produce', 'supermarket aisle'] },
-  { re: /\b(school|classroom|student|teacher|university|campus|education)\b/i, queries: ['classroom desks', 'university campus USA', 'high school building'] },
-  { re: /\b(wholesale|energy prices|oil|gas prices|fuel|gasoline)\b/i, queries: ['gas station prices', 'oil refinery', 'supermarket aisle'] },
-  { re: /\b(wall street|stock|dow|nasdaq|s&p|trader|market|investor|bank|inflation|jobs|labor)\b/i, queries: ['New York Stock Exchange', 'Wall Street Manhattan', 'Federal Reserve Washington'] },
-  { re: /\b(federal reserve|interest rate|treasury|powell|mortgage|recession)\b/i, queries: ['Federal Reserve Washington', 'US Treasury Building', 'US dollar bills'] },
-  { re: /\b(indict|trial|judge|court|supreme court|attorney general|lawsuit|legal|doj|fbi|prosecut)\b/i, queries: ['Supreme Court Washington', 'courthouse Washington', 'Department of Justice Washington'] },
-  { re: /\b(senate|hearing|testif|congress|house|lawmaker|capitol|oversight|lutnick|commerce)\b/i, queries: ['United States Capitol', 'Capitol Building Washington', 'US Senate chamber'] },
-  { re: /\b(white house|trump|oval office|executive order|press briefing|administration|mar-a-lago)\b/i, queries: ['White House Washington', 'White House press', 'Washington Monument'] },
-  { re: /\b(weather|storm|snow|blizzard|winter|wind|rain|climate|hurricane|flood|heat|drought|emissions|gas-powered)\b/i, queries: ['power plant smokestacks', 'winter snow city', 'storm clouds sky'] },
-  { re: /\b(space|nasa|rocket|spacex|satellite|aviation|airline|airport|flight|pentagon)\b/i, queries: ['NASA rocket launch', 'Pentagon Arlington', 'commercial airplane'] },
-  { re: /\b(trade|tariff|port|cargo|shipping|truck|freight|supply chain)\b/i, queries: ['container ship cargo', 'freight truck highway', 'Port of Los Angeles'] },
-  { re: /\b(genius|war hawk|dove|essay|culture|philosophy|psycholog)\b/i, queries: ['Library of Congress', 'Washington Monument', 'Capitol Hill Washington'] },
+  { re: /\blincoln memorial\b/i, queries: ['Lincoln Memorial', 'National Mall Washington', 'Reflecting Pool Washington'] },
+  { re: /\b(united nations|un ambassador|security council)\b/i, queries: ['United Nations Headquarters New York', 'United Nations General Assembly', 'UN Security Council'] },
+  { re: /\b(sudan|sudanese|immigration|asylum|deport|border|refugee)\b/i, queries: ['US Customs', 'Statue of Liberty', 'Ellis Island', 'US passport'] },
+  { re: /\b(medicaid|medicare|healthcare|hospital|clinic|medical|doctor|maternity|pharmacy|drug|patient)\b/i, queries: ['hospital building', 'medical clinic', 'ambulance emergency', 'pharmacy interior'] },
+  { re: /\b(farm bill|agriculture|farmer|crop|corn|soybean|livestock|pesticide|insecticide|bayer)\b/i, queries: ['corn field farm', 'tractor agriculture', 'wheat harvest combine', 'red barn farm'] },
+  { re: /\b(alaska|anchorage|juneau)\b/i, queries: ['Anchorage Alaska', 'Alaska State Capitol', 'Denali Alaska mountains'] },
+  { re: /\b(nvidia|semiconductor|microchip|gpu|computing chips?|chip exports?|tsmc|intel)\b/i, queries: ['integrated circuit microchip', 'computer motherboard', 'semiconductor wafer', 'electronic circuit board', 'freight truck highway'] },
+  { re: /\b(datacenter|data center|server farm)\b/i, queries: ['server rack', 'supercomputer', 'power plant', 'electrical substation'] },
+  { re: /\b(lake tahoe|forest service|national forest|wildfire|timber|national park|wildlife)\b/i, queries: ['Lake Tahoe', 'United States Forest Service', 'Redwood National Park', 'pine forest mountains'] },
+  { re: /\b(tennis|college sports|ncaa|stadium|football|basketball|baseball|olympic|athlete)\b/i, queries: ['tennis court stadium', 'US Open tennis', 'college football stadium', 'basketball arena'] },
+  { re: /\b(call cent|customer service|chatbot|openai|anthropic|claude|chatgpt|ai mode|ai search|artificial intelligence|\bai\b)\b/i, queries: ['computer office desk', 'server rack', 'robotics laboratory', 'laptop coffee desk', 'fiber optic cables', 'Silicon Valley'] },
+  { re: /\b(google|alphabet)\b/i, queries: ['Googleplex', 'university campus USA', 'classroom desks', 'laptop computer screen'] },
+  { re: /\b(apple|genius bar|iphone|macbook)\b/i, queries: ['Apple Park', 'Apple Store', 'MacBook laptop', 'electronics repair desk'] },
+  { re: /\b(tiktok|european union|brussels|\beu\b|regulator)\b/i, queries: ['European Commission Brussels', 'European Parliament Brussels', 'smartphone hand', 'Brussels Grand Place'] },
+  { re: /\b(philippine|manila|duterte)\b/i, queries: ['Philippine Senate', 'Manila skyline', 'Rizal Park Manila'] },
+  { re: /\b(house of lords|uk parliament|westminster|britain|british|burnham)\b/i, queries: ['Palace of Westminster', 'Big Ben London', 'Downing Street London', 'House of Lords'] },
+  { re: /\b(\bbbc\b|licence fee|license fee|broadcasting house)\b/i, queries: ['BBC Broadcasting House', 'radio studio microphone', 'television broadcast studio', 'London skyline Thames'] },
+  { re: /\b(fox news|smartmatic|cable news|anchor|television|studio)\b/i, queries: ['television news studio', 'TV camera studio', 'Times Square Manhattan', 'broadcast control room'] },
+  { re: /\b(newspaper|journalist|press freedom|editorial|newsroom|substack|unbought and unbossed)\b/i, queries: ['newspaper printing press', 'newsstand newspapers', 'press conference microphones', 'typewriter vintage'] },
+  { re: /\b(cuba|havana)\b/i, queries: ['Capitolio Havana', 'Havana classic cars', 'Malecon Havana'] },
+  { re: /\b(macron|france|paris|elysee)\b/i, queries: ['Elysee Palace Paris', 'Eiffel Tower Paris', 'Arc de Triomphe Paris', 'Emmanuel Macron'] },
+  { re: /\b(ukraine|zelenskyy|kyiv|missile)\b/i, queries: ['Kyiv Maidan', 'Volodymyr Zelenskyy', 'NATO headquarters Brussels', 'Saint Sophia Kyiv'] },
+  { re: /\b(russia|lavrov|kremlin|moscow)\b/i, queries: ['Moscow Kremlin', 'Red Square Moscow', 'Saint Basil Cathedral'] },
+  { re: /\b(china|xi jinping|beijing|taiwan)\b/i, queries: ['Great Hall of the People', 'Beijing skyline', 'Shanghai Pudong', 'Forbidden City Beijing'] },
+  { re: /\b(g20|summit|nato|diplomat|foreign minister|rubio|state department)\b/i, queries: ['US Department of State', 'international flags Geneva', 'diplomatic summit table', 'Palais des Nations Geneva', 'G20 summit'] },
+  { re: /\b(feeding america|food bank|philanthrop|donat|charity|mackenzie scott)\b/i, queries: ['food bank', 'farmers market produce', 'supermarket grocery aisle'] },
+  { re: /\b(school|classroom|student|teacher|university|campus|education)\b/i, queries: ['classroom desks', 'university campus USA', 'school bus yellow', 'library bookshelves'] },
+  { re: /\b(snow|blizzard|winter|frost|cold|boston|rockies|freeze|ice storm|holiday travel)\b/i, queries: ['Boston winter snow', 'winter snow city street', 'snowy mountains Rockies', 'blizzard snowstorm', 'Seattle skyline rain', 'airport terminal winter'] },
+  { re: /\b(rain|storm|hurricane|flood|wind|forecast|weather|heat|drought|el nino)\b/i, queries: ['thunderstorm lightning clouds', 'storm clouds sky', 'rainy city street', 'weather radar dome', 'coastline ocean waves'] },
+  { re: /\b(emissions|gas-powered|power plant|coal|carbon|fossil|climate|energy|geothermal|solar|wind farm)\b/i, queries: ['power plant smokestacks', 'wind turbines landscape', 'solar panels array', 'natural gas refinery'] },
+  { re: /\b(wholesale|energy prices|oil|gas prices|fuel|gasoline)\b/i, queries: ['gas station prices', 'oil refinery', 'cargo container ship', 'supermarket grocery'] },
+  { re: /\b(wall street|stock|dow|nasdaq|s&p|trader|market|investor|bank|inflation|jobs|labor)\b/i, queries: ['New York Stock Exchange', 'Wall Street bull', 'Federal Reserve Washington', 'Manhattan Financial District', 'US dollar bills', 'construction crane skyline'] },
+  { re: /\b(federal reserve|interest rate|treasury|powell|mortgage|recession)\b/i, queries: ['Federal Reserve Washington', 'US Treasury Building', 'US dollar bills', 'suburban neighborhood houses'] },
+  { re: /\b(indict|trial|judge|court|supreme court|attorney general|lawsuit|legal|doj|fbi|prosecut)\b/i, queries: ['Supreme Court Washington', 'Department of Justice Washington', 'courthouse courtroom', 'federal courthouse New York', 'gavel law books'] },
+  { re: /\b(senate|hearing|testif|congress|house|lawmaker|capitol|oversight|lutnick|commerce)\b/i, queries: ['United States Capitol', 'Capitol Hill Washington', 'US Senate chamber', 'Herbert C Hoover Building', 'Washington DC aerial'] },
+  { re: /\b(white house|trump|oval office|executive order|press briefing|administration|mar-a-lago)\b/i, queries: ['White House Washington', 'White House press', 'Washington Monument', 'Air Force One', 'Palm Beach Florida'] },
+  { re: /\b(space|nasa|rocket|spacex|satellite|aviation|airline|airport|flight|pentagon)\b/i, queries: ['NASA rocket launch', 'Pentagon Arlington', 'commercial airplane airport', 'Kennedy Space Center'] },
+  { re: /\b(trade|tariff|port|cargo|shipping|truck|freight|supply chain)\b/i, queries: ['container ship cargo', 'Port of Los Angeles', 'freight truck highway', 'freight train cargo'] },
+  { re: /\b(genius|war hawk|dove|essay|culture|philosophy|psycholog|opinion|column|book)\b/i, queries: ['Library of Congress', 'Washington Monument', 'New York Public Library', 'podium microphones', 'coffee shop reading'] },
 ];
 
 const CATEGORY_FALLBACK_QUERIES = {
   'tremendous-news': [
-    'United States Capitol Washington',
+    'United States Capitol',
     'White House Washington',
     'Supreme Court Washington',
-    'Washington DC monuments',
-    'US Congress Capitol Hill',
+    'Washington Monument',
+    'National Archives Washington',
+    'Pentagon Arlington',
+    'Lincoln Memorial',
+    'Jefferson Memorial',
+    'Capitol Hill Washington',
   ],
   'perfect-opinions': [
-    'Library of Congress Washington',
-    'podium microphones press',
-    'Washington Monument Mall',
-    'New York City skyline',
+    'Library of Congress',
+    'New York Public Library',
+    'Washington Monument',
     'university lecture hall',
+    'Brooklyn Bridge New York',
+    'coffee shop reading',
   ],
   economy: [
     'New York Stock Exchange',
     'Federal Reserve Washington',
-    'container ship port cargo',
-    'Wall Street Manhattan',
-    'US Treasury Building Washington',
+    'container ship cargo',
+    'Manhattan Financial District',
+    'US Treasury Building',
+    'Port of Los Angeles',
   ],
   'world-news': [
-    'United Nations headquarters',
+    'United Nations Headquarters New York',
     'European Parliament Brussels',
-    'Palace of Westminster London',
-    'international flags summit',
-    'US Department of State Washington',
+    'Palace of Westminster',
+    'Eiffel Tower Paris',
+    'Palais des Nations Geneva',
+    'US Department of State',
+    'NATO headquarters Brussels',
+    'Tokyo skyline',
+    'Ottawa Parliament Hill',
   ],
   'fake-news-corner': [
     'newspaper printing press',
     'television broadcast studio',
+    'radio studio microphone',
     'press conference microphones',
-    'newsroom journalism desk',
-    'courthouse building USA',
+    'Times Square Manhattan',
+    'newsstand newspapers',
   ],
   'covfefe-watch': [
-    'data center servers',
-    'silicon wafer microchip',
-    'Silicon Valley California',
-    'computer circuit board',
+    'server rack',
+    'computer motherboard',
+    'Silicon Valley',
+    'fiber optic cables',
+    'laptop coffee desk',
   ],
   weather: [
-    'storm clouds landscape',
     'winter snow city street',
-    'wind turbines energy',
-    'national forest mountains',
+    'thunderstorm lightning clouds',
+    'snowy mountains Rockies',
+    'wind turbines landscape',
+    'solar panels array',
+    'rainy city street',
   ],
 };
 
@@ -182,6 +217,90 @@ function cleanDescription(rawDesc, title) {
   return desc;
 }
 
+/**
+ * Normalizes a Wikimedia filename into:
+ *   - canonicalStem: strips digits/extensions so "smokestack.jpg" & "smokestack1.jpg" collide
+ *   - tokens: significant words for series/burst collision detection
+ */
+function analyzeFileIdentity(fileTitle) {
+  const base = String(fileTitle || '')
+    .replace(/^File:/i, '')
+    .replace(/\.[a-z0-9]+$/i, '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  const canonicalStem = base
+    .replace(/[^a-z]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const tokens = canonicalStem
+    .split(' ')
+    .filter((w) => w.length >= 3 && !STOP_TOKENS.has(w));
+
+  return { canonicalStem, tokens };
+}
+
+function isSeriesDuplicate(candidate, state, category) {
+  if (state.files.has(candidate.fileTitle)) return true;
+
+  const { canonicalStem, tokens } = analyzeFileIdentity(candidate.fileTitle);
+  if (canonicalStem && state.stems.has(canonicalStem)) return true;
+
+  // Check if candidate shares >= 2 significant words or identical first-2 words with any used file
+  for (const prevTokens of state.tokenSets) {
+    if (tokens.length >= 2 && prevTokens.length >= 2) {
+      let overlap = 0;
+      for (const t of tokens) {
+        if (prevTokens.has(t)) overlap++;
+      }
+      if (overlap >= 2) return true;
+    }
+  }
+
+  // Prevent reusing the exact same photographer inside the same category
+  const catArtists = state.artistsByCategory.get(category);
+  const artistKey = candidate.artist.toLowerCase();
+  if (catArtists && artistKey !== 'wikimedia commons contributor' && catArtists.has(artistKey)) {
+    return true;
+  }
+
+  return false;
+}
+
+function markPhotoUsed(candidate, query, state, category) {
+  state.files.add(candidate.fileTitle);
+  const { canonicalStem, tokens } = analyzeFileIdentity(candidate.fileTitle);
+  if (canonicalStem) state.stems.add(canonicalStem);
+  if (tokens.length > 0) state.tokenSets.push(new Set(tokens));
+
+  state.queryCounts.set(query, (state.queryCounts.get(query) || 0) + 1);
+  if (!state.queriesByCategory.has(category)) {
+    state.queriesByCategory.set(category, new Set());
+  }
+  state.queriesByCategory.get(category).add(query);
+
+  if (!state.artistsByCategory.has(category)) {
+    state.artistsByCategory.set(category, new Set());
+  }
+  state.artistsByCategory.get(category).add(candidate.artist.toLowerCase());
+}
+
+/**
+ * Creates a fresh deduplication state object for one newspaper edition.
+ */
+export function createPhotoDedupState() {
+  return {
+    files: new Set(),
+    stems: new Set(),
+    tokenSets: [],
+    queryCounts: new Map(),
+    queriesByCategory: new Map(),
+    artistsByCategory: new Map(),
+  };
+}
+
 function buildQueriesForArticle(text, category) {
   const hay = String(text || '').replace(/^[^:]{3,45}\([^)]+\):\s*/i, '');
   const list = [];
@@ -196,10 +315,23 @@ function buildQueriesForArticle(text, category) {
   for (const q of catFallbacks) {
     if (!list.includes(q)) list.push(q);
   }
+  // Universal backup pool in case an edition exhausts category queries
+  for (const backup of [
+    'Washington DC skyline',
+    'Golden Gate Bridge San Francisco',
+    'Chicago skyline river',
+    'Statue of Liberty',
+    'National Mall Washington',
+    'Grand Central Terminal New York',
+    'Boston Harbor skyline',
+    'Seattle skyline',
+  ]) {
+    if (!list.includes(backup)) list.push(backup);
+  }
   return list;
 }
 
-// Cache search results in memory during a single run so repeated queries cost 0 extra API calls
+// Cache search results in memory during a single run
 const searchCache = new Map();
 
 async function searchWikimediaPhotos(query) {
@@ -210,7 +342,7 @@ async function searchWikimediaPhotos(query) {
     generator: 'search',
     gsrnamespace: '6',
     gsrsearch: `${query} filetype:bitmap`,
-    gsrlimit: '18',
+    gsrlimit: '22',
     prop: 'imageinfo',
     iiprop: 'url|size|mime|extmetadata',
     iiurlwidth: '960',
@@ -247,14 +379,14 @@ async function searchWikimediaPhotos(query) {
       const title = String(page.title || '');
       const rawDesc = stripHtml(meta.ImageDescription?.value || '');
       const categories = stripHtml(meta.Categories?.value || '');
+      const rawArtist = stripHtml(meta.Artist?.value || '');
       const checkHay = `${title} ${rawDesc} ${categories}`;
       if (NON_PHOTO_RE.test(checkHay)) continue;
+      if (DERIVATIVE_RE.test(`${title} ${rawDesc} ${rawArtist}`)) continue;
 
-      // Prefer modern photographs with decent resolution and clear descriptions
       const thumbUrl = ii.thumburl || ii.url;
       if (!thumbUrl) continue;
 
-      // Prefer upload.wikimedia.org canonical path if thumb.wikimedia.org returned
       const downloadUrl = thumbUrl.replace(/^https:\/\/thumb\.wikimedia\.org\//i, 'https://upload.wikimedia.org/');
       const pageUrl =
         ii.descriptionurl ||
@@ -347,32 +479,58 @@ async function downloadPhotoLocally(candidate, photosDir) {
 }
 
 /**
- * Finds and downloads a unique, topic-matched, copyright-safe Wikimedia Commons
- * photograph for a given article. Mutates `usedFiles` Set to prevent duplicates.
+ * Finds and downloads a unique, visually distinct, topic-matched, copyright-safe
+ * Wikimedia Commons photograph for a given article.
+ *
+ * Accepts either a `dedupState` (from `createPhotoDedupState()`) or a legacy
+ * `usedFiles` Set for backwards compatibility.
  */
-export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFiles }) {
+export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFiles, dedupState }) {
+  const state = dedupState || (usedFiles && usedFiles.files ? usedFiles : createPhotoDedupState());
+  if (usedFiles instanceof Set) {
+    for (const f of usedFiles) state.files.add(f);
+  }
+
   const photosDir = path.join(rootDir, 'images', 'photos');
-  const queries = buildQueriesForArticle(text, category);
+  const rawQueries = buildQueriesForArticle(text, category);
 
-  for (const query of queries) {
-    const candidates = await searchWikimediaPhotos(query);
-    for (const candidate of candidates) {
-      if (usedFiles.has(candidate.fileTitle)) continue;
-      const localPath = await downloadPhotoLocally(candidate, photosDir);
-      if (!localPath) continue;
+  // Pass 1 (strict): prefer queries unused in this category and used < 2 times overall
+  const catUsedQueries = state.queriesByCategory.get(category) || new Set();
+  const prioritized = [...rawQueries].sort((a, b) => {
+    const aCat = catUsedQueries.has(a) ? 1 : 0;
+    const bCat = catUsedQueries.has(b) ? 1 : 0;
+    if (aCat !== bCat) return aCat - bCat;
+    return (state.queryCounts.get(a) || 0) - (state.queryCounts.get(b) || 0);
+  });
 
-      usedFiles.add(candidate.fileTitle);
-      const imageSource = `Photo: ${candidate.artist} · ${candidate.license} (Wikimedia Commons)`;
-      const imageCaption = `${candidate.description} — Photo by ${candidate.artist} (${candidate.license}, via Wikimedia Commons).`;
-      return {
-        image: localPath,
-        fallbackImage: '',
-        imageSource,
-        imageLicense: candidate.license,
-        imageLicenseUrl: candidate.licenseUrl,
-        imagePageUrl: candidate.pageUrl,
-        imageCaption,
-      };
+  for (const allowQueryReuse of [false, true]) {
+    for (const query of prioritized) {
+      if (!allowQueryReuse) {
+        if (catUsedQueries.has(query)) continue;
+        if ((state.queryCounts.get(query) || 0) >= 2) continue;
+      }
+
+      const candidates = await searchWikimediaPhotos(query);
+      for (const candidate of candidates) {
+        if (isSeriesDuplicate(candidate, state, category)) continue;
+        const localPath = await downloadPhotoLocally(candidate, photosDir);
+        if (!localPath) continue;
+
+        markPhotoUsed(candidate, query, state, category);
+        if (usedFiles instanceof Set) usedFiles.add(candidate.fileTitle);
+
+        const imageSource = `Photo: ${candidate.artist} · ${candidate.license} (Wikimedia Commons)`;
+        const imageCaption = `${candidate.description} — Photo by ${candidate.artist} (${candidate.license}, via Wikimedia Commons).`;
+        return {
+          image: localPath,
+          fallbackImage: '',
+          imageSource,
+          imageLicense: candidate.license,
+          imageLicenseUrl: candidate.licenseUrl,
+          imagePageUrl: candidate.pageUrl,
+          imageCaption,
+        };
+      }
     }
   }
 
