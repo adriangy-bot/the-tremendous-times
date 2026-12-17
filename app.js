@@ -938,6 +938,308 @@
     });
   }
 
+  // ========================================================================
+  // Fake Broadsheet Classifieds & Daily Satire Horoscopes
+  // ========================================================================
+
+  const classifiedsGrid = document.getElementById('classifiedsGrid');
+  const shuffleAdsBtn = document.getElementById('shuffleAdsBtn');
+  const zodiacGrid = document.getElementById('zodiacGrid');
+  const horoscopeCard = document.getElementById('horoscopeCard');
+  const randomSignBtn = document.getElementById('randomSignBtn');
+
+  const FAKE_CLASSIFIEDS = [
+    {
+      cat: 'FOR SALE',
+      price: '$499.95',
+      title: 'Gently Used 4-Foot Solid-Gold Ribbon-Cutting Scissors',
+      copy: 'Perfect for distracting reporters whenever a quarterly report looks slightly terrifying. Cuts satin ribbon cleanly; cannot cut federal deficits.',
+      fineprint: 'Ribbon & cheering interns sold separately.',
+      cta: 'CLIP COUPON ✂️',
+      toast: '✂️ COUPON CLIPPED! (Zero giant scissors will be mailed to your house.)'
+    },
+    {
+      cat: 'NOW HIRING',
+      price: 'COMPETITIVE*',
+      title: 'Emergency Wall Street Monitor Flipper (Night Shift)',
+      copy: 'Must be able to unscrew and rotate 27-inch trading displays 180 degrees in under 9 seconds whenever tech stocks dip 1.2%.',
+      fineprint: '*Paid exclusively in bullish vibes and chamomile tea.',
+      cta: 'APPLY IMMEDIATELY',
+      toast: '💼 APPLICATION ACCEPTED! Please bring your own Phillips screwdriver.'
+    },
+    {
+      cat: 'LOST & FOUND',
+      price: 'REWARD: 1 STAR',
+      title: '14-Pound Ceremonial Policy Binder (380 Blank Pages)',
+      copy: 'Last seen being waved dramatically on C-SPAN during a 6-minute subcommittee speech. Contains zero policy text and one glossy headshot.',
+      fineprint: 'No questions asked. Seriously, please stop asking questions.',
+      cta: 'CLAIM REWARD',
+      toast: '📁 BINDER RETURNED! Your invisible gold star has been credited.'
+    },
+    {
+      cat: 'MIRACLE TONIC',
+      price: '$0.00 (FAKE)',
+      title: 'Dr. Clearsky’s "100% Sunshine" Anti-Blizzard Spray',
+      copy: 'One spritz onto your living-room blinds instantly upgrades any 24-inch snowstorm into championship beach weather—as long as you never look outside.',
+      fineprint: 'Not FDA evaluated. Does not actually shovel driveways.',
+      cta: 'ORDER NOW',
+      toast: '☀️ ORDER DENIED — IT IS ALREADY 104% SUNNY IN OUR HEARTS!'
+    },
+    {
+      cat: 'CONSULTING',
+      price: '$18 MILLION',
+      title: 'Need Someone To Confirm What Your Neighbor Already Knew?',
+      copy: 'Our elite Beltway firm will spend 6 months producing a 94-slide deck recommending "synergy," "agility," and "forming a second committee."',
+      fineprint: 'Color charts without labeled axes included at no extra cost.',
+      cta: 'BOOK SYNERGY',
+      toast: '📊 INVOICE SENT FOR $18,000,000 (PAYABLE IN IMAGINARY CHECKS)!'
+    },
+    {
+      cat: 'REAL ESTATE',
+      price: 'BEST OFFER',
+      title: 'Prime Podium Space — Slightly Haunted By Unanswered Questions',
+      copy: 'Sturdy mahogany lectern complete with 9 working microphones and a hidden trapdoor for pivoting smoothly to unrelated talking points.',
+      fineprint: 'Zoning approved for maximum volume.',
+      cta: 'SCHEDULE TOUR',
+      toast: '🎙️ PODIUM RESERVED! Practice saying "frankly, tremendous" twice daily.'
+    },
+    {
+      cat: 'TECH STARTUP',
+      price: '$49 / MO*',
+      title: 'AI Chatbot That Hallucinates 1842 Supreme Court Cases On Demand',
+      copy: 'Disrupt your afternoon meetings with a sleek Silicon Valley assistant that agrees with everything you say while inventing fictional senators.',
+      fineprint: '*Known catastrophic bugs scheduled for mythical patch v2.4.',
+      cta: 'JOIN WAITLIST',
+      toast: '🤖 YOU ARE #104,000 ON THE WAITLIST FOR V2.4!'
+    },
+    {
+      cat: 'PERSONAL AD',
+      price: 'FREE',
+      title: 'Seeking Anonymous Source To Quote My Own Newsletter',
+      copy: 'Experienced Beltway insider looking for another unnamed official familiar with the matter so we can cite each other in a closed loop before noon.',
+      fineprint: 'Must enjoy whispering dramatically near marble elevators.',
+      cta: 'LEAK ANONYMOUSLY',
+      toast: '🕵️ ANONYMOUS SOURCE CONFIRMS NOBODY IS FAMILIAR WITH THE MATTER!'
+    }
+  ];
+
+  const SATIRE_HOROSCOPES = [
+    {
+      sign: 'Aries',
+      symbol: '♈',
+      dates: 'MAR 21 – APR 19',
+      forecast: 'Mars enters your House of Unsolicited Confidence today, inspiring you to declare total victory over a chore you have not technically started yet. If anyone checks your work before lunch, boldly accuse them of having low-energy expectations.',
+      buzzword: 'Bold Momentum',
+      avoid: 'Reading past page one',
+      move: 'Schedule a victory lap at 9:15 AM'
+    },
+    {
+      sign: 'Taurus',
+      symbol: '♉',
+      dates: 'APR 20 – MAY 20',
+      forecast: 'Venus urges you to guard your grocery budget like a medieval fortress while cable economists insist eggs are merely experiencing "vibrant character-building." Stand firm, clip two coupons, and refuse to finance a sandwich in four installments.',
+      buzzword: 'Household Elasticity',
+      avoid: '$24 airport pretzels',
+      move: 'Politely ignore financial hot takes'
+    },
+    {
+      sign: 'Gemini',
+      symbol: '♊',
+      dates: 'MAY 21 – JUN 20',
+      forecast: 'Mercury splits your afternoon cleanly in two: half of you wants calm peace and quiet, while the other half is ready to launch a 12-part podcast dissecting a single awkward email. Compromise by muting six shouting panelists before dinner.',
+      buzzword: 'Nuanced Pivot',
+      avoid: 'Hitting Reply All',
+      move: 'Take a 10-minute break from scrolling'
+    },
+    {
+      sign: 'Cancer',
+      symbol: '♋',
+      dates: 'JUN 21 – JUL 22',
+      forecast: 'The Moon aligns directly with your comfort zone, confirming that wearing a cozy hoodie while ignoring overly dramatic local weather alerts is the wisest move of the week. Let TV meteorologists shout at the wind without you.',
+      buzzword: 'Strategic Coziness',
+      avoid: 'Checking radar every 4 minutes',
+      move: 'Brew a second mug of coffee'
+    },
+    {
+      sign: 'Leo',
+      symbol: '♌',
+      dates: 'JUL 23 – AUG 22',
+      forecast: 'The Sun shines directly onto your imaginary gold podium today, making you 104% unstoppable in any conference room where you control the thermostat. Accept at least one completely self-nominated trophy before 5 PM.',
+      buzzword: 'Historic Excellence',
+      avoid: 'Modest adjectives',
+      move: 'Enter every room like a keynote speaker'
+    },
+    {
+      sign: 'Virgo',
+      symbol: '♍',
+      dates: 'AUG 23 – SEP 22',
+      forecast: 'Your sharp eye will spot three glaring flaws in somebody else’s 42-slide PowerPoint deck before the projector even warms up. Smile serenely, sip your tea, and watch them call your questions "constructive alignment."',
+      buzzword: 'Proactive Audit',
+      avoid: 'Fixing messes you didn’t cause',
+      move: 'Keep receipts in a labeled folder'
+    },
+    {
+      sign: 'Libra',
+      symbol: '♎',
+      dates: 'SEP 23 – OCT 22',
+      forecast: 'Diplomatic Venus blesses you with elite summit energy—meaning you can smile warmly across a table while quietly arranging Plan B under the napkin. Keep your statements artfully vague and your dessert plate well-defended.',
+      buzzword: 'Candid Dialogue',
+      avoid: 'Signing binding lunch commitments',
+      move: 'Form an exploratory snack committee'
+    },
+    {
+      sign: 'Scorpio',
+      symbol: '♏',
+      dates: 'OCT 23 – NOV 21',
+      forecast: 'Pluto sharpens your sarcasm radar to laboratory grade today. Within four seconds of hearing corporate jargon like "right-sizing bandwidth," you will translate it straight into plain English and earn silent applause from coworkers.',
+      buzzword: 'Radical Clarity',
+      avoid: 'Motivational break-room posters',
+      move: 'Deliver one devastatingly calm eyebrow raise'
+    },
+    {
+      sign: 'Sagittarius',
+      symbol: '♐',
+      dates: 'NOV 22 – DEC 21',
+      forecast: 'Jupiter fuels your urge to escape the circus for a tropical working retreat—strictly business, of course, zero vacation involved. Just remember to bring one ceremonial folder so nobody confuses poolside lounging with leisure.',
+      buzzword: 'Working Retreat',
+      avoid: 'Airport Gate 14B',
+      move: 'Pack sunglasses regardless of snow'
+    },
+    {
+      sign: 'Capricorn',
+      symbol: '♑',
+      dates: 'DEC 22 – JAN 19',
+      forecast: 'Saturn salutes your heroic discipline as you remain the sole adult actually reading the fine print while everyone else waves unlabeled bar charts. Reward yourself with something wildly practical—and zero subscription fees.',
+      buzzword: 'Fiscal Realism',
+      avoid: '$49/month AI toasters',
+      move: 'Finish early and enjoy the quiet'
+    },
+    {
+      sign: 'Aquarius',
+      symbol: '♒',
+      dates: 'JAN 20 – FEB 18',
+      forecast: 'Uranus sparks a delightfully bizarre plot twist before 3 PM that looks suspiciously like a rejected sitcom script. Instead of panicking, add it straight to your laminated 2026 headline bingo card and laugh.',
+      buzzword: 'Peak 2026',
+      avoid: 'Trying to make it make sense',
+      move: 'Share the weirdest headline with a friend'
+    },
+    {
+      sign: 'Pisces',
+      symbol: '♓',
+      dates: 'FEB 19 – MAR 20',
+      forecast: 'Neptune wraps your afternoon in dreamy creative vibes—perfect for inventing a glorious excuse to skip an unnecessary meeting that easily could have been a two-line text. Protect your peace and guard the remote.',
+      buzzword: 'Aspirational Vibes',
+      avoid: '45-minute robot hold music',
+      move: 'Decline one calendar invite heroically'
+    }
+  ];
+
+  let classifiedOffset = 0;
+  let activeSignIdx = new Date().getMonth();
+
+  function renderClassifieds() {
+    if (!classifiedsGrid) return;
+    const shown = [];
+    for (let i = 0; i < 4; i++) {
+      shown.push(FAKE_CLASSIFIEDS[(classifiedOffset + i) % FAKE_CLASSIFIEDS.length]);
+    }
+
+    classifiedsGrid.innerHTML = shown
+      .map(
+        (ad, i) => `
+          <article class="classified-ad">
+            <div class="classified-tag-row">
+              <span class="classified-cat">${escapeHtml(ad.cat)}</span>
+              <span class="classified-price">${escapeHtml(ad.price)}</span>
+            </div>
+            <h3 class="classified-title">${escapeHtml(ad.title)}</h3>
+            <p class="classified-copy">${escapeHtml(ad.copy)}</p>
+            <p class="classified-fineprint">${escapeHtml(ad.fineprint)}</p>
+            <button type="button" class="classified-cta" data-ad-idx="${(classifiedOffset + i) % FAKE_CLASSIFIEDS.length}">
+              ${escapeHtml(ad.cta)}
+            </button>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function renderHoroscopes() {
+    if (!zodiacGrid || !horoscopeCard) return;
+
+    zodiacGrid.innerHTML = SATIRE_HOROSCOPES.map(
+      (h, idx) => `
+        <button
+          type="button"
+          class="zodiac-btn ${idx === activeSignIdx ? 'active' : ''}"
+          data-sign-idx="${idx}"
+          role="tab"
+          aria-selected="${idx === activeSignIdx}"
+        >
+          <span aria-hidden="true">${h.symbol}</span>
+          <span>${escapeHtml(h.sign)}</span>
+        </button>
+      `
+    ).join('');
+
+    const current = SATIRE_HOROSCOPES[activeSignIdx] || SATIRE_HOROSCOPES[0];
+    horoscopeCard.innerHTML = `
+      <div class="horoscope-card-top">
+        <h3 class="horoscope-sign-title">${current.symbol} ${escapeHtml(current.sign.toUpperCase())} — TODAY'S TREMENDOUS OUTLOOK</h3>
+        <span class="horoscope-dates">${escapeHtml(current.dates)} &bull; SARCASM COMPATIBILITY: 104%</span>
+      </div>
+      <p class="horoscope-forecast">${escapeHtml(current.forecast)}</p>
+      <div class="horoscope-meta-grid">
+        <div class="horoscope-meta-pill">
+          <strong>★ Lucky Buzzword</strong>
+          ${escapeHtml(current.buzzword)}
+        </div>
+        <div class="horoscope-meta-pill">
+          <strong>⚠️ Avoid Today</strong>
+          ${escapeHtml(current.avoid)}
+        </div>
+        <div class="horoscope-meta-pill">
+          <strong>🏆 Power Move</strong>
+          ${escapeHtml(current.move)}
+        </div>
+      </div>
+    `;
+  }
+
+  if (shuffleAdsBtn) {
+    shuffleAdsBtn.addEventListener('click', () => {
+      classifiedOffset = (classifiedOffset + 4) % FAKE_CLASSIFIEDS.length;
+      renderClassifieds();
+      showToast('✂️ FRESH BATCH OF 100% FAKE CLASSIFIEDS PRINTED!');
+    });
+  }
+
+  if (classifiedsGrid) {
+    classifiedsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ad-idx]');
+      if (!btn) return;
+      const ad = FAKE_CLASSIFIEDS[Number(btn.getAttribute('data-ad-idx'))];
+      if (ad) showToast(ad.toast);
+    });
+  }
+
+  if (zodiacGrid) {
+    zodiacGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sign-idx]');
+      if (!btn) return;
+      activeSignIdx = Number(btn.getAttribute('data-sign-idx')) || 0;
+      renderHoroscopes();
+    });
+  }
+
+  if (randomSignBtn) {
+    randomSignBtn.addEventListener('click', () => {
+      activeSignIdx = (activeSignIdx + 1 + Math.floor(Math.random() * 10)) % SATIRE_HOROSCOPES.length;
+      renderHoroscopes();
+      showToast(`🔮 COSMIC SPIN LANDED ON ${SATIRE_HOROSCOPES[activeSignIdx].sign.toUpperCase()}!`);
+    });
+  }
+
   // Support deep-linking to a section (?category=...) or modal (?modal=...) from awards.html
   try {
     const params = new URLSearchParams(window.location.search);
@@ -958,6 +1260,8 @@
   renderTicker();
   renderCategoryTabs();
   renderArticles();
+  renderClassifieds();
+  renderHoroscopes();
   renderPoll();
   generateHeadline();
   renderArchiveControls();

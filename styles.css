@@ -1376,6 +1376,289 @@ a {
 }
 
 /* ==========================================================================
+   Fake Broadsheet Classifieds & Daily Satire Horoscopes
+   ========================================================================== */
+
+.broadsheet-feature {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 3px double var(--navy);
+}
+
+.feature-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.feature-kicker {
+  display: inline-block;
+  background: var(--crimson);
+  color: #ffffff;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.feature-kicker--gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.feature-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.classifieds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.classified-ad {
+  display: flex;
+  flex-direction: column;
+  background: #fdfaf0;
+  border: 2px dashed var(--navy);
+  box-shadow: inset 0 0 0 3px #fdfaf0, inset 0 0 0 4px #d5c79e;
+  padding: 16px 15px 14px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.classified-ad:hover {
+  transform: translateY(-2px);
+  border-color: var(--crimson);
+  box-shadow: inset 0 0 0 3px #fdfaf0, inset 0 0 0 4px var(--crimson), 0 8px 18px rgba(8, 36, 92, 0.1);
+}
+
+.classified-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.classified-cat {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-condensed);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+
+.classified-price {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--crimson);
+}
+
+.classified-title {
+  margin: 0 0 7px;
+  font-family: var(--font-condensed);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.classified-copy {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: var(--ink-body);
+  flex: 1;
+}
+
+.classified-fineprint {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.classified-cta {
+  width: 100%;
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+  padding: 7px 10px;
+  font-family: var(--font-condensed);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.classified-cta:hover {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+/* Daily Satire Horoscopes */
+.horoscope-shell {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 62%, #113a86 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(8, 36, 92, 0.2);
+  padding: 24px 26px;
+  color: #ffffff;
+}
+
+.horoscope-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.horoscope-heading {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.horoscope-sub {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: #dbe4f5;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.zodiac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 8px 8px;
+  color: #e6eefc;
+  font-family: var(--font-condensed);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.zodiac-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.zodiac-btn.active {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+.horoscope-card {
+  background: #fffdf6;
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  border-left: 6px solid var(--crimson);
+  padding: 18px 22px;
+}
+
+.horoscope-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.horoscope-sign-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+}
+
+.horoscope-dates {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--crimson);
+  text-transform: uppercase;
+}
+
+.horoscope-forecast {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.horoscope-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #d5c79e;
+}
+
+.horoscope-meta-pill {
+  background: #f4f6fb;
+  border: 1px solid #d5ddf0;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: var(--ink-body);
+}
+
+.horoscope-meta-pill strong {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
    Interactive Newspaper Extras (Poll & Headline Generator)
    ========================================================================== */
 
@@ -2145,8 +2428,13 @@ a {
 
 @media (max-width: 1024px) {
   .articles-grid,
-  .awards-grid {
+  .awards-grid,
+  .classifieds-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zodiac-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .awards-hero-showcase {
@@ -2163,6 +2451,18 @@ a {
 @media (max-width: 720px) {
   .masthead {
     padding: 46px 14px 16px;
+  }
+
+  .horoscope-shell {
+    padding: 18px 16px;
+  }
+
+  .zodiac-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .horoscope-meta-grid {
+    grid-template-columns: 1fr;
   }
 
   .awards-hero {
@@ -2218,6 +2518,7 @@ a {
 
   .articles-grid,
   .awards-grid,
+  .classifieds-grid,
   .extras-grid,
   .tier-grid {
     grid-template-columns: 1fr;

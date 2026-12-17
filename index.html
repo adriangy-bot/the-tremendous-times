@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217k" />
+  <link rel="stylesheet" href="./styles.css?v=20261217l" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -110,6 +110,35 @@
     <div id="specialBannerHost"></div>
 
     <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
+
+    <!-- ==================== FAKE BROADSHEET ADS & CLASSIFIEDS ==================== -->
+    <section class="broadsheet-feature" id="classifiedsSection" aria-labelledby="classifiedsHeading">
+      <div class="feature-bar">
+        <div class="feature-bar-left">
+          <span class="feature-kicker">★ PARODY SPONSORS &amp; CLASSIFIEDS ★</span>
+          <h2 class="feature-heading" id="classifiedsHeading">✂️ THE TREMENDOUS CLASSIFIEDS (100% FAKE ADS)</h2>
+        </div>
+        <button type="button" class="btn-secondary feature-action-btn" id="shuffleAdsBtn">🔄 PRINT FRESH FAKE ADS</button>
+      </div>
+      <div class="classifieds-grid" id="classifiedsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== DAILY SATIRE HOROSCOPES ==================== -->
+    <section class="broadsheet-feature" id="horoscopesSection" aria-labelledby="horoscopesHeading">
+      <div class="horoscope-shell">
+        <div class="horoscope-header">
+          <div>
+            <span class="feature-kicker feature-kicker--gold">★ ASTROLOGY &amp; WILD SPECULATION DESK ★</span>
+            <h2 class="horoscope-heading" id="horoscopesHeading">🔮 DAILY SATIRE HOROSCOPES (104% UNVERIFIED)</h2>
+            <p class="horoscope-sub">Pick your zodiac sign for brutally honest, zero-science guidance calibrated to today's headlines.</p>
+          </div>
+          <button type="button" class="btn-primary" id="randomSignBtn">🎲 RANDOM SIGN</button>
+        </div>
+
+        <div class="zodiac-grid" id="zodiacGrid" role="tablist" aria-label="Choose your zodiac sign"></div>
+        <div class="horoscope-card" id="horoscopeCard" aria-live="polite"></div>
+      </div>
+    </section>
 
     <!-- ==================== INTERACTIVE EXTRAS ==================== -->
     <section class="extras-grid" aria-label="Reader Poll and Headline Generator">
@@ -354,7 +383,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./articles.js?v=20261217k"></script>
-  <script src="./app.js?v=20261217k"></script>
+  <script src="./articles.js?v=20261217l"></script>
+  <script src="./app.js?v=20261217l"></script>
 </body>
 </html>
