@@ -296,23 +296,12 @@
       return;
     }
 
-    const fallbackImages = {
-      'tremendous-news': './images/whitehouse-podium.jpg',
-      'perfect-opinions': './images/opinion-podium.jpg',
-      economy: './images/wallstreet-charts.jpg',
-      'world-news': './images/global-summit.jpg',
-      'fake-news-corner': './images/media-press.jpg',
-      'covfefe-watch': './images/covfefe-desk.jpg',
-      weather: './images/winter-sunshine.jpg'
-    };
-
     articlesGrid.innerHTML = list
       .map((article) => {
-        const fallbackSrc = article.fallbackImage || fallbackImages[article.category] || './images/whitehouse-podium.jpg';
-        const imgSrc = article.image || fallbackSrc;
+        const imgSrc = article.image || '';
         const creditLabel =
           article.imageSource ||
-          (article.sourceName ? `Photo: ${article.sourceName}` : 'Editorial Illustration · The Tremendous Times');
+          (article.sourceName ? `Photo: ${article.sourceName}` : 'Wire Photo');
         const sourceLinkHtml = article.sourceUrl
           ? `<a class="card-photo-credit-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Source ↗</a>`
           : '';
@@ -331,8 +320,9 @@
                 alt="${escapeHtml(article.imageCaption || article.headline)}"
                 loading="lazy"
                 referrerpolicy="no-referrer"
-                onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
+                onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('img-failed');"
               />
+              <div class="img-failed-placeholder" aria-hidden="true">📰 ORIGINAL PHOTO BLOCKED BY NETWORK — CLICK SOURCE ↗</div>
               <span class="${badgeClass(article.badgeTone)} card-image-badge">${escapeHtml(article.badge)}</span>
             </div>
             <div class="card-photo-credit">
@@ -367,12 +357,11 @@
     readerHeadline.textContent = article.headline;
     readerByline.innerHTML = `By <strong>${escapeHtml(article.byline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
 
-    const fallbackSrc = article.fallbackImage || './images/whitehouse-podium.jpg';
-    const imgSrc = article.image || fallbackSrc;
+    const imgSrc = article.image || '';
     const captionText =
       article.imageCaption ||
       article.imageSource ||
-      'Editorial illustration · The Tremendous Times.';
+      'Original wire photograph.';
     const captionSourceLink = article.sourceUrl
       ? ` &mdash; <a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original Source (${escapeHtml(article.sourceName || 'Publisher')}) ↗</a>`
       : '';
@@ -383,7 +372,7 @@
           src="${escapeHtml(imgSrc)}"
           alt="${escapeHtml(captionText)}"
           referrerpolicy="no-referrer"
-          onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
+          onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('img-failed');"
         />
         <figcaption class="reader-caption">📷 ${escapeHtml(captionText)}${captionSourceLink}</figcaption>
       </figure>

@@ -315,7 +315,6 @@ const CATEGORIES = [
     description: "Today's biggest U.S. headlines—reimagined with maximum superlatives.",
     feeds: [
       { url: 'https://www.pbs.org/newshour/feeds/rss/politics', label: 'PBS NewsHour' },
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml', label: 'NYT Politics' },
       { url: 'https://www.theguardian.com/us-news/us-politics/rss', label: 'The Guardian US' },
       { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
     ]
@@ -329,8 +328,8 @@ const CATEGORIES = [
     description: "100% correct viewpoints on today's biggest American debates.",
     feeds: [
       { url: 'https://www.theguardian.com/us/commentisfree/rss', label: 'The Guardian Opinion' },
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml', label: 'NYT Tech' },
-      { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' }
+      { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
     ]
   },
   {
@@ -342,8 +341,8 @@ const CATEGORIES = [
     description: "Today's Wall Street swings, Fed signals, and inflation—viewed upside down.",
     feeds: [
       { url: 'https://www.pbs.org/newshour/feeds/rss/economy', label: 'PBS Economy' },
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', label: 'NYT Business' },
-      { url: 'https://www.theguardian.com/us/business/rss', label: 'The Guardian Business' }
+      { url: 'https://www.theguardian.com/us/business/rss', label: 'The Guardian Business' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' }
     ]
   },
   {
@@ -355,8 +354,8 @@ const CATEGORIES = [
     description: 'Global summits, trade diplomacy, and international reactions.',
     feeds: [
       { url: 'https://www.pbs.org/newshour/feeds/rss/world', label: 'PBS World' },
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', label: 'NYT World' },
-      { url: 'https://www.theguardian.com/world/rss', label: 'The Guardian World' }
+      { url: 'https://www.theguardian.com/world/rss', label: 'The Guardian World' },
+      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
     ]
   },
   {
@@ -368,8 +367,8 @@ const CATEGORIES = [
     description: "Fact checks, polls, media drama, and today's political spin.",
     feeds: [
       { url: 'https://www.theguardian.com/media/rss', label: 'The Guardian Media' },
-      { url: 'https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml', label: 'BBC US' },
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', label: 'NYT US' }
+      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' },
+      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
     ]
   },
   {
@@ -393,9 +392,9 @@ const CATEGORIES = [
     navLabel: 'WEATHER (BEAUTIFUL)',
     description: "Today's U.S. weather alerts—rebranded as tremendous sunshine.",
     feeds: [
-      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml', label: 'NYT Climate & Weather' },
       { url: 'https://www.theguardian.com/us/environment/rss', label: 'The Guardian Weather & Climate' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/science', label: 'PBS Science' }
+      { url: 'https://www.pbs.org/newshour/feeds/rss/science', label: 'PBS Science' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
     ]
   }
 ];
@@ -634,6 +633,7 @@ async function collectHeadlinesByCategory() {
     const chosen = [];
     for (const item of pool) {
       if (!isSuitableForSatire(item.title)) continue;
+      if (IMAGE_MODE === 'real' && /^(Illustration|Computer-generated|Composite|Graphic)\s*:/i.test(item.imageCredit || '')) continue;
       const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       if (!key || usedTitles.has(key)) continue;
       if (IMAGE_MODE === 'real' && item.imageUrl && usedPhotoUrls.has(item.imageUrl)) continue;
@@ -1016,7 +1016,7 @@ function buildPhotoAttribution(item, aiImg) {
 
   return {
     image: item.imageUrl,
-    fallbackImage: aiImg.path,
+    fallbackImage: '',
     imageSource,
     imageCaption,
     sourceName: publisher,
