@@ -457,9 +457,32 @@ function decodeXmlEntities(str = '') {
 
 function cleanWireTitle(title) {
   return title
-    .replace(/^(WATCH LIVE|LIVE UPDATES|WATCH|LIVE|VIDEO|LISTEN|ANALYSIS|OPINION)\s*:\s*/i, '')
+    .replace(/^(WATCH LIVE|LIVE UPDATES|WATCH|LIVE|VIDEO|LISTEN|ANALYSIS|OPINION|AP REPORT|BREAKING|EXCLUSIVE|EXPLAINER|BRIEFING|REPORT)\s*[:|]\s*/i, '')
     .replace(/[.?!]+$/, '')
     .trim();
+}
+
+const LOWERCASE_LEAD_WORDS = new Set([
+  'the', 'a', 'an', 'how', 'why', 'what', 'when', 'where', 'who', 'new', 'more',
+  'big', 'top', 'after', 'before', 'inside', 'as', 'is', 'are', 'was', 'were',
+  'could', 'should', 'would', 'will', 'can', 'with', 'amid', 'despite', 'over',
+  'under', 'some', 'many', 'most', 'nearly', 'dozens', 'hundreds', 'thousands',
+  'officials', 'lawmakers', 'voters', 'critics', 'experts', 'scientists',
+  'researchers', 'analysts', 'investors', 'workers', 'residents', 'farmers',
+  'doctors', 'teachers', 'students', 'judges', 'prosecutors', 'senators',
+  'democrats', 'republicans', 'companies', 'executives', 'airlines', 'banks'
+]);
+
+function formatInlineTopic(cleanTitle) {
+  const firstWordMatch = cleanTitle.match(/^([A-Za-z]+)/);
+  if (!firstWordMatch) return cleanTitle;
+  const firstWord = firstWordMatch[1];
+  // Never lowercase acronyms (e.g. AP, GOP, AI, FDA) or proper nouns
+  if (firstWord.length > 1 && firstWord === firstWord.toUpperCase()) return cleanTitle;
+  if (LOWERCASE_LEAD_WORDS.has(firstWord.toLowerCase())) {
+    return firstWord.toLowerCase() + cleanTitle.slice(firstWord.length);
+  }
+  return cleanTitle;
 }
 
 function extractBestStoryImage(block) {
@@ -623,262 +646,320 @@ async function collectHeadlinesByCategory() {
 }
 
 // ============================================================================
-// Built-In Long-Form Broadsheet Satire Engine (7 Paragraphs, ~550 Words Each)
+// Built-In Sharp Sarcastic Broadsheet Satire Engine (Varied 7-Paragraph Beats)
 // ============================================================================
 
 const BUILTIN_PROFILES = {
   'tremendous-news': {
-    datelines: ['WASHINGTON', 'CAPITOL HILL', 'WEST PALM BEACH, Fla.', 'ARLINGTON, Va.', 'WASHINGTON'],
+    datelines: ['WASHINGTON', 'CAPITOL HILL', 'WEST PALM BEACH, Fla.', 'ARLINGTON, Va.', 'WASHINGTON, D.C.'],
     badges: [
       { label: 'BREAKING', tone: 'crimson' },
-      { label: 'EXCLUSIVE', tone: 'crimson' },
-      { label: 'CAPITOL HILL', tone: 'navy' },
-      { label: 'URGENT', tone: 'crimson' },
-      { label: 'SPECIAL REPORT', tone: 'gold' }
+      { label: 'TOTAL VICTORY', tone: 'crimson' },
+      { label: 'CAPITOL CIRCUS', tone: 'navy' },
+      { label: 'URGENT SPIN', tone: 'crimson' },
+      { label: 'EXCLUSIVE', tone: 'gold' }
     ],
     bylines: [
-      'John Barron, Chief Tremendous Correspondent',
-      'David Dennison, Senior Washington Desk',
-      'Baron Von Scoop, White House Press Pool',
-      'Carol Miller, National Affairs Bureau',
-      'Chad Sterling, Beltway Investigations'
+      'John Barron, Chief Spin & Superlatives Correspondent',
+      'David Dennison, Senior Beltway Absurdity Desk',
+      'Baron Von Scoop, White House Damage-Control Pool',
+      'Carol Miller, Department of Bold Claims',
+      'Chad Sterling, Congressional Gridlock Bureau'
     ],
     punches: [
-      'OFFICIALS CALL IT "THE MOST HISTORIC THING EVER SEEN IN WASHINGTON"',
-      'LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED',
-      'EVERYONE AGREES IT IS "FRANKLY UNPRECEDENTED, BELIEVE ME"',
-      'PRESS OFFICE DESCRIBES DEVELOPMENTS AS "VERY COOL, VERY LEGAL"',
-      'INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE 400-PAGE MEMO',
-      'CABLE NEWS PANELS IMMEDIATELY BOOK 14 RETIRED ANALYSTS TO SHOUT AT EACH OTHER',
-      'BRIEFING ROOM INSTALLS EXTRA SPOTLIGHTS TO CAPTURE THE MOMENT'
+      'OFFICIALS INSIST IT\'S ACTUALLY A MASTERSTROKE IF YOU DON\'T READ THE DETAILS',
+      'CONGRESS IMMEDIATELY VOWS TO DO NOTHING ABOUT IT WITH MAXIMUM DRAMATIC OUTRAGE',
+      'PRESS OFFICE CALLS CRITICS "VERY JEALOUS OF OUR HISTORIC CHAOS"',
+      'LAWMAKERS HEROICALLY SCHEDULE A 19-PERSON SUBCOMMITTEE TO POINT FINGERS',
+      'INSIDERS CONFIRM NOBODY INVOLVED HAS READ PAST THE TITLE PAGE YET',
+      'CABLE NEWS PANELS IMMEDIATELY DEPLOY 14 RETIRED PUNDITS TO SHOUT OVER EACH OTHER',
+      'SPOKESPERSON REASSURES NATION EVERYTHING IS "TOTALLY UNDER CONTROL, PLEASE STOP ASKING"'
     ],
     subheadings: [
-      'INSIDE THE EMERGENCY BRIEFING ROOM',
-      'BIPARTISAN CONFUSION REACHES HISTORIC HIGHS',
-      'THE PAPERWORK THAT SHOOK CAPITOL HILL',
-      'EXPERTS WEIGH IN WITH CONFLICTING CHARTS',
-      'WHAT HAPPENS NEXT (NOBODY ACTUALLY KNOWS)'
+      'OFFICIALS DEPLOY EMERGENCY TALKING POINTS & VERY LARGE CHARTS',
+      'BIPARTISAN FINGER-POINTING REACHES OLYMPIC VELOCITY',
+      'THE 400-PAGE MEMO NOBODY IN WASHINGTON ACTUALLY OPENED',
+      'DAMAGE CONTROL REBRANDED AS "HISTORIC MOMENTUM"',
+      'WHAT HAPPENS NEXT (SPOILER: THREE MORE PRESS RELEASES)'
     ],
     quotes: [
-      '"People are calling me from all over the country—big, strong people with tears in their eyes—saying they have never seen a headline this tremendous."',
-      '"We opened the 400-page briefing binder, admired the heavy cream cardstock, nodded firmly, and immediately scheduled a victory lap."',
-      '"Look, other democracies wish they had legislative plot twists with ratings this strong. Total blockbuster!"',
-      '"We formed an exploratory committee to decide whether we need a task force to investigate the working group. That\'s called efficiency."'
+      '"Frankly, if you ignore the facts, the timeline, and basic cause-and-effect, this is easily the greatest triumph in American governance since indoor plumbing."',
+      '"We didn\'t drop the ball—we strategically placed the ball on the floor so future generations can marvel at our bold, unorthodox approach to gravity."',
+      '"Our committee takes this matter so seriously that we have already drafted a fiercely worded tweet and booked three prime-time television appearances before lunch."',
+      '"Critics love to nitpick minor details like reality, budgets, and consequences, which just proves how low-energy they truly are."'
     ]
   },
   'perfect-opinions': {
-    datelines: ['NEW YORK', 'BOSTON', 'SAN FRANCISCO', 'WASHINGTON', 'PALM BEACH'],
+    datelines: ['NEW YORK', 'SAN FRANCISCO', 'BOSTON', 'WASHINGTON', 'PALM BEACH'],
     badges: [
-      { label: 'OP-ED', tone: 'navy' },
-      { label: 'EDITORIAL', tone: 'crimson' },
-      { label: 'DEEP THOUGHTS', tone: 'gold' },
+      { label: 'HOT TAKE', tone: 'navy' },
+      { label: 'UNSOLICITED OP-ED', tone: 'crimson' },
+      { label: 'BRAVE OPINION', tone: 'gold' },
       { label: 'COMMENTARY', tone: 'navy' }
     ],
     bylines: [
-      'A Completely Unbiased Columnist',
-      'Prof. Reginald Bigly, Institute of Great Ideas',
+      'A Completely Unbiased Columnist (Trust Me)',
+      'Prof. Reginald Bigly, Institute of Loud Certainty',
       'The Tremendous Editorial Board',
-      'Tiffany Goldleaf, Culture & Discourse',
-      'Dewey Decimal, Modern Civilization Desk'
+      'Tiffany Goldleaf, Modern Absurdity Columnist',
+      'Dewey Decimal, Civilization Review Desk'
     ],
     punches: [
-      'AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US',
-      'PROVEN 104% CORRECT BY OUR COMPLETELY OBJECTIVE BREAK ROOM',
-      'THINK TANKS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER',
-      'WHY EVERY 90-MINUTE MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST',
-      'A BOLD PROPOSAL TO SOLVE EVERYTHING BEFORE LUNCH'
+      'AND HONESTLY IT\'S EMBARRASSING YOU HAD TO READ AN OP-ED TO REALIZE IT',
+      'PROVEN 104% UNDENIABLE BY THREE GUYS ARGUING IN OUR BREAK ROOM',
+      'WHY EVERY PROBLEM IN AMERICA CAN BE SOLVED BY SIMPLY YELLING LOUDER',
+      'A COURAGEOUS ARGUMENT THAT WILL CHANGE ZERO MINDS ON THE INTERNET',
+      'EXPERTS SHOCKED THAT COMMON SENSE STILL HASN\'T GONE VIRAL'
     ],
     subheadings: [
-      'WHY THE OLD EXPERTS GOT IT COMPLETELY BACKWARDS',
-      'THE CASE FOR MAXIMUM CONFIDENCE',
-      'A LESSON FROM OUR OWN EDITORIAL BREAK ROOM',
-      'WHERE COMMON SENSE GOES FROM HERE'
+      'WHY EVERYBODY ELSE IS WRONG (AND WE HAVE CHARTS)',
+      'THE COURAGE TO STATE THE OBVIOUS AT MAXIMUM VOLUME',
+      'WHAT BILLIONAIRES AND PUNDITS REFUSE TO ADMIT',
+      'OUR COMPLETELY MODEST FIX FOR ALL OF SOCIETY'
     ],
     quotes: [
-      '"When you strip away all the low-energy footnotes and peer-reviewed hesitation, the answer is obvious to anyone with tremendous common sense."',
-      '"We asked three television pundits, a retired golf caddy, and a golden retriever—unanimous agreement across the board."',
-      '"Frankly, the real crisis in America today is people whispering in lowercase when they should be speaking in 72-point bold."'
+      '"Why bother solving a real problem when you can write a 1,200-word column blaming everyone born after 1985 and collect a handsome speaking fee?"',
+      '"We surveyed our own editorial board and achieved 100% unanimous agreement—mainly because we didn\'t invite anyone who disagrees with us."',
+      '"Frankly, if civilization collapses, at least we\'ll have a tremendous podcast clip explaining why we called it first."'
     ]
   },
   'economy': {
-    datelines: ['NEW YORK', 'WALL STREET', 'WASHINGTON', 'CHICAGO', 'DALLAS'],
+    datelines: ['WALL STREET', 'NEW YORK', 'WASHINGTON', 'CHICAGO', 'DALLAS'],
     badges: [
-      { label: 'MARKET WATCH', tone: 'crimson' },
+      { label: 'MARKET SPIN', tone: 'crimson' },
       { label: 'FED WATCH', tone: 'navy' },
-      { label: 'INFLATION', tone: 'crimson' },
-      { label: 'RETAIL REPORT', tone: 'gold' },
-      { label: 'TREASURY', tone: 'navy' }
+      { label: 'BILLIONAIRE BEAT', tone: 'crimson' },
+      { label: 'WALLET ALERT', tone: 'gold' },
+      { label: 'ECONOMICS', tone: 'navy' }
     ],
     bylines: [
-      'Sterling Bullmarket, Wall Street Desk',
-      'Basis Pointon, Central Bank Bureau',
-      'Penny Pricetag, Inflation & Vibes Beat',
-      'Mallory Checkout, Consumer Spending Desk',
-      'Arthur Ledger, Macroeconomic Forecasts'
+      'Sterling Bullmarket, Wall Street Euphoria Desk',
+      'Basis Pointon, Central Bank Scolding Bureau',
+      'Penny Pricetag, Cost-of-Living Gaslighting Beat',
+      'Mallory Checkout, Consumer Guilt Correspondent',
+      'Arthur Ledger, Creative Accounting Editor'
     ],
     punches: [
-      'WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET',
-      'ECONOMISTS BLAME "VERY ENTHUSIASTIC PRICE TAGS AND STUBBORN ICED LATTES"',
-      'FED SIGNALS 13 MORE WORDS OF TOUGH LOVE BEFORE LUNCH',
-      'CHARTS MOVING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE',
-      'ANALYSTS DEBUT NEW METRIC EXCLUDING EVERYTHING THAT COSTS MONEY'
+      'WALL STREET ANALYSTS EXPLAIN WHY YOUR EMPTY WALLET IS ACTUALLY BULLISH',
+      'TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE RECORD RALLY',
+      'ECONOMISTS BLAME REGULAR AMERICANS FOR CONTINUING TO BUY GROCERIES',
+      'BILLIONAIRES ASSURE WORKERS THAT "EFFICIENCY" IS TOTALLY FOR THEIR OWN GOOD',
+      'NEW METRIC PROVES INFLATION IS 0% IF YOU EXCLUDE FOOD, RENT, AND OXYGEN'
     ],
     subheadings: [
-      'WALL STREET DEPLOYS EMERGENCY CHART GEOMETRY',
-      'INSIDE THE CENTRAL BANK VIBE CHECK',
-      'MAIN STREET SHOPPERS REFUSE TO COOPERATE',
-      'THE FORECAST FOR EARLY 2027'
+      'WALL STREET DEPLOYS EMERGENCY CHART GYMNASTICS',
+      'WHY ECONOMISTS THINK YOU\'RE SPENDING YOUR OWN MONEY WRONG',
+      'CORPORATE EXECUTIVES CELEBRATE "STREAMLINED HUMAN BANDWIDTH"',
+      'WHAT THIS MEANS FOR YOUR 401(K) AND YOUR BLOOD PRESSURE'
     ],
     quotes: [
-      '"If you squint at the ticker, rotate the monitor 180 degrees, and ignore every crimson arrow, this economy is soaring straight through the ceiling tiles."',
-      '"We replaced boring decimals with pure Wall Street Vibes—within four minutes, three algorithmic bots bought 800 tons of gold confetti."',
-      '"Every time we save twelve dollars at the gas pump, we immediately spend forty-seven dollars on seasonal candles. The Fed doesn\'t control my heart."'
+      '"Sure, your groceries cost twice as much and your rent went up again, but have you considered how thrillingly healthy our quarterly shareholder deck looks?"',
+      '"We aren\'t cutting jobs—we\'re generously liberating workers from the suffocating burden of receiving a predictable biweekly paycheck."',
+      '"If Americans would simply stop purchasing luxuries like eggs, electricity, and indoor heating, our inflation spreadsheet would look phenomenal."'
     ]
   },
   'world-news': {
-    datelines: ['MIAMI', 'GENEVA', 'BRUSSELS', 'OTTAWA', 'LONDON', 'TOKYO', 'NEW YORK'],
+    datelines: ['MIAMI', 'GENEVA', 'BRUSSELS', 'PARIS', 'LONDON', 'BEIJING', 'OTTAWA'],
     badges: [
-      { label: 'GLOBAL SUMMIT', tone: 'crimson' },
-      { label: 'DIPLOMACY', tone: 'navy' },
-      { label: 'TRADE DESK', tone: 'gold' },
-      { label: 'WORLD WATCH', tone: 'crimson' },
-      { label: 'EXCLUSIVE', tone: 'navy' }
+      { label: 'DIPLOMACY', tone: 'crimson' },
+      { label: 'WORLD STAGE', tone: 'navy' },
+      { label: 'SUMMIT DRAMA', tone: 'gold' },
+      { label: 'FOREIGN DESK', tone: 'crimson' },
+      { label: 'GLOBAL SPIN', tone: 'navy' }
     ],
     bylines: [
-      'Henriette Diplomat, International Bureau',
-      'Silicon Wok, Pacific Trade Desk',
-      'Gordon Maple, Northern Affairs',
-      'Gina Geneva, United Nations Correspondent',
-      'Atlas Mercer, Global Cartography Beat'
+      'Henriette Diplomat, International Eye-Roll Bureau',
+      'Silicon Wok, Pacific Trade & Tariffs Desk',
+      'Gordon Maple, Polite Neighbor Watch',
+      'Gina Geneva, Non-Binding Resolutions Beat',
+      'Atlas Mercer, Global Handshake Analyst'
     ],
     punches: [
-      'WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH',
-      'FOREIGN DELEGATIONS PRAISE OUR "NOTICEABLY SHINIER PODIUM"',
-      'DIPLOMATS AGREE TO RECONVENE RIGHT AFTER SOMEONE CHECKS THEIR SPAM FOLDER',
-      'GLOBAL COMMENTATORS CALL IT "THE GREATEST SUMMIT SINCE LAST TUESDAY"',
-      'TRANSLATORS SWITCH TO AVIATOR SUNGLASSES TO SURVIVE THE LECTERN GLARE',
-      'ALLIES AGREE ON ONE THING: NOBODY LIKES AIRPORT TRAFFIC'
+      'WORLD LEADERS ISSUE STRONGLY WORDED COMMUNIQUE NOBODY PLANS TO OBEY',
+      'DIPLOMATS SMILE FOR CAMERAS WHILE AGGRESSIVELY KICKING EACH OTHER UNDER THE TABLE',
+      'SUMMIT ENDS WITH HISTORIC AGREEMENT TO HOLD ANOTHER EXPENSIVE SUMMIT NEXT YEAR',
+      'FOREIGN ALLIES POLITELY NOD WHILE QUIETLY UPDATING THEIR BACKUP PLANS',
+      'DELEGATIONS CELEBRATE "FRANK AND CANDID TALKS" (TRANSLATION: YELLING OVER DESSERT)',
+      'GLOBAL BUREAUCRATS CONGRATULATE THEMSELVES ON NON-BINDING PLEDGE FOR YEAR 2097'
     ],
     subheadings: [
-      'BEHIND CLOSED DOORS AT THE SUMMIT TABLE',
-      'HANDSHAKES, TARIFFS, AND THE MENU TRANSCRIPT',
-      'HOW FOREIGN CAPITALS ARE REACTING',
-      'NEXT STEPS FOR GLOBAL DIPLOMACY'
+      'SMILES FOR THE CAMERAS, KNIVES FOR THE BUFFET LINE',
+      'DECODING DIPLOMATIC SPEAK FOR NORMAL HUMANS',
+      'HOW FOREIGN CAPITALS ARE QUIETLY REACTING',
+      'THE NEXT NON-BINDING SUMMIT IS ALREADY BOOKED'
     ],
     quotes: [
-      '"Every foreign leader pulled us aside during coffee break and whispered, \'Nobody throws a summit with lighting this flattering.\'"',
-      '"Talks were very warm, very productive, and only briefly interrupted when two delegations argued over who got the corner buffet table."',
-      '"We promised to install guardrails on the count of three—one, two, two-and-a-half..."'
+      '"In diplomacy, \'a frank and candid exchange of views\' means two heads of state spent forty minutes arguing over who gets the shinier podium."',
+      '"We didn\'t actually resolve a single dispute, which frees us up to fly 400 delegates to a lovely coastal resort again next spring to discuss it further."',
+      '"Every foreign leader assured us relations have never been warmer, right before quietly ordering three backup supply chains."'
     ]
   },
   'fake-news-corner': {
-    datelines: ['NEW YORK', 'WASHINGTON', 'DORAL, Fla.', 'LOS ANGELES', 'BOSTON'],
+    datelines: ['NEW YORK', 'LONDON', 'WASHINGTON', 'LOS ANGELES', 'STUDIO 4B'],
     badges: [
-      { label: 'FACT CHECK', tone: 'crimson' },
-      { label: 'MEDIA WATCH', tone: 'navy' },
-      { label: 'POLLING', tone: 'gold' },
-      { label: 'EXPOSED', tone: 'crimson' },
-      { label: 'LEGAL BEAT', tone: 'navy' }
+      { label: 'MEDIA CIRCUS', tone: 'crimson' },
+      { label: 'FACT CHECK', tone: 'navy' },
+      { label: 'RATINGS PANIC', tone: 'gold' },
+      { label: 'PUNDIT WATCH', tone: 'crimson' },
+      { label: 'COURTROOM TV', tone: 'navy' }
     ],
     bylines: [
-      'Veritas Checker, Department of Total Accuracy',
-      'Inkwell Scoop, Broadsheet Inspector',
-      'Numbers McGee, Chief Pollster',
-      'Clicky McMetrics, Audience Analytics',
-      'Gavel & Robe, Courts & Media Desk'
+      'Veritas Checker, Department of Selective Outrage',
+      'Inkwell Scoop, Rival-Paper Roaster-in-Chief',
+      'Numbers McGee, 104%-Certified Pollster',
+      'Clicky McMetrics, Cable-News Panic Desk',
+      'Gavel & Robe, High-Drama Litigation Beat'
     ],
     punches: [
-      'RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF',
-      'RIVAL OUTLETS CAUGHT USING "EXTREMELY LOW ENERGY FONTS"',
-      'POLL SHOWS 104% OF READERS TRUST US MORE THAN BASIC ARITHMETIC',
-      'ANONYMOUS SOURCES CONFIRM ANONYMOUS SOURCES ARE "VERY SUSPICIOUS"',
-      'PRESS TENT DEMANDS ANSWERS AND COMPLIMENTARY BEVERAGES'
+      'CABLE NETWORKS RESPOND BY MAKING THE "BREAKING NEWS" BANNER 40% LARGER AND REDDER',
+      'ANONYMOUS SOURCES CONFIRM OTHER ANONYMOUS SOURCES HAVE NO IDEA WHAT THEY\'RE TALKING ABOUT',
+      'RIVAL MEDIA OUTLETS STUNNED TO DISCOVER LECTURING AUDIENCES DIDN\'T BOOST RATINGS',
+      'LEGAL ANALYSTS PREPARE TO READ 900-PAGE COURT FILINGS ALOUD WITH MAXIMUM GRAVITAS',
+      'FACT CHECK RATING: 100% EMBARRASSING FOR EVERYBODY EXCEPT US'
     ],
     subheadings: [
-      'OUR RIGOROUS FOUR-GOLD-STAR INVESTIGATION',
-      'WHAT RIVAL NEWSPAPERS WON\'T TELL YOU',
-      'BREAKING DOWN THE 104% POLL NUMBERS',
-      'THE OFFICIAL BROADSHEET RULING'
+      'OUR TOTALLY FAIR AND UNBIASED ROAST OF RIVAL MEDIA',
+      'HOW CABLE NEWS TURNED A TWO-LINE MEMO INTO 18 HOURS OF SHOUTING',
+      'THE RATINGS CHART NOBODY IN STUDIO 4B WANTS TO SHOW',
+      'OFFICIAL VERDICT: FOUR OUT OF FOUR EYE-ROLLS'
     ],
     quotes: [
-      '"We checked every single fact by asking everyone in our hallway and two guys outside a bagel shop—four out of four gold stars!"',
-      '"Other publishers hit you with a paywall and three popups just to read bad news; we give you pure gold-starred satire for $0."',
-      '"When a broadsheet is this tremendous, 100% simply isn\'t enough percentage to hold all the reader satisfaction."'
+      '"Whenever ratings dip 2%, our network\'s proven strategy is to add a louder swoosh sound effect and invite six people to yell simultaneously inside tiny split-screen boxes."',
+      '"We asked an unnamed source familiar with the matter, who told us off the record that literally nobody is familiar with the matter."',
+      '"Why admit a mistake when you can launch a 12-part prestige podcast examining why the audience misunderstood your brilliance?"'
     ]
   },
   'covfefe-watch': {
-    datelines: ['WASHINGTON', 'MENLO PARK, Calif.', 'PALM BEACH, Fla.'],
+    datelines: ['SILICON VALLEY', 'PALM BEACH, Fla.', 'WASHINGTON', 'THE INTERNET'],
     badges: [
-      { label: 'EMERGENCY', tone: 'crimson' },
-      { label: 'LINGUISTICS', tone: 'navy' },
-      { label: 'TRENDING', tone: 'gold' }
+      { label: 'UNCANNY ALERT', tone: 'crimson' },
+      { label: '2:14 AM DESK', tone: 'navy' },
+      { label: 'PEAK 2026', tone: 'gold' }
     ],
     bylines: [
-      'Dr. Espresso Covfefe, Linguistic Crisis Desk',
-      'Lexicon Scanner, Overnight Bureau',
-      'Archivist Prime, Shift-Lock Chronology Desk'
+      'Dr. Espresso Covfefe, Late-Night Chaos Correspondent',
+      'Lexicon Scanner, Silicon Valley Fever-Dream Desk',
+      'Archivist Prime, "Is This Real?" Verification Unit'
     ],
     punches: [
-      'OVERNIGHT COPY EDITORS SWITCH TO TRIPLE-SHOT ESPRESSO SHIFTS',
-      'STRATEGIC COVFEFE RESERVE PLACED ON CODE-GOLD STANDBY',
-      'OXFORD DICTIONARY STILL SEARCHING FOR A DEFINITION'
+      'HISTORIANS BEG THE YEAR 2026 TO PLEASE TAKE ONE QUIET TUESDAY OFF',
+      'SATIRE WRITERS FILE OFFICIAL COMPLAINT THAT REALITY IS STEALING THEIR MATERIAL',
+      'TECH BROS IMMEDIATELY PITCH A $49/MONTH SUBSCRIPTION TO MAKE IT EVEN WEIRDER'
     ],
     subheadings: [
-      'MIDNIGHT MONITORS FLASH CODE-GOLD',
-      'LINGUISTS SCRAMBLE TO DECODE THE LATEST SIGNALS',
-      'INSIDE THE STRATEGIC COVFEFE BUNKER'
+      'REALITY ONCE AGAIN REFUSES TO STAY IN ITS LANE',
+      'HOW SILICON VALLEY TURNED BASIC COMMON SENSE INTO AN APP',
+      'OVERNIGHT EDITORS REACH FOR THE EMERGENCY ESPRESSO'
     ],
     quotes: [
-      '"When 2:14 AM rolls around and the Shift key starts glowing, practically anything can enter the English language before sunrise."',
-      '"Only a small group of people truly know what today\'s breaking covfefe means—and they are still refusing to share the Wi-Fi password."'
+      '"At this point, our satire writers don\'t even invent jokes anymore—we just read the morning wire, stare blankly at the ceiling for ten seconds, and add exclamation points."',
+      '"Somewhere in California, a founder is already pitching a venture round to disrupt this exact catastrophe using blockchain and a slightly worse chatbot."'
     ]
   },
   'weather': {
-    datelines: ['NATIONAL WEATHER DESK', 'BOSTON', 'SEATTLE', 'SACRAMENTO, Calif.'],
+    datelines: ['NATIONAL WEATHER DESK', 'WASHINGTON', 'BOSTON', 'WESTERN VALLEY'],
     badges: [
-      { label: 'FORECAST', tone: 'gold' },
-      { label: 'STORM WATCH', tone: 'crimson' },
-      { label: 'CLIMATE DESK', tone: 'navy' }
+      { label: 'FORECAST SPIN', tone: 'gold' },
+      { label: 'CLIMATE WATCH', tone: 'crimson' },
+      { label: 'MOTHER NATURE', tone: 'navy' }
     ],
     bylines: [
-      'Stormy Clearsky, Chief Tremendous Meteorologist',
-      'Gale Force, National Gust Bureau',
-      'Foggy Sunshine, Barometer & Vibes Desk'
+      'Stormy Clearsky, Chief Meteorological Spin Doctor',
+      'Gale Force, Overdramatic Gust Correspondent',
+      'Foggy Sunshine, Department of Denial & Barometers'
     ],
     punches: [
-      'OFFICIALS REBRAND INCOMING WEATHER AS "100% CHAMPIONSHIP SUNSHINE"',
-      'WIND ADVISORY DISMISSED AS "COMPLIMENTARY BLOW-DRY FOR COMMUTERS"',
-      'METEOROLOGISTS ADMIT PACKING BOTH A PARKA AND SUNGLASSES IS MANDATORY'
+      'OFFICIALS INSIST IT\'S TOTALLY FINE AS LONG AS YOU DON\'T LOOK OUTSIDE',
+      'METEOROLOGISTS NAME ORDINARY GUST LIKE A MYTHOLOGICAL WARLORD TO BOOST RATINGS',
+      'EXPERTS ADVISE PACKING A PARKA, SUNGLASSES, AN UMBRELLA, AND LOW EXPECTATIONS'
     ],
     subheadings: [
-      'RADAR MAPS VS. OFFICIAL OPTIMISM',
-      'HOW COMMUTERS ARE BRACING FOR "AGGRESSIVE CONFETTI"',
-      'YOUR SEVEN-DAY TREMENDOUS OUTLOOK'
+      'MOTHER NATURE IGNORES STRONGLY WORDED PRESS RELEASE',
+      'EXPERTS VS. GUYS IN SHORTS INSISTING "IT\'S NOT EVEN THAT COLD"',
+      'YOUR COMPLETELY RELIABLE FORECAST FOR THE NEXT 20 MINUTES'
     ],
     quotes: [
-      '"Those aren\'t storm clouds—that\'s dramatic patriotic shading making our skies look extra cinematic on high-definition radar!"',
-      '"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the sun and our barometer."'
+      '"Sure, the barometer is screaming and the lawn chairs just migrated two zip codes east, but technically speaking, the vibes remain partly sunny."',
+      '"Federal officials assured residents that ignoring the forecast is a bold, cost-saving alternative to actually preparing for it."'
     ]
   }
 };
 
-const CITIZEN_VOICES = [
-  { name: 'Gary Henderson', desc: 'a 48-year-old middle manager from Columbus, Ohio, who paused halfway through buttering an English muffin to read the push alert' },
-  { name: 'Brenda Kowalski', desc: 'a suburban bookstore clerk in Naperville, Illinois, who has kept a laminated bingo card of 2026 headlines taped beside her register since February' },
-  { name: 'Marcus Delgado', desc: 'a commuter waiting on a delayed train platform outside Boston while clutching a large iced coffee in 29-degree wind' },
-  { name: 'Diane Whitaker', desc: 'a retired high-school civics teacher in Phoenix who insists she used to spend two weeks explaining checks and balances and now just points at the news ticker' },
-  { name: 'Trevor Vance', desc: 'a freelance graphic designer in Austin who watched the story unfold across four open browser tabs and a group chat named "Is This Real?"' },
-  { name: 'Sandra Patel', desc: 'a small-business bakery owner in Raleigh, North Carolina, who briefly checked her oven thermometer to make sure reality hadn\'t overheated' },
-  { name: 'Kevin O\'Malley', desc: 'a veteran airport gate agent in Denver who has witnessed every flavor of American panic and ranks this week comfortably in the top three' }
+const CITIZEN_REACTIONS = [
+  (topic) => `"I woke up, poured my coffee, read about ${topic}, and immediately aged four years before 8:15 AM," groaned Gary Henderson, a 47-year-old logistics coordinator in Columbus, Ohio, who now keeps a laminated bingo card of unbelievable headlines taped to his fridge. "Honestly, I miss the days when the wildest thing on the morning news was a runaway llama."`,
+  (topic) => `At a crowded diner outside Des Moines, retired schoolteacher Diane Whitaker lowered her newspaper and stared over her reading glasses. "I spent thirty years teaching teenagers how institutions are supposed to work," she said dryly. "Now I just point at headlines about ${topic} and tell them to buckle up and learn how to grow their own tomatoes."`,
+  (topic) => `"Look, I'm not saying we're living inside a poorly written sitcom," said Marcus Delgado, waiting for a delayed commuter train outside Boston while clutching a $7 iced coffee. "I'm just saying if a TV writer pitched '${topic}' in 2012, the network would have escorted them out of the building for being wildly unrealistic."`,
+  (topic) => `"Every single week it's a brand-new 'once-in-a-century' circus," sighed Sandra Patel, who runs a neighborhood bakery in Raleigh, North Carolina. "Nobody in Washington or Silicon Valley seems to care whether ordinary people can afford groceries, as long as their press release gets 40,000 likes before noon."`,
+  (topic) => `Across kitchen tables and group chats nationwide, the reaction was less shock than weary applause for the sheer audacity. "My coworker texted me the link about ${topic} and I genuinely couldn't tell if it was real news or a parody," admitted Trevor Vance, a graphic designer in Austin. "Turns out, in 2026, those are basically the same website."`,
+  (topic) => `"I don't even bother getting mad anymore—I just admire the craftsmanship of the excuses," chuckled Kevin O'Malley, an airport gate agent in Denver. "When I tell passengers their flight is delayed four hours, they yell at me. When politicians pull something like this, they call it 'strategic momentum' and write a memoir."`
 ];
 
-const EXPERT_VOICES = [
-  { name: 'Dr. Barnaby Fudge', title: 'Senior Fellow at the Center for Extremely Confident Predictions' },
-  { name: 'Prof. Evelyn Marbles', title: 'Chair of Modern Broadsheet Studies at Georgetown' },
-  { name: 'Harrison Sterling III', title: 'Managing Director of Speculative Charts & Vibes Analytics' },
-  { name: 'Dr. Sheila Bandwidth', title: 'Chief Policy Strategist at the Institute for Urgent Subcommittees' },
-  { name: 'Col. Winston Podium', title: 'Veteran Beltway Communications Consultant' },
-  { name: 'Prof. Martin Barometer', title: 'Distinguished Chair of Applied Optimism & Forecasting' }
+const EXPERT_ROASTS = [
+  (cleanTitle) => `To make sense of the spectacle, cable networks immediately summoned Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions, who has been wrong about every major trend since 2009 yet somehow remains booked through March. "What amateurs fail to appreciate about '${cleanTitle}' is that nobody in charge actually needs a plan as long as they have a sleek PowerPoint deck and a firm handshake," Fudge declared, gesturing at a graph with zero labeled axes.`,
+  (cleanTitle) => `Veteran Beltway strategist Col. Winston Podium—who bills $950 an hour to tell executives to "pivot to the future"—called the rollout a textbook triumph of modern optics. "Ten years ago, officials might have been embarrassed by '${cleanTitle},'" Podium chuckled. "Today? You simply act offended that anyone brought it up, blame the previous guy, and watch your fundraising emails smash records by 4 PM."`,
+  (cleanTitle) => `Economist and professional buzzword translator Prof. Evelyn Marbles offered a sharper diagnosis. "Whenever powerful institutions confront something like '${cleanTitle},' they follow a sacred three-step playbook," Marbles explained. "Step one: deny it's happening. Step two: insist it's actually great news. Step three: hire a consulting firm for $18 million to tell them what everybody on Reddit already figured out for free."`,
+  (cleanTitle) => `"From a strictly academic standpoint, we are witnessing peak institutional shamelessness," observed Dr. Sheila Bandwidth of the Institute for Urgent Subcommittees. "Notice how everybody involved is rushing to express 'deep concern'—which in Washington translates directly to 'please keep my name out of the subpoena while I book a Sunday talk show.'"`
+];
+
+function getTopicComedyRiff(title) {
+  if (/\b(ai|chatbot|nvidia|chip|gpu|google|apple|meta|openai|tech|silicon|software|algorithm)\b/i.test(title)) {
+    return 'Silicon Valley executives immediately responded with their signature blend of messianic arrogance and zero accountability, assuring skeptical Americans that any catastrophic side effects will be "patched in v2.4" right after they finish raising another $18 billion to build a smarter toaster. Meanwhile, three separate chatbots asked to comment on the controversy cheerfully offered five bullet-pointed tips on how to embrace disruption while hallucinating a fake Supreme Court precedent.';
+  }
+  if (/\b(weather|storm|snow|wind|fog|climate|heat|cold|hurricane|flood|drought|forecast|glacier|ice|emission|carbon|epa)\b/i.test(title)) {
+    return 'Federal spokespeople promptly reassured residents that Mother Nature is simply "going through a dramatic attention-seeking phase" and reminded taxpayers that checking the forecast is completely optional if you prefer living on pure vibes. Meanwhile, every local TV meteorologist within a 300-mile radius was spotted sprinting to the nearest windy parking lot in a neon parka to shout dramatically into a microphone while pointing at a mildly fluttering bush.';
+  }
+  if (/\b(senate|congress|house|lawmaker|farm bill|hearing|lutnick|alaska|panel|memorial|trump|white house|governor|election|vote|poll|gop|democrat)\b/i.test(title)) {
+    return 'On Capitol Hill, lawmakers sprang into their highest gear of performative outrage: furrowing brows for C-SPAN cameras, waving poster-sized printouts of angry tweets, and loudly demanding "accountability" from the exact agencies they had quietly underfunded six months earlier. A bipartisan working group quickly formed to study whether a special task force should be convened after the holiday recess to decide what font the final, non-binding report should use.';
+  }
+  if (/\b(g20|china|xi|macron|ukraine|russia|rubio|lavrov|cuba|uk|parliament|europe|global|diplomat|nato|un|foreign|tariff|trade|canada|mexico|iran|venezuela)\b/i.test(title)) {
+    return 'Seasoned diplomats immediately fired up the international spin machine, translating forty-five minutes of chilly side-eye and passive-aggressive menu seating into a glowing communique celebrating "robust dialogue and shared commitment to future conversations." Behind closed doors, interpreters reportedly needed extra throat lozenges just to politely paraphrase what several leaders muttered while walking back to their motorcades.';
+  }
+  if (/\b(bbc|fox|smartmatic|media|guardian|cartoon|trial|judge|court|attorney|indict|investigat|lawsuit|doj|fbi|press|news)\b/i.test(title)) {
+    return 'Media executives and courtroom pundits treated the news like Christmas morning, rolling out dramatic orchestral bumpers, urgent red chyrons, and six-way split screens where former prosecutors who haven\'t tried a case since the Clinton administration confidently predicted five mutually exclusive outcomes. Legal clerks, meanwhile, quietly ordered another pallet of printer toner and billed 14 hours just to sigh audibly at the latest filing.';
+  }
+  if (/\b(medicaid|health|hospital|doctor|fda|drug|pharma|donat|billion|feeding america|jobs|economy|fed|inflation|stock|market|oil|gas|energy|rent|mortgage|wage|bank)\b/i.test(title)) {
+    return 'Policy spokespeople rushed to reassure working families that the numbers look "tremendously encouraging" if you squint from across the room and focus strictly on macroeconomic vibes instead of actual household bills. Several think-tank scholars helpfully suggested that Americans feeling squeezed by rising costs could simply "optimize their morning routine by skipping breakfast and inheriting a modest trust fund."';
+  }
+  if (/\b(sport|nfl|nba|mlb|tennis|olympic|stadium|coach|player|school|college|university|student|space|nasa|rocket|airline|flight|tsa)\b/i.test(title)) {
+    return 'Administrators and league brass immediately released a solemn three-paragraph statement declaring their "unwavering commitment to excellence," which insiders translated as "please stop tagging us on social media while we raise ticket prices and parking fees by another 19%." Fans and regular folks responded by muttering the exact same phrase they have used every week this year: "Unbelievable, yet somehow completely predictable."';
+  }
+  return 'Within twenty minutes of the story hitting wire services, PR teams across three time zones deployed an emergency barrage of euphemisms—transforming glaring missteps into "bold strategic recalibrations" and awkward setbacks into "unexpected opportunities for proactive synergy." Nobody stepped forward to take responsibility, though twelve different spokespeople immediately claimed credit for how cleanly the press release was formatted.';
+}
+
+const RIVAL_MEDIA_ROASTS = [
+  `Naturally, rival newsrooms stumbled over themselves trying to make the drama sound solemn—rolling out hushed cello music, sober eyebrow furrows, and cautious phrases like "raises difficult questions." Here at The Tremendous Times, we skip the polite throat-clearing: our completely scientific break-room audit confirms the sheer audacity of today's episode has already shattered the sarcasm barometer at 104%, with zero signs of shame anywhere on the radar.`,
+  `Over on cable news, producers immediately deployed their favorite emergency tactic: shrinking the actual journalism into a postage-stamp box so six shouting panelists could argue over whether this counts as a "historic pivot" or an "unprecedented turning point." Thankfully, readers of The Tremendous Times can skip four hours of shouting and get the blunt translation in under five minutes—for the wildly generous subscription rate of $0.`,
+  `Rival newspapers rushed out 2,000-word "explainers" carefully tiptoeing around the obvious punchline so nobody gets uninvited from next month's swanky Georgetown cocktail parties. We suffer from no such handicap: our investigative unit verified with 104% accuracy that everybody involved will learn absolutely nothing from this episode and proudly repeat it next quarter.`,
+  `Predictably, prestige podcasts and Beltway newsletters are already racing to produce six-part deep dives agonizing over "what this really means for our norms." Save your battery life: it means somebody powerful got caught improvising in public, doubled down with a straight face, and expects applause for how confidently they delivered the excuses.`
+];
+
+const LEAD_OPENERS = [
+  (dateline, source, lowerTopic, descSnippet) =>
+    `${dateline} — Proving once again that irony quietly packed its bags and left the United States sometime in mid-2024, officials scrambled into full theatrical damage-control mode today after ${source} reported that ${lowerTopic}.${descSnippet} Within nine minutes of smartphones buzzing nationwide, communications aides had already drafted three mutually contradictory denials and one celebratory victory lap just to see which tested better before lunch.`,
+  (dateline, source, lowerTopic, descSnippet) =>
+    `${dateline} — In a breathtaking display of modern accountability—defined loosely as blaming literally everyone else in the room while smiling into the cameras—insiders raced to spin fresh reports from ${source} that ${lowerTopic}.${descSnippet} Witnesses say the reaction moved effortlessly from "that's completely exaggerated" to "actually, it's brilliant that we did it" in under four minutes flat.`,
+  (dateline, source, lowerTopic, descSnippet) =>
+    `${dateline} — Satire writers across America threw their laptops into the Potomac River in sheer professional defeat today following breaking reports from ${source} that ${lowerTopic}.${descSnippet} Determined not to let inconvenient reality spoil a perfectly good news cycle, senior spokespeople immediately wheeled out a gleaming podium, two unlabeled bar charts, and enough confidence to power a mid-sized suburb.`,
+  (dateline, source, lowerTopic, descSnippet) =>
+    `${dateline} — Another tranquil, totally normal day in American public life evaporated before the first pot of coffee finished brewing after ${source} revealed that ${lowerTopic}.${descSnippet} Officials responded with the calm, measured poise of people caught holding an empty cookie jar while insisting the crumbs on their shirt are actually a bipartisan triumph.`
+];
+
+const OFFICIAL_SPIN_PARAS = [
+  (cleanTitle) =>
+    `Briefing reporters under blinding studio lights, a senior spokesperson who insisted on being identified only as "Someone Extremely Important" waved away questions about "${cleanTitle}" with an airy flick of the wrist. "Look, regular people get way too bogged down in boring technicalities like 'what actually happened,'" the official explained, tapping a fourteen-pound ceremonial binder that contained 380 blank pages and one glossy headshot. "What matters is the energy, and frankly, our energy has never polled higher."`,
+  (cleanTitle) =>
+    `Asked point-blank whether anyone involved had bothered to think through the obvious consequences of "${cleanTitle}" beforehand, three separate advisors stared blankly for four full seconds before simultaneously uttering the word "synergy." One aide quickly handed journalists a freshly printed fact sheet titled "10 REASONS THIS IS ACTUALLY GENIUS," though reporters noticed items 4 through 10 were simply the word "TREMENDOUS" repeated in progressively larger bold fonts.`,
+  (cleanTitle) =>
+    `Internal memos leaked roughly twelve seconds after being marked STRICTLY CONFIDENTIAL show leadership debating two bold options for handling "${cleanTitle}": either quietly fixing the underlying mess, or holding a high-profile ribbon-cutting ceremony to distract everyone with shiny brass scissors. Sources confirm Option One was laughed out of the conference room before the catering trays even arrived.`
+];
+
+const CLOSING_KICKERS = [
+  (dateline) =>
+    `By dusk in ${dateline}, everyone involved had successfully declared total victory, blamed their rivals for any lingering fallout, and scheduled an urgent follow-up announcement right before Friday evening so nobody notices. Citizens looking for genuine accountability are encouraged to check back sometime around 2031—or simply enjoy the show here at The Tremendous Times for our legally binding subscription price of $0.`,
+  (dateline) =>
+    `As night fell over ${dateline}, spokespeople promised "complete, historic transparency" just as soon as everyone stops asking follow-up questions and moves on to tomorrow's inevitable circus. Until then, readers are advised to hydrate responsibly, lower their expectations to basement level, and keep refreshing the front page to see what reality steals from our comedy desk next.`,
+  (dateline) =>
+    `Press aides wrapped up the evening in ${dateline} by handing out commemorative gold stars to themselves and assuring Americans that the next phase will be "even smoother, even bigger, and completely immune to basic scrutiny." At press time, three cable networks were already fighting over who gets to air the dramatic countdown clock to the next press release.`
 ];
 
 function formatDateShort(dateObj) {
@@ -932,6 +1013,7 @@ function buildLongFormBuiltin(cat, items, todayShort) {
   const usedInCategory = new Set();
 
   return items.map((item, idx) => {
+    const seed = idx + cat.prefix.charCodeAt(0) + cat.prefix.charCodeAt(1);
     const badgeObj = profile.badges[idx % profile.badges.length];
     const byline = profile.bylines[idx % profile.bylines.length];
     const punch = profile.punches[idx % profile.punches.length];
@@ -939,44 +1021,48 @@ function buildLongFormBuiltin(cat, items, todayShort) {
     const subheading = profile.subheadings[idx % profile.subheadings.length];
     const dateline = profile.datelines[idx % profile.datelines.length];
 
-    const citizen = CITIZEN_VOICES[(idx + cat.count) % CITIZEN_VOICES.length];
-    const expert = EXPERT_VOICES[(idx * 2 + cat.prefix.charCodeAt(0)) % EXPERT_VOICES.length];
-
     const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
     const photo = buildPhotoAttribution(item, aiImg);
     const cleanTitle = cleanWireTitle(item.title);
-    const lowerTopic = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
+    const inlineTopic = formatInlineTopic(cleanTitle);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
 
-    const excerpt =
-      `Reacting swiftly to breaking reports from ${item.source} that ${lowerTopic}, insiders unveiled an ambitious ` +
-      `new talking point insisting everything is "going tremendously, possibly better than at any point in recorded broadsheet history."`;
+    const excerptStyles = [
+      `Responding to fresh reports from ${item.source} that ${inlineTopic}, officials unveiled a brave new spin strategy: insisting it's actually a historic triumph if you squint hard enough and skip the fine print.`,
+      `After ${item.source} reported that ${inlineTopic}, Washington and corporate PR teams immediately sprang into action—not to fix anything, obviously, but to argue furiously over who deserves credit for the mess.`,
+      `With ${item.source} reporting that ${inlineTopic}, experts confirmed the situation has officially crossed the rare threshold where satire writers can simply copy the facts and clock out early.`
+    ];
+    const excerpt = excerptStyles[seed % excerptStyles.length];
 
+    const cleanDesc = (item.description || '').replace(/[.?!]+$/, '').trim();
     const descSnippet =
-      item.description && item.description.length > 45 && !item.description.toLowerCase().startsWith(cleanTitle.toLowerCase().slice(0, 30))
-        ? ` Early dispatches noted that ${item.description.replace(/[.?!]+$/, '')}, a detail that sent staffers sprinting toward the nearest decorative easel.`
+      cleanDesc.length > 45 && !cleanDesc.toLowerCase().startsWith(cleanTitle.toLowerCase().slice(0, 30))
+        ? ` Early wire dispatches added: "${cleanDesc}"—a revelation spokespeople promptly rebranded as "bold, dynamic momentum."`
         : '';
 
+    const leadFn = LEAD_OPENERS[seed % LEAD_OPENERS.length];
+    const spinFn = OFFICIAL_SPIN_PARAS[(seed + 1) % OFFICIAL_SPIN_PARAS.length];
+    const expertFn = EXPERT_ROASTS[(seed + 2) % EXPERT_ROASTS.length];
+    const citizenFn = CITIZEN_REACTIONS[(seed + 3) % CITIZEN_REACTIONS.length];
+    const rivalRoast = RIVAL_MEDIA_ROASTS[(seed + 2) % RIVAL_MEDIA_ROASTS.length];
+    const kickerFn = CLOSING_KICKERS[(seed + 1) % CLOSING_KICKERS.length];
+
+    const shortTopicRef = cleanTitle.length > 72 ? `${cleanTitle.slice(0, 69)}...` : cleanTitle;
+
     const body = [
-      `${dateline} — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from ${item.source} that ${lowerTopic}.${descSnippet} Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.`,
-
-      `According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration\'s immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode "a historic triumph that frankly nobody thought was even possible until about twenty minutes ago." A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.`,
-
-      `Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as "Operation Tremendous Success" or "The Golden Upgrade"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.`,
-
-      `Outside analysts wasted zero time turning the story into a full-contact seminar. "${cleanTitle} is the kind of generational curveball we normally only see right before a major holiday travel weekend," explained ${expert.name}, ${expert.title}. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, ${expert.name.split(' ').pop()} predicted the fallout would generate "at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner."`,
-
-      `Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. "${citizen.name.split(' ')[0]} here—I just wanted to finish my coffee before having to become an instant expert on this," sighed ${citizen.name}. "At this point I don\'t even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure."`,
-
-      `Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as "appears to suggest." By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.`,
-
-      `As evening settled over ${dateline}, officials promised a comprehensive follow-up briefing "very soon, probably right after everyone finishes arguing about the previous briefing." Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history.`
+      leadFn(dateline, item.source, inlineTopic, descSnippet),
+      spinFn(shortTopicRef),
+      getTopicComedyRiff(cleanTitle),
+      expertFn(shortTopicRef),
+      citizenFn(inlineTopic.slice(0, 75)),
+      rivalRoast,
+      kickerFn(dateline)
     ];
 
     const facts = [
-      `104% — Percentage of break-room respondents rating today\'s coverage of "${cleanTitle.slice(0, 52)}${cleanTitle.length > 52 ? '...' : ''}" as historically tremendous.`,
-      `14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today\'s reaction.`,
-      `42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two.`
+      `0 — Number of officials caught voluntarily admitting "yeah, we probably could have handled that better."`,
+      `${12 + (seed % 28)} Minutes — Time elapsed between the ${item.source} report dropping and the first fundraising email blaming the other side.`,
+      `104% — Share of Americans who read "${shortTopicRef.slice(0, 48)}${shortTopicRef.length > 48 ? '...' : ''}" and immediately muttered, "Of course."`
     ];
 
     return {
@@ -1011,9 +1097,9 @@ function buildLongFormBuiltin(cat, items, todayShort) {
 
 function buildAiPrompt(cat, items, todayShort) {
   const numbered = items.map((it, i) => `${i + 1}. [${it.source}] ${it.title}`).join('\n');
-  return `You are the head comedy writer for "The Tremendous Times", a sharp, witty, clearly labeled U.S. satire broadsheet newspaper (like The Onion meets exaggerated superlative tabloid headlines).
+  return `You are the head comedy writer for "The Tremendous Times", a razor-sharp, deadpan, bitingly sarcastic U.S. satire broadsheet newspaper (like The Onion meets Jon Stewart and exaggerated superlative tabloid headlines).
 
-Rewrite the following ${items.length} real U.S. news headlines from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, original, hilarious satirical newspaper feature articles. Keep the humor clever, light-hearted, and clearly parody (no hate speech, defamation, or cruelty).
+Rewrite the following ${items.length} real U.S. news headlines from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, fiercely sarcastic, laugh-out-loud satirical feature articles. Roast institutional spin, corporate jargon, political hypocrisy, and cable-news theatrics relentlessly while keeping it clever comedy (no hate speech, cruelty toward victims, or defamation).
 
 Real headlines:
 ${numbered}
@@ -1021,22 +1107,22 @@ ${numbered}
 Return ONLY valid JSON: an array of exactly ${items.length} objects matching this exact schema:
 [
   {
-    "badge": "SHORT ALL-CAPS TAG (e.g. BREAKING, EXCLUSIVE, OP-ED, MARKET WATCH, FACT CHECK, FORECAST)",
+    "badge": "SHORT ALL-CAPS SARCASTIC TAG (e.g. BREAKING, TOTAL VICTORY, HOT TAKE, MARKET SPIN, MEDIA CIRCUS)",
     "badgeTone": "crimson" | "navy" | "gold",
     "byline": "Funny satirical reporter name and beat",
-    "headline": "PUNCHY ALL-CAPS SATIRICAL HEADLINE",
-    "subheading": "PUNCHY ALL-CAPS MID-ARTICLE SUBHEADING",
-    "excerpt": "2-sentence witty newspaper summary excerpt for the front-page card",
-    "quote": "\"Funny exaggerated pull quote in quotes\"",
-    "facts": ["Funny stat #1", "Funny stat #2", "Funny stat #3"],
+    "headline": "PUNCHY, BITINGLY SARCASTIC ALL-CAPS HEADLINE",
+    "subheading": "SARCASTIC ALL-CAPS MID-ARTICLE SUBHEADING",
+    "excerpt": "2-sentence deadpan sarcastic summary excerpt for the front-page card",
+    "quote": "\"Hilariously oblivious or bitingly sarcastic pull quote in quotes\"",
+    "facts": ["Sarcastic stat #1", "Sarcastic stat #2", "Sarcastic stat #3"],
     "body": [
-      "Paragraph 1 (with ALL-CAPS CITY DATELINE — substantial 65-85 words)",
-      "Paragraph 2 (official reaction / briefing scene, 65-85 words)",
-      "Paragraph 3 (absurd escalation / behind-the-scenes details, 65-85 words)",
-      "Paragraph 4 (satirical expert or think-tank quote & analysis, 65-85 words)",
-      "Paragraph 5 (everyday American man-on-the-street reaction, 65-85 words)",
-      "Paragraph 6 (broader comedic fallout / rival comparison, 65-85 words)",
-      "Paragraph 7 (punchy deadpan broadsheet closing kicker, 55-75 words)"
+      "Paragraph 1 (with ALL-CAPS CITY DATELINE — biting sarcastic lead, 70-90 words)",
+      "Paragraph 2 (absurd official spin / press briefing quote, 70-90 words)",
+      "Paragraph 3 (topic-specific satirical escalation & corporate/political hypocrisy, 70-90 words)",
+      "Paragraph 4 (ridiculous think-tank expert quote & chart mockery, 70-90 words)",
+      "Paragraph 5 (weary, funny everyday American reaction, 70-90 words)",
+      "Paragraph 6 (cable news / rival media roast, 65-85 words)",
+      "Paragraph 7 (razor-sharp deadpan closing kicker, 60-80 words)"
     ]
   }
 ]`;

@@ -196,16 +196,18 @@
       return;
     }
 
+    const bannerDate = escapeHtml((edition && edition.dateShort) || 'TODAY');
+
     if (state.activeCategory === 'covfefe-watch') {
       specialBannerHost.innerHTML = `
         <div class="special-banner special-banner--covfefe">
           <div>
-            <h3 class="special-banner-title">☕ OFFICIAL COVFEFE ALERT LEVEL: CODE-GOLD FLORIDA WATCH</h3>
-            <p class="special-banner-desc">Post-G20 West Palm Beach holiday stay underway. Night-shift copy editors standing by for historic 2:14 AM dispatches.</p>
+            <h3 class="special-banner-title">☕ OFFICIAL COVFEFE ALERT LEVEL: CODE-GOLD OVERNIGHT WATCH</h3>
+            <p class="special-banner-desc">Night-shift copy editors and emergency espresso machines on full standby for historic 2:14 AM dispatches and bold Silicon Valley fever dreams.</p>
           </div>
           <div class="special-banner-meter">
             <span class="alert-pill">STATUS: ELEVATED</span>
-            <span class="weather-stat">EDITION: <strong>DEC 16, 2026</strong></span>
+            <span class="weather-stat">EDITION: <strong>${bannerDate}</strong></span>
           </div>
         </div>
       `;
@@ -213,13 +215,13 @@
       specialBannerHost.innerHTML = `
         <div class="special-banner special-banner--weather">
           <div>
-            <h3 class="special-banner-title">☀️ OFFICIAL TREMENDOUS NATIONAL FORECAST (DEC 16, 2026)</h3>
-            <p class="special-banner-desc">Ignoring pre-Christmas Rockies snow, Boston wind advisories, and Sacramento Tule fog to report 100% championship sunshine.</p>
+            <h3 class="special-banner-title">☀️ OFFICIAL TREMENDOUS NATIONAL FORECAST (${bannerDate})</h3>
+            <p class="special-banner-desc">Heroically ignoring barometers, wind advisories, and atmospheric science to report 100% championship sunshine from sea to shining sea.</p>
           </div>
           <div class="special-banner-meter">
-            <span class="weather-stat">WEST: <strong>FESTIVE CONFETTI</strong></span>
-            <span class="weather-stat">BOSTON: <strong>FREE BLOW-DRY</strong></span>
-            <span class="weather-stat">FLORIDA: <strong>NO VACATION</strong></span>
+            <span class="weather-stat">OUTLOOK: <strong>104% SUNNY</strong></span>
+            <span class="weather-stat">WIND: <strong>FREE BLOW-DRY</strong></span>
+            <span class="weather-stat">DENIAL: <strong>MAXIMUM</strong></span>
           </div>
         </div>
       `;
@@ -834,7 +836,8 @@
         const payload = await res.json();
         const currentStamp = edition && edition.generatedAt;
         const freshStamp = payload?.edition?.generatedAt;
-        if (payload && Array.isArray(payload.articles) && payload.articles.length > 0 && freshStamp !== currentStamp) {
+        const hasCachedLocalImg = articles.some((a) => a.image && !/^https?:\/\//i.test(a.image));
+        if (payload && Array.isArray(payload.articles) && payload.articles.length > 0 && (freshStamp !== currentStamp || hasCachedLocalImg)) {
           applyEditionPayload(payload, payload.edition?.dateKey);
           return;
         }
