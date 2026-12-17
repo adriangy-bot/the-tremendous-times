@@ -1,0 +1,799 @@
+{
+  "edition": {
+    "dateLabel": "THURSDAY, DECEMBER 17, 2026",
+    "dateShort": "DEC 17, 2026",
+    "generatedAt": "2026-12-17T14:23:06.952Z",
+    "provider": "builtin",
+    "liveHeadlinesUsed": 36,
+    "totalArticles": 36
+  },
+  "categories": [
+    {
+      "id": "tremendous-news",
+      "label": "TREMENDOUS NEWS",
+      "navLabel": "TREMENDOUS NEWS",
+      "description": "Today's biggest U.S. headlines—reimagined with maximum superlatives."
+    },
+    {
+      "id": "perfect-opinions",
+      "label": "PERFECT OPINIONS",
+      "navLabel": "PERFECT OPINIONS",
+      "description": "100% correct viewpoints on today's biggest American debates."
+    },
+    {
+      "id": "economy",
+      "label": "ECONOMY (DOING GREAT, BELIEVE ME)",
+      "navLabel": "ECONOMY (DOING GREAT, BELIEVE ME)",
+      "description": "Today's Wall Street swings, Fed signals, and inflation—viewed upside down."
+    },
+    {
+      "id": "world-news",
+      "label": "WORLD NEWS (THEY LOVE US)",
+      "navLabel": "WORLD NEWS (THEY LOVE US)",
+      "description": "Global summits, trade diplomacy, and international reactions."
+    },
+    {
+      "id": "fake-news-corner",
+      "label": "FAKE NEWS CORNER (THAT'S THEM, NOT US)",
+      "navLabel": "FAKE NEWS CORNER (THAT'S THEM, NOT US)",
+      "description": "Fact checks, polls, media drama, and today's political spin."
+    },
+    {
+      "id": "covfefe-watch",
+      "label": "COVFEFE WATCH",
+      "navLabel": "COVFEFE WATCH",
+      "description": "Round-the-clock monitoring of late-night dispatches and viral buzz."
+    },
+    {
+      "id": "weather",
+      "label": "WEATHER (BEAUTIFUL)",
+      "navLabel": "WEATHER (BEAUTIFUL)",
+      "description": "Today's U.S. weather alerts—rebranded as tremendous sunshine."
+    }
+  ],
+  "ticker": [
+    {
+      "text": "TRUMP VETOES EPSTEIN BILL. AND, SCOTUS TO HEAR DOJ'S APPEAL OF E. JEAN CARROLL'S CASE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
+      "articleId": "tn-1"
+    },
+    {
+      "text": "WHO'S BEHIND A FIRM PROFITING FROM U.S. RARE EARTH INVESTMENTS? NOT EVEN CONGRESS KNOWS — WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET",
+      "articleId": "ec-1"
+    },
+    {
+      "text": "PHILIPPINE SENATORS FIND SARA DUTERTE GUILTY OF HAVING UNEXPLAINED WEALTH — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
+      "articleId": "wn-1"
+    },
+    {
+      "text": "GOOGLE WILL LET PARENTS, SCHOOLS TURN OFF AI IN SEARCH AS PART OF $1 BILLION FTC DEAL — AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US",
+      "articleId": "po-1"
+    },
+    {
+      "text": "WHITE HOUSE POSTS SO-CALLED 'HYPE' VIDEOS COMBINING REAL IRAN WAR FOOTAGE ALONGSIDE MOVIE, VIDEO GAME CLIPS - ABC NEWS — OVERNIGHT COPY EDITORS SWITCH TO TRIPLE-SHOT ESPRESSO SHIFTS",
+      "articleId": "cw-1"
+    },
+    {
+      "text": "NEW WINTER STORM WATCH ISSUED AS 2 FEET OF HEAVY SNOW, 45 MPH WINDS APPROACH THE PACIFIC NORTHWEST — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
+      "articleId": "we-1"
+    }
+  ],
+  "articles": [
+    {
+      "id": "tn-1",
+      "category": "tremendous-news",
+      "badge": "BREAKING",
+      "badgeTone": "crimson",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "John Barron, Chief Tremendous Correspondent",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
+      "headline": "TRUMP VETOES EPSTEIN BILL. AND, SCOTUS TO HEAR DOJ'S APPEAL OF E. JEAN CARROLL'S CASE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
+      "excerpt": "Reacting swiftly to reports that trump vetoes epstein bill. and, scotus to hear doj's appeal of e. jean carroll's case, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that trump vetoes epstein bill. and, scotus to hear doj's appeal of e. jean carroll's case.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-2",
+      "category": "tremendous-news",
+      "badge": "EXCLUSIVE",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "David Dennison, Washington Desk",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Federal prisons are at a breaking point. The head of the system says he has a plan",
+      "headline": "FEDERAL PRISONS ARE AT A BREAKING POINT. THE HEAD OF THE SYSTEM SAYS HE HAS A PLAN — LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED",
+      "excerpt": "Reacting swiftly to reports that federal prisons are at a breaking point. the head of the system says he has a plan, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We looked at the briefing binder, nodded very firmly, and immediately scheduled a victory lap.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that federal prisons are at a breaking point. the head of the system says he has a plan.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-3",
+      "category": "tremendous-news",
+      "badge": "CAPITOL HILL",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Baron Von Scoop, White House Press Pool",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+      "headline": "WATCH LIVE: COMMERCE SECRETARY HOWARD LUTNICK TESTIFIES TO SENATE AMID NVIDIA SCANDAL — EVERYONE AGREES IT IS \"FRANKLY UNPRECEDENTED, BELIEVE ME\"",
+      "excerpt": "Reacting swiftly to reports that watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Look, other nations wish they had drama with ratings this strong. Total blockbuster!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-4",
+      "category": "tremendous-news",
+      "badge": "URGENT",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Carol Miller, National Affairs Beat",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Swing voters weigh in on Nvidia scandal",
+      "headline": "SWING VOTERS WEIGH IN ON NVIDIA SCANDAL — PRESS OFFICE DESCRIBES DEVELOPMENTS AS \"VERY COOL, VERY LEGAL\"",
+      "excerpt": "Reacting swiftly to reports that swing voters weigh in on nvidia scandal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that swing voters weigh in on nvidia scandal.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-5",
+      "category": "tremendous-news",
+      "badge": "SPECIAL REPORT",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Chad Sterling, Beltway Correspondent",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Former U.S.trade official discusses Lutnick's role in Nvidia and export controls",
+      "headline": "FORMER U.S.TRADE OFFICIAL DISCUSSES LUTNICK'S ROLE IN NVIDIA AND EXPORT CONTROLS — INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE MEMO",
+      "excerpt": "Reacting swiftly to reports that former u.s.trade official discusses lutnick's role in nvidia and export controls, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We looked at the briefing binder, nodded very firmly, and immediately scheduled a victory lap.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that former u.s.trade official discusses lutnick's role in nvidia and export controls.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-6",
+      "category": "tremendous-news",
+      "badge": "BREAKING",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "John Barron, Chief Tremendous Correspondent",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Trump vetoes Epstein transparency bill, as lawmakers look to override",
+      "headline": "TRUMP VETOES EPSTEIN TRANSPARENCY BILL, AS LAWMAKERS LOOK TO OVERRIDE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
+      "excerpt": "Reacting swiftly to reports that trump vetoes epstein transparency bill, as lawmakers look to override, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Look, other nations wish they had drama with ratings this strong. Total blockbuster!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that trump vetoes epstein transparency bill, as lawmakers look to override.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "tn-7",
+      "category": "tremendous-news",
+      "badge": "EXCLUSIVE",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "David Dennison, Washington Desk",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): A Trump order led to an English-only federal voter registration form and a lawsuit",
+      "headline": "A TRUMP ORDER LED TO AN ENGLISH-ONLY FEDERAL VOTER REGISTRATION FORM AND A LAWSUIT — LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED",
+      "excerpt": "Reacting swiftly to reports that a trump order led to an english-only federal voter registration form and a lawsuit, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a trump order led to an english-only federal voter registration form and a lawsuit.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "po-1",
+      "category": "perfect-opinions",
+      "badge": "OP-ED",
+      "badgeTone": "navy",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "A Completely Unbiased Columnist",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal",
+      "headline": "GOOGLE WILL LET PARENTS, SCHOOLS TURN OFF AI IN SEARCH AS PART OF $1 BILLION FTC DEAL — AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US",
+      "excerpt": "Reacting swiftly to reports that google will let parents, schools turn off ai in search as part of $1 billion ftc deal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that google will let parents, schools turn off ai in search as part of $1 billion ftc deal.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "po-2",
+      "category": "perfect-opinions",
+      "badge": "EDITORIAL",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Prof. Reginald Bigly, Institute of Great Ideas",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): A round-up of this week's not-so-serious tech stories",
+      "headline": "A ROUND-UP OF THIS WEEK'S NOT-SO-SERIOUS TECH STORIES — PROVEN 104% CORRECT BY OUR COMPLETELY OBJECTIVE BREAK ROOM",
+      "excerpt": "Reacting swiftly to reports that a round-up of this week's not-so-serious tech stories, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We asked three pundits and a golden retriever—unanimous agreement across the board.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a round-up of this week's not-so-serious tech stories.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "po-3",
+      "category": "perfect-opinions",
+      "badge": "DEEP THOUGHTS",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "The Tremendous Editorial Board",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Google says it will let schools turn off its AI features following a $1B settlement",
+      "headline": "GOOGLE SAYS IT WILL LET SCHOOLS TURN OFF ITS AI FEATURES FOLLOWING A $1B SETTLEMENT — EXPERTS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER",
+      "excerpt": "Reacting swiftly to reports that google says it will let schools turn off its ai features following a $1b settlement, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that google says it will let schools turn off its ai features following a $1b settlement.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "po-4",
+      "category": "perfect-opinions",
+      "badge": "COMMENTARY",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Tiffany Goldleaf, Culture & Discourse",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
+      "headline": "A BLUE 5-GALLON BUCKET WENT VIRAL OVER THE WEEKEND. YEP, A BUCKET — WHY EVERY MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST",
+      "excerpt": "Reacting swiftly to reports that a blue 5-gallon bucket went viral over the weekend. yep, a bucket, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We asked three pundits and a golden retriever—unanimous agreement across the board.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a blue 5-gallon bucket went viral over the weekend. yep, a bucket.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "po-5",
+      "category": "perfect-opinions",
+      "badge": "OP-ED",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "A Completely Unbiased Columnist",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+      "headline": "STATES SUE OPENAI, META, ANTHROPIC AND CHINESE AI GIANTS OVER 'CATASTROPHIC' RISKS — AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US",
+      "excerpt": "Reacting swiftly to reports that states sue openai, meta, anthropic and chinese ai giants over 'catastrophic' risks, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that states sue openai, meta, anthropic and chinese ai giants over 'catastrophic' risks.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "ec-1",
+      "category": "economy",
+      "badge": "MARKET WATCH",
+      "badgeTone": "crimson",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "Sterling Bullmarket, Wall Street Desk",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows",
+      "headline": "WHO'S BEHIND A FIRM PROFITING FROM U.S. RARE EARTH INVESTMENTS? NOT EVEN CONGRESS KNOWS — WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET",
+      "excerpt": "Reacting swiftly to reports that who's behind a firm profiting from u.s. rare earth investments? not even congress knows, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that who's behind a firm profiting from u.s. rare earth investments? not even congress knows.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "ec-2",
+      "category": "economy",
+      "badge": "FED WATCH",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Basis Pointon, Central Bank Bureau",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): What creates a successful entrepreneur? Early work experience may matter more than startup money",
+      "headline": "WHAT CREATES A SUCCESSFUL ENTREPRENEUR? EARLY WORK EXPERIENCE MAY MATTER MORE THAN STARTUP MONEY — ECONOMISTS BLAME \"VERY ENTHUSIASTIC PRICE TAGS AND STUBBORN ICED LATTES\"",
+      "excerpt": "Reacting swiftly to reports that what creates a successful entrepreneur? early work experience may matter more than startup money, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We replaced boring decimals with pure Wall Street Vibes—markets immediately applauded.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that what creates a successful entrepreneur? early work experience may matter more than startup money.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "ec-3",
+      "category": "economy",
+      "badge": "INFLATION",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Penny Pricetag, Inflation & Vibes Beat",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): BBC lawyers to question Trump under oath next month in defamation case",
+      "headline": "BBC LAWYERS TO QUESTION TRUMP UNDER OATH NEXT MONTH IN DEFAMATION CASE — FED SIGNALS 13 MORE WORDS OF TOUGH LOVE BEFORE LUNCH",
+      "excerpt": "Reacting swiftly to reports that bbc lawyers to question trump under oath next month in defamation case, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that bbc lawyers to question trump under oath next month in defamation case.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "ec-4",
+      "category": "economy",
+      "badge": "RETAIL REPORT",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Mallory Checkout, Consumer Affairs",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): 'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
+      "headline": "'VERY RANDOM': TRUMP'S TRUTH SOCIAL VENTURE IS MERGING WITH A NUCLEAR FUSION COMPANY — CHARTS GOING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE",
+      "excerpt": "Reacting swiftly to reports that 'very random': trump's truth social venture is merging with a nuclear fusion company, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We replaced boring decimals with pure Wall Street Vibes—markets immediately applauded.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that 'very random': trump's truth social venture is merging with a nuclear fusion company.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "ec-5",
+      "category": "economy",
+      "badge": "MARKET WATCH",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Sterling Bullmarket, Wall Street Desk",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): How a company with ties to Donald Trump Jr received millions in federal money",
+      "headline": "HOW A COMPANY WITH TIES TO DONALD TRUMP JR RECEIVED MILLIONS IN FEDERAL MONEY — WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET",
+      "excerpt": "Reacting swiftly to reports that how a company with ties to donald trump jr received millions in federal money, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that how a company with ties to donald trump jr received millions in federal money.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-1",
+      "category": "world-news",
+      "badge": "GLOBAL SUMMIT",
+      "badgeTone": "crimson",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "Henriette Diplomat, International Bureau",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Philippine senators find Sara Duterte guilty of having unexplained wealth",
+      "headline": "PHILIPPINE SENATORS FIND SARA DUTERTE GUILTY OF HAVING UNEXPLAINED WEALTH — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
+      "excerpt": "Reacting swiftly to reports that philippine senators find sara duterte guilty of having unexplained wealth, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that philippine senators find sara duterte guilty of having unexplained wealth.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-2",
+      "category": "world-news",
+      "badge": "DIPLOMACY",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Silicon Wok, Pacific Trade Desk",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Amid U.S. pressure, Cuba agrees to release over 700 prisoners",
+      "headline": "AMID U.S. PRESSURE, CUBA AGREES TO RELEASE OVER 700 PRISONERS — FOREIGN DELEGATIONS PRAISE OUR \"NOTICEABLY SHINIER PODIUM\"",
+      "excerpt": "Reacting swiftly to reports that amid u.s. pressure, cuba agrees to release over 700 prisoners, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that amid u.s. pressure, cuba agrees to release over 700 prisoners.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-3",
+      "category": "world-news",
+      "badge": "TRADE DESK",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Gordon Maple, Northern Affairs",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Cuba frees 700 prisoners as Trump turns up pressure",
+      "headline": "CUBA FREES 700 PRISONERS AS TRUMP TURNS UP PRESSURE — DIPLOMATS AGREE TO RECONVENING RIGHT AFTER SOMEONE FINDS THE EVITE",
+      "excerpt": "Reacting swiftly to reports that cuba frees 700 prisoners as trump turns up pressure, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that cuba frees 700 prisoners as trump turns up pressure.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-4",
+      "category": "world-news",
+      "badge": "WORLD WATCH",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Geneva Policy Correspondent",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Greetings from India's Himalayan village dotted with 'ghost houses'",
+      "headline": "GREETINGS FROM INDIA'S HIMALAYAN VILLAGE DOTTED WITH 'GHOST HOUSES' — GLOBAL COMMENTATORS CALL IT \"THE GREATEST SUMMIT SINCE LAST TUESDAY\"",
+      "excerpt": "Reacting swiftly to reports that greetings from india's himalayan village dotted with 'ghost houses', officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that greetings from india's himalayan village dotted with 'ghost houses'.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-5",
+      "category": "world-news",
+      "badge": "GLOBAL SUMMIT",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Henriette Diplomat, International Bureau",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Russia and Ukraine say they've exchanged 500 prisoners from each side",
+      "headline": "RUSSIA AND UKRAINE SAY THEY'VE EXCHANGED 500 PRISONERS FROM EACH SIDE — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
+      "excerpt": "Reacting swiftly to reports that russia and ukraine say they've exchanged 500 prisoners from each side, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that russia and ukraine say they've exchanged 500 prisoners from each side.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-6",
+      "category": "world-news",
+      "badge": "DIPLOMACY",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Silicon Wok, Pacific Trade Desk",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+      "headline": "SADDAM HUSSEIN'S INTERROGATOR REVEALS INTIMATE DETAILS ABOUT THE FALLEN DICTATOR — FOREIGN DELEGATIONS PRAISE OUR \"NOTICEABLY SHINIER PODIUM\"",
+      "excerpt": "Reacting swiftly to reports that saddam hussein's interrogator reveals intimate details about the fallen dictator, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that saddam hussein's interrogator reveals intimate details about the fallen dictator.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "wn-7",
+      "category": "world-news",
+      "badge": "TRADE DESK",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Gordon Maple, Northern Affairs",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Takeaways from the Trump-hosted G20 summit",
+      "headline": "TAKEAWAYS FROM THE TRUMP-HOSTED G20 SUMMIT — DIPLOMATS AGREE TO RECONVENING RIGHT AFTER SOMEONE FINDS THE EVITE",
+      "excerpt": "Reacting swiftly to reports that takeaways from the trump-hosted g20 summit, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that takeaways from the trump-hosted g20 summit.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-1",
+      "category": "fake-news-corner",
+      "badge": "FACT CHECK",
+      "badgeTone": "crimson",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "Veritas Checker, Department of Total Accuracy",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): How poetry can help you when you have a beauty emergency",
+      "headline": "HOW POETRY CAN HELP YOU WHEN YOU HAVE A BEAUTY EMERGENCY — RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF",
+      "excerpt": "Reacting swiftly to reports that how poetry can help you when you have a beauty emergency, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that how poetry can help you when you have a beauty emergency.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-2",
+      "category": "fake-news-corner",
+      "badge": "MEDIA WATCH",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Inkwell Scoop, Broadsheet Inspector",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Why The New York Times is betting $330 million on movie lovers",
+      "headline": "WHY THE NEW YORK TIMES IS BETTING $330 MILLION ON MOVIE LOVERS — RIVAL OUTLETS CAUGHT USING \"EXTREMELY LOW ENERGY FONTS\"",
+      "excerpt": "Reacting swiftly to reports that why the new york times is betting $330 million on movie lovers, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that why the new york times is betting $330 million on movie lovers.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-3",
+      "category": "fake-news-corner",
+      "badge": "POLLING",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Numbers McGee, Chief Pollster",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): He loved his public radio job. Then Alabama passed the 'Gulf of America' law",
+      "headline": "HE LOVED HIS PUBLIC RADIO JOB. THEN ALABAMA PASSED THE 'GULF OF AMERICA' LAW — POLL SHOWS 104% OF READERS TRUST US MORE THAN BASIC ARITHMETIC",
+      "excerpt": "Reacting swiftly to reports that he loved his public radio job. then alabama passed the 'gulf of america' law, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that he loved his public radio job. then alabama passed the 'gulf of america' law.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-4",
+      "category": "fake-news-corner",
+      "badge": "EXPOSED",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Clicky McMetrics, Audience Desk",
+      "readTime": "2 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Considering all things: ATC's year in numbers",
+      "headline": "CONSIDERING ALL THINGS: ATC'S YEAR IN NUMBERS — ANONYMOUS SOURCES CONFIRM ANONYMOUS SOURCES ARE \"VERY SUSPICIOUS\"",
+      "excerpt": "Reacting swiftly to reports that considering all things: atc's year in numbers, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that considering all things: atc's year in numbers.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-5",
+      "category": "fake-news-corner",
+      "badge": "FACT CHECK",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Veritas Checker, Department of Total Accuracy",
+      "readTime": "3 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): Why George Packer of 'The Atlantic' wrote an 'apology to American democracy'",
+      "headline": "WHY GEORGE PACKER OF 'THE ATLANTIC' WROTE AN 'APOLOGY TO AMERICAN DEMOCRACY' — RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF",
+      "excerpt": "Reacting swiftly to reports that why george packer of 'the atlantic' wrote an 'apology to american democracy', officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that why george packer of 'the atlantic' wrote an 'apology to american democracy'.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "fn-6",
+      "category": "fake-news-corner",
+      "badge": "MEDIA WATCH",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Inkwell Scoop, Broadsheet Inspector",
+      "readTime": "4 MIN READ",
+      "newsPeg": "NPR.ORG (DEC 17, 2026): U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
+      "headline": "U.S. JUDGE RULES FCC VIOLATED ABC'S FREE SPEECH RIGHTS TO PLEASE TRUMP — RIVAL OUTLETS CAUGHT USING \"EXTREMELY LOW ENERGY FONTS\"",
+      "excerpt": "Reacting swiftly to reports that u.s. judge rules fcc violated abc's free speech rights to please trump, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that u.s. judge rules fcc violated abc's free speech rights to please trump.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "cw-1",
+      "category": "covfefe-watch",
+      "badge": "EMERGENCY",
+      "badgeTone": "crimson",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "Dr. Espresso Covfefe, Linguistic Crisis Desk",
+      "readTime": "2 MIN READ",
+      "newsPeg": "ABC News - Breaking News, Latest News and Videos (DEC 17, 2026): White House posts so-called 'hype' videos combining real Iran war footage alongside movie, video game clips - ABC News",
+      "headline": "WHITE HOUSE POSTS SO-CALLED 'HYPE' VIDEOS COMBINING REAL IRAN WAR FOOTAGE ALONGSIDE MOVIE, VIDEO GAME CLIPS - ABC NEWS — OVERNIGHT COPY EDITORS SWITCH TO TRIPLE-SHOT ESPRESSO SHIFTS",
+      "excerpt": "Reacting swiftly to reports that white house posts so-called 'hype' videos combining real iran war footage alongside movie, video game clips - abc news, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"When midnight hits and the Shift key starts glowing, anything can enter the English language by sunrise.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from ABC News - Breaking News, Latest News and Videos that white house posts so-called 'hype' videos combining real iran war footage alongside movie, video game clips - abc news.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "cw-2",
+      "category": "covfefe-watch",
+      "badge": "LINGUISTICS",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Lexicon Scanner, Overnight Bureau",
+      "readTime": "3 MIN READ",
+      "newsPeg": "The White House (.gov) (DEC 17, 2026): President Trump Hosts a Press Conference",
+      "headline": "PRESIDENT TRUMP HOSTS A PRESS CONFERENCE — STRATEGIC COVFEFE RESERVE PLACED ON CODE-GOLD STANDBY",
+      "excerpt": "Reacting swiftly to reports that president trump hosts a press conference, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Only a small group of people truly know what today's breaking covfefe means—and they aren't talking.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from The White House (.gov) that president trump hosts a press conference.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "cw-3",
+      "category": "covfefe-watch",
+      "badge": "TRENDING",
+      "badgeTone": "gold",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Archivist Prime, Shift-Lock Desk",
+      "readTime": "4 MIN READ",
+      "newsPeg": "PBS (DEC 17, 2026): Advocates hoped TikTok settlement would help kids. Trump is using the money to remake DC",
+      "headline": "ADVOCATES HOPED TIKTOK SETTLEMENT WOULD HELP KIDS. TRUMP IS USING THE MONEY TO REMAKE DC — OXFORD DICTIONARY STILL SEARCHING FOR A DEFINITION",
+      "excerpt": "Reacting swiftly to reports that advocates hoped tiktok settlement would help kids. trump is using the money to remake dc, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"When midnight hits and the Shift key starts glowing, anything can enter the English language by sunrise.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from PBS that advocates hoped tiktok settlement would help kids. trump is using the money to remake dc.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "we-1",
+      "category": "weather",
+      "badge": "FORECAST",
+      "badgeTone": "gold",
+      "featured": true,
+      "date": "DEC 17, 2026",
+      "byline": "Stormy Clearsky, Chief Tremendous Meteorologist",
+      "readTime": "2 MIN READ",
+      "newsPeg": "Yahoo (DEC 17, 2026): New Winter Storm Watch Issued As 2 Feet Of Heavy Snow, 45 Mph Winds Approach The Pacific Northwest",
+      "headline": "NEW WINTER STORM WATCH ISSUED AS 2 FEET OF HEAVY SNOW, 45 MPH WINDS APPROACH THE PACIFIC NORTHWEST — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
+      "excerpt": "Reacting swiftly to reports that new winter storm watch issued as 2 feet of heavy snow, 45 mph winds approach the pacific northwest, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Yahoo that new winter storm watch issued as 2 feet of heavy snow, 45 mph winds approach the pacific northwest.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "we-2",
+      "category": "weather",
+      "badge": "STORM WATCH",
+      "badgeTone": "crimson",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Gale Force, National Gust Bureau",
+      "readTime": "3 MIN READ",
+      "newsPeg": "Yahoo (DEC 17, 2026): Widespread storms could bring a messy Christmas week across the US",
+      "headline": "WIDESPREAD STORMS COULD BRING A MESSY CHRISTMAS WEEK ACROSS THE US — WIND ADVISORY DISMISSED AS \"COMPLIMENTARY BLOW-DRY FOR COMMUTERS\"",
+      "excerpt": "Reacting swiftly to reports that widespread storms could bring a messy christmas week across the us, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the barometer.\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Yahoo that widespread storms could bring a messy christmas week across the us.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    },
+    {
+      "id": "we-3",
+      "category": "weather",
+      "badge": "CLIMATE DESK",
+      "badgeTone": "navy",
+      "featured": false,
+      "date": "DEC 17, 2026",
+      "byline": "Foggy Sunshine, Barometer Desk",
+      "readTime": "4 MIN READ",
+      "newsPeg": "Cobb Courier (DEC 17, 2026): Rain and wintry mix expected across north Georgia Thursday",
+      "headline": "RAIN AND WINTRY MIX EXPECTED ACROSS NORTH GEORGIA THURSDAY — METEOROLOGISTS ADMIT PACKING BOTH A PARKA AND SUNGLASSES IS MANDATORY",
+      "excerpt": "Reacting swiftly to reports that rain and wintry mix expected across north georgia thursday, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+      "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic!\"",
+      "body": [
+        "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Cobb Courier that rain and wintry mix expected across north georgia thursday.",
+        "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
+        "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      ]
+    }
+  ],
+  "generatorParts": {
+    "badges": [
+      "BREAKING",
+      "EXCLUSIVE",
+      "URGENT",
+      "FACT CHECK",
+      "SPECIAL REPORT"
+    ],
+    "subjects": [
+      "WHITE HOUSE PRESS OFFICE",
+      "CONGRESS",
+      "SILICON VALLEY AI LABS",
+      "THE FEDERAL RESERVE",
+      "WALL STREET TRADERS",
+      "NATIONAL WEATHER DESK",
+      "GLOBAL SUMMIT ORGANIZERS"
+    ],
+    "actions": [
+      "DECLARES TODAY'S TOP HEADLINE \"THE MOST HISTORIC IN RECORDED HISTORY\"",
+      "FORMS 19-MEMBER BIPARTISAN SUBCOMMITTEE TO DEBATE WHAT TIME IT IS",
+      "ASKS CHATBOT TO WRITE LEGAL DEFENSE AGAINST LAWSUIT ABOUT CHATBOTS",
+      "FLIPS WALL STREET MONITORS UPSIDE DOWN TO RESTORE INSTANT BULL MARKET",
+      "REBRANDS INCOMING STORM SYSTEM AS \"AGGRESSIVE CHAMPIONSHIP SUNSHINE\"",
+      "REPLACES INTEREST RATES WITH 13 WORDS OF VERY STERN EYE CONTACT"
+    ],
+    "tags": [
+      "— \"EVERYONE SAYS SO, BELIEVE ME!\"",
+      "— EXPERTS CALL IT \"FRANKLY UNPRECEDENTED\"",
+      "— POLL SHOWS 104% APPROVAL RATING",
+      "— RIVAL PAPERS IN SHAMBLES",
+      "— MARKETS REACT \"VERY STRONGLY\""
+    ]
+  }
+}
