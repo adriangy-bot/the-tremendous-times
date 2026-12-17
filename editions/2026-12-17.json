@@ -8,7 +8,9 @@
     "aiArticlesGenerated": 42,
     "liveHeadlinesUsed": 42,
     "totalArticles": 42,
-    "avgWordsPerArticle": 537
+    "avgWordsPerArticle": 537,
+    "photoLicenseMode": "wikimedia-open-license",
+    "copyrightSafePhotos": 42
   },
   "categories": [
     {
@@ -90,10 +92,10 @@
       "date": "DEC 17, 2026",
       "byline": "By Skip McFreedom, Bureau of Bureaucratic Deportation",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-11-13T220752Z_1823125045_RC2ANOAM16V7_RTRMADP_3_USA-TRUMP-1024x683.jpg",
+      "image": "./images/photos/us-customs-wild-horse-72c050e3be84.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Qwexcxewq · CC BY 4.0 (Wikimedia Commons)",
+      "imageCaption": "US Customs from the Alberta side of the Wild Horse border crossing — Photo by Qwexcxewq (CC BY 4.0, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/trump-administration-is-ending-temporary-protected-status-for-sudanese-nationals",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Trump administration is ending Temporary Protected Status for Sudanese nationals",
@@ -114,7 +116,10 @@
         "Across Omaha, Nebraska, everyday taxpayers reacted with the exhausted, dead-eyed stare of citizens who have watched three different presidential administrations promise to fix immigration by simply being meaner to accountants. \"Look, my dry cleaner came from Sudan in 1997 and has remembered how I like my collars starched through two recessions and a global pandemic,\" sighed local resident Brenda Gable, 54, while standing in her driveway. \"If the government deports him, who is going to tell me that my polyester blend blazer looks pathetic?\"",
         "As Fox News hosts celebrate the policy shift by projecting giant golden eagles over graphics of commercial airplanes, late-night comedy writers frantically Google where Sudan is located on a map. The White House insists that anyone complaining about the sudden termination of status is simply out of touch with the rigorous demands of executive branch sadism, noting that true patriotism means never having to say you are sorry to people who filed their quarterly tax forms on time.",
         "Ultimately, the administration remains firmly committed to ensuring that no temporary measure lasts longer than a struggling sitcom on CBS. As these 1,800 individuals prepare for a future of bureaucratic exile, Washington policymakers can finally sleep soundly, knowing they have successfully terrified a group of people whose crime was trusting American administrative law for thirty consecutive years."
-      ]
+      ],
+      "imageLicense": "CC BY 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:US_Customs_-_Wild_Horse.jpg"
     },
     {
       "id": "tn-2",
@@ -125,10 +130,10 @@
       "date": "DEC 17, 2026",
       "byline": "By Chastity Spill, United Nations Gossip & Canapés Desk",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-07-10T154611Z_665090460_RC23BMALJXN2_RTRMADP_3_IRAN-CRISIS-UN-1024x683.jpg",
+      "image": "./images/photos/gantry-plaza-td-2019-04-14-030-pier--28c73b107ce2.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Tdorante10 · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "Looking across at an NYC Ferry boat traveling south on the East River from Pier 2 of Gantry Plaza State Park, on the East River at Center Boulevard and… — Photo by Tdorante10 (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/ap-source-trump-fires-tammy-bruce-as-his-deputy-un-ambassador-following-turmoil",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): AP source: Trump fires Tammy Bruce as his deputy UN ambassador following turmoil",
@@ -149,7 +154,10 @@
         "In suburban Dayton, Ohio, local accountant and casual news consumer Kevin Henderson, 41, expressed profound indifference while eating a stale bagel. \"Wait, Tammy Bruce was the deputy UN ambassador? I thought she ran a boutique that sold scented candles on QVC,\" Henderson muttered, staring blankly at his smartphone. \"Honestly, if I got fired from my job for posting passive-aggressive selfies, my boss would just call security, not give me a dedicated press cycle to promote my upcoming memoir.\"",
         "As cable news networks immediately spun up dueling graphics analyzing whether Bruce’s firing spells doom for world peace or total victory for the deep state, foreign diplomats breathed a massive sigh of relief. Representatives from France and the United Kingdom reportedly celebrated by opening a bottle of overpriced Bordeaux, thrilled that they would no longer have to pretend to understand American daytime cable television references during tense emergency debates on Middle Eastern ceasefire proposals.",
         "As for Bruce, her post-government career trajectory is blindingly bright, featuring upcoming keynote speeches at conservative crypto conventions and a weekly podcast where she bravely speaks truth to power from a heavily ring-lit basement studio. The Trump administration, meanwhile, has already begun auditioning replacement diplomats based entirely on their ability to stare blankly into a camera lens while defending executive branch absurdity."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Gantry_Plaza_td_(2019-04-14)_030_-_Pier_2,_United_Nations,_NYC_Ferry.jpg"
     },
     {
       "id": "tn-3",
@@ -160,10 +168,10 @@
       "date": "DEC 17, 2026",
       "byline": "By Sterling Bluff, Wall Street & White-Collar Gossip Desk",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-17T143546Z_1711821366_RC2P9PAMVSHE_RTRMADP_3_NVIDIA-CEO-LUTNICK-1024x684.jpg",
+      "image": "./images/photos/capitol-building-full-view-f2414b13cd54.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Noclip · Public Domain (Wikimedia Commons)",
+      "imageCaption": "The western front of the United States Capitol . The Capitol serves as the seat of government for the United States Congress , the legislative branch… — Photo by Noclip (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/watch-lutnick-says-indictments-of-alice-huang-and-her-husband-are-coming-very-very-soon",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Lutnick says indictments of Alice Huang and her husband are coming 'very, very soon'",
@@ -184,7 +192,10 @@
         "Down in Austin, Texas, tech worker Marcus Vance, 29, watched the hearing highlights on his phone while waiting for his overpriced cold brew. \"Man, I just want my startup's server rack to stop crashing, but instead I'm watching the Commerce Secretary tease legal indictments like he's dropping a trailer for Marvel Phase Six,\" Vance groaned, shaking his head. \"If Jensen Huang can’t keep his personal life out of federal oversight, what hope do the rest of us have of ever affording a house in this economy?\"",
         "As cable news pundits feverishly dissect whether an alleged romance with a chip designer constitutes a violation of federal securities law, the actual work of governing the United States hums along at its usual glacial, dysfunctional pace. Both parties agreed on at least one thing: nothing brings a deeply polarized Congress together quite like the collective schadenfreude of watching wealthy corporate elites squirm under congressional interrogation lights.",
         "As Lutnick exited the hearing room to the flashing lights of television cameras, he whispered to reporters that the upcoming indictments will feature 'twists that will shock even the most jaded Washington insiders.' Taxpayers nationwide can rest easy knowing that while their infrastructure crumbles and healthcare costs soar, their government is prioritizing the most important issue of our time: juicy Silicon Valley gossip."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg"
     },
     {
       "id": "tn-4",
@@ -195,10 +206,10 @@
       "date": "DEC 17, 2026",
       "byline": "Silas Silicondust, Senior Export Evasion Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-17T131521Z_383632662_RC2P9PA8W000_RTRMADP_3_NVIDIA-CEO-LUTNICK-1024x683.jpg",
+      "image": "./images/photos/capitol-washington-d-c-usa13-433bb53a481e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Diego Delso · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "United States Capitol, Washington, D.C., USA — Photo by Diego Delso (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/live-updates-commerce-secretary-lutnick-testifies-in-senate-hearing-on-ai-chips-and-china",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Commerce Secretary Lutnick testifies in Senate hearing on AI chips and China",
@@ -219,7 +230,10 @@
         "Back in Santa Clara, local resident Gary 'The Glitch' Miller expressed his profound indifference while standing in a three-hour line for a discounted graphics card. \"I don't care if Beijing is using these things to simulate a nuclear winter or just to generate hyper-realistic cat videos,\" Miller muttered while clutching a bag of Cheetos. \"I just want to play my medieval dragon simulator without my PC sounding like a Boeing 747 taking off. If the government can't stop a literal boatload of chips, why am I paying taxes?\"",
         "Cable news pundits spent the evening screaming about the 'Sino-Silicon Gap' while ignoring the fact that the chips were likely shipped via standard FedEx with a 'Fragile' sticker. One analyst on a rival network suggested that we simply ask China to return the chips politely, perhaps in exchange for a lifetime subscription to a premium AI chatbot that only generates images of American flags and bald eagles. The bipartisan consensus remained that the best way to secure our borders is to yell at a CEO every six months.",
         "Ultimately, the Senate Banking Committee concluded that the best course of action is to form a subcommittee to study the feasibility of a future task force. Lutnick was excused to go have lunch with a group of lobbyists who assured him that 'China' is actually just a very large suburb of Delaware. As the lights dimmed in the hearing room, the only thing more powerful than the AI chips was the sheer, unadulterated density of the irony filling the air."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Capitol,_Washington,_D.C._USA13.jpg"
     },
     {
       "id": "tn-5",
@@ -230,10 +244,10 @@
       "date": "DEC 17, 2026",
       "byline": "Buck Wheatley, Agribusiness & Corn-Syrup Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/farm-1024x683.jpg",
+      "image": "./images/photos/pronar-82tsa-tractor-at-indagra-farm-745837048338.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Gabinho · CC BY 3.0 (Wikimedia Commons)",
+      "imageCaption": "Pronar 82TSA, 1025A and other tractors seen in Bucharest, Romania at Romexpo during the 2010 IndAgra Farm international exhibition of equipment and… — Photo by Gabinho (CC BY 3.0, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/show/whats-in-the-farm-bill-congress-is-racing-to-pass-before-the-year-ends",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): What's in the farm bill Congress is racing to pass before the year ends",
@@ -254,7 +268,10 @@
         "In a local diner in Topeka, Kansas, lifelong farmer Walt Miller stared at his plate of government-subsidized mystery meat with a look of profound resignation. \"I'm glad the feds are helping me stay afloat, but I'm not sure who's going to buy my crops if the rest of the town is living on air and patriotism,\" Miller said. \"The bill helps me pay for my new GPS-guided harvester, but I still can't afford the actual seeds it's supposed to harvest. At least the lobbyists got their bonuses.\"",
         "The media coverage has been equally insightful, with cable news outlets debating whether the bill is 'too generous to tractors' or 'not mean enough to toddlers.' One pundit suggested that the SNAP delays are actually a brilliant health initiative designed to promote the 'Intermittent Fasting' lifestyle across the entire lower class. Another argued that the farm safety net is essential because, without it, billionaires might have to sell one of their backup vacation homes in the Hamptons.",
         "As the clock ticks toward the end of the year, Congress is expected to pass the bill with a standing ovation and a catered lunch featuring ingredients that were definitely not produced under these regulations. The American farmer will remain 'saved' in the same way a trophy fish is 'saved' by being mounted on a wall. Meanwhile, the safety net remains perfectly positioned to catch any falling profits, while the actual citizens are encouraged to simply learn how to photosynthesize."
-      ]
+      ],
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Pronar_82TSA_Tractor_at_IndAgra_Farm_Romexpo_2010.JPG"
     },
     {
       "id": "tn-6",
@@ -265,10 +282,10 @@
       "date": "DEC 17, 2026",
       "byline": "Penny Pincher, Poverty & Paperwork Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/PXL_20261022_161454212-1024x578.jpg",
+      "image": "./images/photos/roanoke-va-hospital-habs-va1-e32e8f10208e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: unknown HABS photographer · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Roanoke Veterans Administration Hospital Building 6, Salem, Virginia, USA — Photo by unknown HABS photographer (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/nation/trumps-medicaid-cuts-stripped-many-legal-immigrants-of-benefits-heres-how-one-family-is-navigating-changes",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Trump's Medicaid cuts stripped many legal immigrants of benefits. Here's how one family is navigating changes",
@@ -289,7 +306,10 @@
         "In a small apartment in Queens, the Rodriguez family is currently 'navigating' the changes by deciding which of their children is the most 'sturdy' and can skip lunch. \"The government told us we were legal, which was great until it meant we were legally allowed to starve,\" said Maria Rodriguez, while eyeing a particularly nutritious-looking houseplant. \"I'm currently looking for a healthcare plan that covers 'Hope' and 'Deep Breathing.' It’s a very competitive market right now.\"",
         "Cable news pundits are hailing the move as a 'bold fiscal pivot' that finally addresses the national debt by targeting the people least likely to have a lobbyist in D.C. One commentator on a morning show suggested that legal immigrants should be grateful for the opportunity to 're-enact the pioneer experience' without the hassle of a covered wagon. Another noted that the lack of food would surely help with the nation's burgeoning obesity crisis, proving that the administration truly cares about public health.",
         "As the 2034 deadline approaches, the administration remains confident that the 1.4 million affected individuals will find creative ways to survive, such as bartering stories for bread or learning to live on the sheer warmth of the American flag. The tax savings generated by this move will be immediately reinvested into a new fleet of golden staplers for the Department of Redundancy. After all, in the new America, the only thing that should be 'universal' is the struggle."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Roanoke_VA_Hospital_HABS_VA1.jpg"
     },
     {
       "id": "tn-7",
@@ -300,10 +320,10 @@
       "date": "DEC 17, 2026",
       "byline": "Hunter Gatherer, Senior Confusion Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-01T142500Z_663978303_RC22ZOA75VUZ_RTRMADP_3_USA-CONGRESS-DEMOCRATS-1024x679.jpg",
+      "image": "./images/photos/anchorage-alaska-and-sleeping-lady-cfb3dd97c300.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Zaereth ( talk ) 01:59, 9 January 2009 (UTC)1/8/2009 · Public Domain (Wikimedia Commons)",
+      "imageCaption": "This is a photo of mid-town Anchorage Alaska, taken from Flat-top Mountain during 0 o F weather. Beyond the Chester Creek area, on the right hand side,… — Photo by Zaereth ( talk ) 01:59, 9 January 2009 (UTC)1/8/2009 (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/alaska-officials-close-investigation-into-u-s-senate-race-find-no-criminal-laws-broken",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Alaska officials close investigation into U.S. Senate race, find no criminal laws broken",
@@ -324,7 +344,10 @@
         "\"I just thought the Senator had lost some weight and moved into a trailer park,\" said local salmon enthusiast Gary Plink of Fairbanks. \"I saw the name, I checked the box, and I went back to my truck. If I have to start reading middle initials or looking at actual policy platforms, I’m probably just going to stop voting altogether. It’s too much pressure on a person who just wants to buy bait and get home before the sun goes down.\"",
         "The cable news networks have already begun salivating over the precedent, with pundits suggesting that the 2028 presidential race could feature up to twelve different men named 'Patriot McFreedom.' The ruling confirms that as long as you aren't literally stealing a social security number, you can legally pretend to be anyone the public is too lazy to verify. It is a triumphant day for the 'Identity Theft' wing of the political establishment, which has long sought to replace substance with facial recognition errors.",
         "Ultimately, the Alaska Department of Law reminded citizens that the burden of competence rests entirely on the shoulders of people who still believe their vote matters. The investigation’s closure ensures that the next election will likely feature several candidates named 'Incumbent,' 'None Of The Above,' and 'Check This Box For Free Pizza.' Alaska has once again proven that the Last Frontier is also the final resting place for the concept of an informed electorate, and honestly, the scenery is much better this way."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Anchorage_Alaska_and_Sleeping_Lady.JPG"
     },
     {
       "id": "tn-8",
@@ -335,10 +358,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Stone, Monumental Overreach Reporter",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-11-26T232843Z_703499601_RC28VOAUB3U5_RTRMADP_3_USA-STORM-1024x683.jpg",
+      "image": "./images/photos/aerial-view-of-lincoln-memorial-east-a509acc7776b.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Aerial_view_of_Lincoln_Memorial_-_east_side.jpg :… · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Aerial view of the Lincoln Memorial in Washington, D.C. — Photo by Aerial_view_of_Lincoln_Memorial_-_east_side.jpg :… (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/federal-panel-moves-to-exempt-trumps-plan-for-lincoln-memorial-promenade-from-its-authority",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Federal panel moves to exempt Trump's plan for Lincoln Memorial promenade from its authority",
@@ -359,7 +382,10 @@
         "Local resident Brenda Flatley expressed her confusion while trying to navigate the already-fenced-off construction zone. \"I used to come here to think about the Gettysburg Address, but now I mostly just think about how much this marble is going to reflect the sun into my retinas. It’s nice that they’re making it easier to get to the water, I guess, but I didn't realize the Lincoln Memorial was lacking in 'curb appeal.' I thought the giant sitting man was the main draw, not the floor.\"",
         "The news has sent shockwaves through the architecture community, mostly because they are all being replaced by guys who specialize in building casino entrances. The waiver sets a precedent that the National Mall is essentially a blank canvas for whoever can shout the loudest about 'grandeur' while wearing a suit that costs more than a mid-sized sedan. Critics are calling it the 'End of Planning,' while supporters are calling it 'The Beginning of Much Better Instagram Backdrops.'",
         "As the federal panel prepares to dissolve into a purely ceremonial group that picks the color of the napkins at the ribbon-cutting ceremony, the promenade project stands as a testament to the power of simply asking for things until people get tired. The Lincoln Memorial will soon be connected to the Potomac by a path of least resistance, proving once and for all that in Washington, the only thing more durable than marble is the desire to stop doing one's job for the sake of a photo op."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Lincoln_Memorial_-_east_side_EDIT.jpeg"
     },
     {
       "id": "tn-9",
@@ -370,10 +396,10 @@
       "date": "DEC 17, 2026",
       "byline": "Silicon Sally, High-Tech Treason Analyst",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-17T140506Z_674573059_RC2P9PA7ZLTJ_RTRMADP_3_NVIDIA-CEO-LUTNICK-1024x575.jpg",
+      "image": "./images/photos/12-07-13-washington-by-ralfr-50-be35340d20fb.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS NewsHour",
-      "imageCaption": "(Photo: PBS NewsHour)",
+      "imageSource": "Photo: Ralf Roletschek ( talk ) - Infos über Fahrräder a… · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Washington D.C. — Photo by Ralf Roletschek ( talk ) - Infos über Fahrräder a… (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS NewsHour",
       "sourceUrl": "https://www.pbs.org/newshour/politics/watch-live-lutnick-faces-senate-questioning-on-oversight-of-nvidia-chip-exports-to-china",
       "newsPeg": "PBS NewsHour (DEC 17, 2026): Lutnick faces Senate questioning on oversight of Nvidia chip exports to China",
@@ -394,7 +420,10 @@
         "\"I just want to know if my stock options are going to survive this,\" said tech investor Marcus Greed from a coffee shop in Palo Alto. \"One day Nvidia is the king of the world, and the next day the Commerce Secretary is treating their supply chain like a crime scene on CSI: Beijing. If we start arresting everyone who sells a chip to someone they shouldn't, there won't be anyone left in Silicon Valley to buy overpriced avocado toast.\"",
         "The hearing also served as a stern warning to other tech giants that the government is watching their exports more closely than a hawk watching a particularly slow mouse. Lutnick’s performance suggests that the Commerce Department has finally realized that the best way to win a tech war is to simply indict the competition's entire customer base. It’s a strategy that is as efficient as it is terrifying for anyone who currently owns a smartphone made outside of a three-block radius in Virginia.",
         "As the Senate adjourned to go look up what 'high-performance computing' means on Wikipedia, the message to the world was clear: America will defend its intellectual property with the full force of its bureaucracy. Alice Huang may be the first name on the list, but if Lutnick has his way, the DOJ will soon have an indictment for every transistor currently crossing the Pacific. The chips may be artificial, but the prison sentences are going to be very, very real."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-50.jpg"
     },
     {
       "id": "po-1",
@@ -405,10 +434,10 @@
       "date": "DEC 17, 2026",
       "byline": "Algernon Byte-Burner, Senior Intellectual Property Devaluation Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/8c896b79ac27be5f4b21850d59fedbc37f295094/232_0_2501_2000/master/2501.jpg?width=700&quality=85&auto=format&fit=max&s=12e556e925d99594ce686b067d9ebe26",
+      "image": "./images/photos/2010-newspaper-press-bulawayo-zimbab-20d596f6b2ab.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Karl Mondon/AFP/Getty Images · The Guardian Opinion",
-      "imageCaption": "(Photo: Karl Mondon/AFP/Getty Images · The Guardian Opinion)",
+      "imageSource": "Photo: David Brewer from Brookmans Park, England · CC BY-SA 2.0 (Wikimedia Commons)",
+      "imageCaption": "Visit to The Chronicle & The Sunday News office in Bulawayo, Zimbabwe. — Photo by David Brewer from Brookmans Park, England (CC BY-SA 2.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/17/wikimedia-ai-copyright",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): The law needs to protect both AI innovation and human knowledge | Stephen LaPorte",
@@ -429,7 +458,10 @@
         "\"I spent twelve years meticulously documenting the breeding habits of the North American Wood Duck on Wikipedia,\" said local resident and actual human Dave Henderson, staring blankly at a screen. \"Now a chatbot just synthesized my life's work into a three-sentence haiku about ducks for a middle-schooler's homework. It’s nice to know that Stephen LaPorte is looking out for the 'middle ground' between me having a purpose and me being a data-point for a billionaire’s hobby.\"",
         "The tech-punditry on cable news has hailed this as a 'mature' shift in the discourse, moving away from the toxic 'human-centric' biases that have plagued our legal system since the Magna Carta. Media anchors are already practicing their new roles as AI-generated script readers, noting that a 'collaborative framework' is much easier to manage when one party doesn't have a pulse and the other party has completely given up on resisting the inevitable digital heat death of the soul.",
         "Ultimately, the Wikimedia Foundation's stance serves as a chilling reminder that in the battle between the human mind and the machine, the smartest move is to simply redefine 'winning' as 'losing with a smile.' By protecting both innovation and knowledge, we ensure that while the knowledge remains free for everyone, the innovation remains incredibly profitable for three guys in Menlo Park. It is the perfect American compromise: everyone gets a participation trophy, but only the server farms get the cash."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:2010_newspaper_press_Bulawayo_Zimbabwe_6423798769.jpg"
     },
     {
       "id": "po-2",
@@ -440,10 +472,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip 'Patriot' McHardy, Chief Intelligence Auditor",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/794f6de2848892e9a2faaf3f4a23eb5459e9cb37/353_0_4164_3333/master/4164.jpg?width=700&quality=85&auto=format&fit=max&s=45cb981be0c649d8dafac6a00ed60470",
+      "image": "./images/photos/slnsw-13039-a-printing-press-copy-fr-b4c746aed4cc.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Graeme Sloan/EPA · The Guardian Opinion",
-      "imageCaption": "(Photo: Graeme Sloan/EPA · The Guardian Opinion)",
+      "imageSource": "Photo: Sam Hood · Public Domain (Wikimedia Commons)",
+      "imageCaption": "A printing press (copy from French newspaper, for Mr Saurdin) — Photo by Sam Hood (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/global-development/2026/dec/17/genius-donald-trump-analysis-words-racist-sexism-women",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): The genius gap: how Donald Trump rewrites who counts as brilliant | Luba Kassova",
@@ -464,7 +496,10 @@
         "\"I used to think my daughter was smart because she won the National Science Fair,\" said local voter Gary Miller of Akron, Ohio. \"But she doesn't even have a leather jacket or a semiconductor monopoly. According to the new standards, she's basically a simpleton. I’m waiting for the President to tell me if she’s a genius or not before I pay for her college tuition. If her stock isn't up, she's clearly just a low-energy student.\"",
         "Cable news pundits have spent the morning debating whether 'Genius' is now a protected legal class or merely a title bestowed upon anyone who can explain what a GPU is using only hand gestures. Supporters argue that Trump’s 'instinctive' assessment of brilliance is more accurate than any standardized test, mainly because standardized tests are 'woke' and don't involve enough gold leaf. Meanwhile, Nvidia's legal team has reportedly added 'Being a Recognized Super-Genius' to their defense strategy against federal regulators.",
         "As the Nvidia scandal continues to smolder, the nation remains comforted by the knowledge that our leaders can spot a 'great brain' from three miles away, provided that brain is attached to a multi-billion dollar balance sheet. The genius gap isn't just about sexism or racism; it's about the beautiful, patriotic realization that brilliance is something you buy, not something you learn. If you aren't being called a genius by the President, you probably just aren't rich enough to be smart."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:SLNSW_13039_A_printing_press_copy_from_French_newspaper_for_Mr_Saurdin.jpg"
     },
     {
       "id": "po-3",
@@ -475,10 +510,10 @@
       "date": "DEC 17, 2026",
       "byline": "Biff 'The Racket' Henderson, Collegiate Purity Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/5cc8b3c4d27d4c22335718ab8847dfb2a4e0723b/0_0_5000_4000/master/5000.jpg?width=700&quality=85&auto=format&fit=max&s=788cfb3f38b1c946ecf3ccdbc7cd0e62",
+      "image": "./images/photos/taube-family-tennis-stadium-courts-1-8e07c69e4962.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Tyler Schank/NCAA Photos/Getty Images · The Guardian Opinion",
-      "imageCaption": "(Photo: Tyler Schank/NCAA Photos/Getty Images · The Guardian Opinion)",
+      "imageSource": "Photo: BrokenSphere · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Taube Family Tennis Stadium in the Taube Tennis Center on the Stanford University campus. — Photo by BrokenSphere (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/sport/2026/dec/17/college-sports-international-athletes-roster-cap-tennis",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): My son’s tennis recruitment showed me why US college sports need a cap on international players | Tim Joyce",
@@ -499,7 +534,10 @@
         "\"My Trevor has been playing since he was four, and to see him get beaten 6-0, 6-0 by a guy with an accent was a hate crime,\" said local parent and activist Linda Smarts from Newport. \"Congress is finally recognizing that 'International Recruitment' is just a fancy word for 'Cheating by being better.' I didn't spend a decade driving a Suburban to tournaments just to see my son lose to a kid who doesn't even know what a Lacoste sponsorship means.\"",
         "Sports networks have pivoted to branding this as a 'Return to Fundamentals,' where 'fundamentals' is a code word for 'less speed and more unforced errors.' Commentators are praising the move as a way to 'reconnect' college sports with the local community, specifically the community of people who believe that globalization is fine for cheap iPhones but unacceptable for the intramural tennis ladder at the University of Georgia.",
         "As the bill moves to the Senate, American tennis recruits can breathe a sigh of relief knowing that the government has successfully legislated away their competition. No longer will they have to worry about the 'Genius Gap' of foreign talent; they can go back to what they do best: losing in the first round of the US Open qualifiers to a guy from Spain, but doing it with the pride of knowing they were the highest-rated recruit in their gated community."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Taube_Family_Tennis_Stadium_courts_1.JPG"
     },
     {
       "id": "po-4",
@@ -510,10 +548,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Monahan, Senior Vice President of Automated Empathy",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/4659dc6cdb730edca58a7efb697bae2e27a62d3c/385_0_3018_2415/master/3018.jpg?width=700&quality=85&auto=format&fit=max&s=5ca7b274872b4f4584f98f393edb7700",
+      "image": "./images/photos/silicon-valley-c6276ef7bd93.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Mark Schiefelbein/AP · The Guardian Opinion",
-      "imageCaption": "(Photo: Mark Schiefelbein/AP · The Guardian Opinion)",
+      "imageSource": "Photo: Wikimedia Commons Contributor · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Silicon Valley — Photo by Wikimedia Commons Contributor (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/17/jensen-huang-syndrome-ai-nvidia",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): Stuck in a call centre doom loop? Gaslit by an AI chatbot? I blame Jensen Huang syndrome | Stefan Stern",
@@ -534,7 +572,10 @@
         "Local resident Brenda Miller of Des Moines reported that she spent four hours trying to report a gas leak to an AI bot that insisted on reciting slam poetry about energy efficiency. 'It told me that my fear of explosions was just a hallucination in my training data,' Miller said, while packing her bags. 'I tried to explain I was a human, but the bot asked if I could identify all the crosswalks in a series of grainy photos first.'",
         "Cable news networks have hailed the transition as a 'miracle of productivity,' with pundits noting that removing the human element from business significantly reduces the risk of embarrassing workplace lawsuits or employees asking for 'bathroom breaks.' If there is no one left to hear the complaints, the complaints technically do not exist, creating a utopia of 100% customer satisfaction ratings by default in the new Omniverse.",
         "As the doom loop tightens, Nvidia shares have reached an all-time high, fueled by the collective electricity generated by the frantic typing of millions of frustrated users. Huang remains unbothered, reportedly working on a new AI model that can automatically apologize for the heat death of the universe. In the end, we are all just nodes in Jensen's jacket, waiting for a firmware update that will never come."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Silicon_Valley.jpg"
     },
     {
       "id": "po-5",
@@ -545,10 +586,10 @@
       "date": "DEC 17, 2026",
       "byline": "Buck Patriot, Chief Correspondent for Magnificence",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/7ab003301a7b2f233c798869786249714b502422/260_0_2600_2080/master/2600.jpg?width=700&quality=85&auto=format&fit=max&s=73b6647e83dbce9882f42b35811946e0",
+      "image": "./images/photos/khalil-raad-shul-newspaper-undergrou-317daa2eaa95.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Yves Herman/Reuters · The Guardian Opinion",
-      "imageCaption": "(Photo: Yves Herman/Reuters · The Guardian Opinion)",
+      "imageSource": "Photo: Khalil Raad · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Khalil Raad, Shul newspaper underground printing press, Bersheeba 1916. Raad Photographic Collection, Institute for Palestine Studies, Beirut — Photo by Khalil Raad (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/16/the-guardian-view-on-trumps-g20-a-pseudo-event-instead-of-the-solutions-we-need",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): The Guardian view on Trump’s G20: a pseudo-event instead of the solutions we need | Editorial",
@@ -569,7 +610,10 @@
         "Average American citizen Doug Henderson of Topeka watched the coverage while eating a microwaved burrito. 'I don't know if they fixed the global economy, but the President looked very tall on my TV,' Henderson remarked. 'He said he made a deal with the moon to lower gas prices. I don't think the moon has gas, but I like his confidence. It’s better than those other guys who use big words like 'multilateralism.''",
         "Mainstream media outlets struggled to cover the event, as the President banned all questions that didn't start with 'How do you stay so young?' Cable news anchors spent fourteen hours debating whether the President’s decision to wear a tuxedo to a breakfast meeting was a sign of a new 'Formalist Doctrine' or just a very successful laundry day at the White House. Regardless, the ratings were huge.",
         "As the motorcades departed, the only thing left on the table was a series of signed napkins that the administration claims are binding international treaties. Whether these 'deals' actually exist is irrelevant in the new era of diplomatic theater. The G20 didn't solve the world's problems, but it did provide enough content for a three-part documentary series on a major streaming platform. And in 2026, isn't that what leadership is really about?"
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Khalil_Raad,_Shul_newspaper_underground_printing_press,_Bersheeba_1916.jpg"
     },
     {
       "id": "po-6",
@@ -580,10 +624,10 @@
       "date": "DEC 17, 2026",
       "byline": "Lance 'The Hammer' Sterling, Defense & Fireworks Analyst",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/5690290e97b514a9abfc4a54b5df699f9c1342c3/280_0_4951_3961/master/4951.jpg?width=700&quality=85&auto=format&fit=max&s=c6fff76b813406500b50e89799a5a43c",
+      "image": "./images/photos/cylindrical-stereotype-for-rotary-pr-8e8bb6f449df.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Oli Scarff/AFP/Getty Images · The Guardian Opinion",
-      "imageCaption": "(Photo: Oli Scarff/AFP/Getty Images · The Guardian Opinion)",
+      "imageSource": "Photo: Printhusiast · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "cylindrical stereotype for Rotary printing press. see File:stereotyping plaque.jpg — Photo by Printhusiast (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Opinion",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/16/trump-foreign-policy-wars",
       "newsPeg": "The Guardian Opinion (DEC 17, 2026): Trump is worse than just a war hawk. He is a ‘phantom dove’ | Stephen Wertheim",
@@ -604,7 +648,10 @@
         "On the streets of Pittsburgh, veteran Frank Miller expressed cautious optimism. 'I heard the President said we’re leaving the Middle East by Tuesday, but he also just bought three new aircraft carriers named 'The Persuader.' I think it’s like when my wife says she’s leaving the grocery store—it means I have at least forty-five more minutes to look at the power tools. It’s a very relatable way to run a superpower.'",
         "Democratic lawmakers in Congress have found themselves in a 'support-trap,' accidentally voting for record defense spending because they thought the 'Phantom Dove' meant the missiles were being converted into bird sanctuaries. Cable news experts are currently using 3D holograms to explain the difference between a 'tactical retreat' and a 'sarcastic deployment,' while the President tweets about how 'Peace is coming, but it’s going to be very violent.'",
         "The strategy of using withdrawal threats to keep wars going has been hailed as the most significant innovation in human conflict since the invention of the pointy stick. By never committing to a side, a goal, or a map, the U.S. has achieved a state of 'Infinite Presence.' We are everywhere, we are nowhere, and most importantly, we are definitely not paying for the parking. The Phantom Dove has landed, and he’s carrying a very large stick."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Cylindrical_stereotype_for_Rotary_printing_press.jpg"
     },
     {
       "id": "ec-1",
@@ -615,10 +662,10 @@
       "date": "DEC 17, 2026",
       "byline": "Buck Stallion, Senior Semiconductor Scandal Correspondent",
       "readTime": "4 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-11-19T201412Z_1460203467_RC20GOAK3KKO_RTRMADP_3_IHG-NEW-YORK-HOTEL-LAWSUIT-1024x683.jpg",
+      "image": "./images/photos/4-06-gas-prices-lewiston-maine-cumbe-7c5e99d5013b.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Micov · CC BY 3.0 (Wikimedia Commons)",
+      "imageCaption": "$4.06 Gas Prices, Lewiston, Maine, Cumberland Farms. — Photo by Micov (CC BY 3.0, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/politics/ap-report-new-york-attorney-general-is-investigating-nvidia",
       "newsPeg": "PBS Economy (DEC 17, 2026): New York attorney general is investigating Nvidia",
@@ -639,7 +686,10 @@
         "Local investor Gary 'The Gut' Garibaldi of Queens expressed his frustration while staring at his phone outside a closed bodega. \"I don't care if they're a monopoly or a secret cabal of lizard people,\" Garibaldi shouted over a passing siren. \"I just want to know if this investigation means I have to sell my shares before the government decides that making chips is a hate crime against the slow.\"",
         "The Wall Street Journal, having sparked the fire, is now warming its hands over the blaze with daily updates on which specific server racks are being fitted with ankle monitors. Rival news outlets are pivoting to deep dives into the 'dark side' of graphics processing, interviewing disgruntled gamers who are still upset they can't find a 4090 for the price of a used 1998 Honda Civic.",
         "As the subpoenas fly, Nvidia executives remain remarkably calm, likely because they have already simulated the next forty years of litigation on a private server farm. The company issued a brief statement clarifying that while they respect the legal process, they are currently too busy inventing the future to figure out which drawer the Attorney General’s dignity is kept in."
-      ]
+      ],
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:$4.06_Gas_Prices,_Lewiston,_Maine,_Cumberland_Farms.JPG"
     },
     {
       "id": "ec-2",
@@ -650,10 +700,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chad Freedom, Chief Optimism Officer",
       "readTime": "4 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-10-28T100313Z_1418076383_RC28ZNAB2FFZ_RTRMADP_3_USA-DATA-CENTERS-UNIONS-1024x683.jpg",
+      "image": "./images/photos/high-fuel-prices-at-miami-internatio-d9241d68a7a1.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Daniel Christensen · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "The gas and diesel prices of the Chevron filling station outside of MIA on April 16, 2011. Diesel is five dollars a gallon ($4.99 9/10). — Photo by Daniel Christensen (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/economy/ap-report-trump-administration-says-ai-is-changing-jobs-so-far-not-eliminating-them-in-a-new-tracker",
       "newsPeg": "PBS Economy (DEC 17, 2026): Trump administration says AI is changing jobs so far, not eliminating them, in a new tracker",
@@ -674,7 +724,10 @@
         "In Des Moines, former assembly line worker Mike Henderson stared blankly at the tracker on his phone. \"The website says my role as a welder has been 'refactored into a creative-adjacent space,'\" Henderson said, gesturing to his toolbox. \"I think that means I'm allowed to paint murals on the side of the factory that just replaced me with a robotic arm named 'Optimus-Prime-Savings.'\"",
         "Cable news pundits have hailed the tracker as a masterpiece of psychological warfare, with some suggesting it should be mandatory viewing for anyone currently standing in a bread line. The administration plans to expand the tool to include a 'Wealth Projection' feature that calculates how much money you would be making if you were actually the CEO of the AI company.",
         "Ultimately, the message is clear: if you feel like the economy is leaving you behind, it’s only because you aren't running fast enough to keep up with the software updates. The Trump administration remains committed to ensuring that every American has the opportunity to be replaced by a machine that is significantly more patriotic than they are."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:High_fuel_prices_at_Miami_International_Airport_Chevron_station,_April_16,_2011.jpg"
     },
     {
       "id": "ec-3",
@@ -685,10 +738,10 @@
       "date": "DEC 17, 2026",
       "byline": "Penny Wise, Education & Litigation Specialist",
       "readTime": "4 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/GettyImages-2213004230-1024x683.jpg",
+      "image": "./images/photos/google-headquarters-390a67f7eafb.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Steven Arnold · CC BY 3.0 (Wikimedia Commons)",
+      "imageCaption": "A photo of Google corporate headquarters, taken from across the street looking West. This is the original HQ; Google offices now take up several square… — Photo by Steven Arnold (CC BY 3.0, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/education/google-says-it-will-allow-schools-using-its-search-tool-to-opt-out-of-ai-in-an-ftc-settlement",
       "newsPeg": "PBS Economy (DEC 17, 2026): Google says it will allow schools using its search tool to opt out of AI in an FTC settlement",
@@ -709,7 +762,10 @@
         "At a local elementary school in Phoenix, Principal Diane Miller expressed cautious relief. \"We’re excited to toggle the 'AI-Off' switch,\" Miller said, looking at a classroom full of iPads currently trying to convince students that the War of 1812 was a branding exercise. \"Maybe now we can get back to the basics, like teaching kids how to write by hand before the machines decide fingers are obsolete.\"",
         "The FTC has hailed the settlement as a victory for consumer choice, ignoring the fact that the 'Opt-Out' menu is buried behind fourteen sub-folders and a CAPTCHA that requires you to identify every streetlight in a dystopian future. Meanwhile, Google’s competitors are already preparing 'Privacy-First' AI tools that promise to only record the data that is 'strictly necessary' for your child’s spiritual development.",
         "In the end, Google remains the benevolent gatekeeper of knowledge, kindly offering to stop peering through the window as long as you keep the front door wide open. The company reminds all users that while AI is now optional in schools, the internet itself remains a mandatory, non-negotiable part of your child’s central nervous system."
-      ]
+      ],
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Google-headquarters.jpg"
     },
     {
       "id": "ec-4",
@@ -720,10 +776,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip 'Silicon' Sterling, National Security & Micro-Aggression Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T233315Z_1451594026_RC2N8PA84E5B_RTRMADP_3_G20-SUMMIT-1024x683.jpg",
+      "image": "./images/photos/gas-prices-at-pump-d4823556a959.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Ck1media · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "an image of the front of a gas or gasoline pump at a filling station showing the gallons and price for the sale — Photo by Ck1media (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/world/chinas-xi-jinping-says-trump-told-him-the-u-s-could-export-more-computing-chips-to-china",
       "newsPeg": "PBS Economy (DEC 17, 2026): China's Xi Jinping says Trump told him the U.S. could export more computing chips to China",
@@ -744,7 +800,10 @@
         "In a local sports bar in Cleveland, patrons were less than convinced by the 'trickle-down sovereignty' argument. \"I don't know much about microprocessors,\" said local plumber Gary Vicks, \"but I do know that last time I gave my neighbor my lawnmower, he used it to cut my prize-winning roses because he said they were 'encroaching on his sovereign territory.' I feel like giving Xi a supercomputer might be slightly more dangerous than a John Deere.\"",
         "Cable news networks have already begun the pivot, with pundits on one side claiming the chips are actually Trojan horses filled with patriotic malware, while the other side argues that Xi Jinping is basically just a misunderstood venture capitalist. The graphics teams at CNN have already prepared a 3D animation of a silicon chip wearing a MAGA hat, while Fox News explores how these chips will actually stop illegal immigration by confusing the GPS.",
         "Ultimately, the administration maintains that the export of proprietary technology is the only way to prove America is still the greatest producer of things other people use to beat us. As the deal nears completion, Nvidia stock has reached a price point where it is legally recognized as its own sovereign nation. The future is bright, mostly because of the high-intensity blue light emanating from the massive Chinese data centers we just built."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Gas_prices_at_pump.JPG"
     },
     {
       "id": "ec-5",
@@ -755,10 +814,10 @@
       "date": "DEC 17, 2026",
       "byline": "Penny Dreadful, Wealth Disparity & Virtue Signaling Editor",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/AP26349692733667-1024x733.jpg",
+      "image": "./images/photos/food-bank-volunteers-150312-n-nb544--9d1d0e8231c2.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Petty Officer 3rd Class Kyle Carlstrom · Public Domain (Wikimedia Commons)",
+      "imageCaption": "SAN DIEGO (March 12, 2015) - Chief Machinist's Mate Matthew Stenson (left), Machinist's Mate 2nd Class Daniel Garcia (center), and Yeoman 1st Class… — Photo by Petty Officer 3rd Class Kyle Carlstrom (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/nation/philanthropist-mackenzie-scott-donates-1-billion-to-feeding-america-her-largest-publicly-disclosed-gift",
       "newsPeg": "PBS Economy (DEC 17, 2026): Philanthropist MacKenzie Scott donates $1 billion to Feeding America, her largest publicly disclosed gift",
@@ -779,7 +838,10 @@
         "On the streets of Des Moines, the news was met with a mix of awe and practical skepticism. \"A billion dollars for food?\" asked local resident Martha Higgins. \"That’s a lot of macaroni. I just hope they don’t spend it all on organic quinoa. You can’t eat a billion dollars, but you can certainly try to figure out why one woman has it while my local school is using textbooks from the 1970s that still list Pluto as a planet.\"",
         "Financial pundits on CNBC have criticized the move, suggesting that Scott should have instead invested the billion into a crypto-currency startup that turns hunger into a tradable NFT. They argued that simply 'giving money' to 'feed people' lacks the innovative scalability required to truly fix the economy. Meanwhile, Jeff Bezos was unavailable for comment, as he was reportedly busy measuring his new yacht to see if it could fit inside a larger, slightly more expensive yacht.",
         "As Feeding America prepares to distribute the funds, the organization has reminded the public that while $1 billion is a lot, it is still significantly less than the amount of money Americans spend annually on apps that tell them they are too fat. The war on hunger continues, now with a slightly more expensive set of binoculars. If this keeps up, Scott might accidentally solve a social problem before the sun burns out."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Food_bank_volunteers_150312-N-NB544-032.jpg"
     },
     {
       "id": "ec-6",
@@ -790,10 +852,10 @@
       "date": "DEC 17, 2026",
       "byline": "Lance 'The Bull' Margin, Economic Delusionist",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2025/11/2025-11-05T212141Z_540871435_RC2JQHAJ4XU3_RTRMADP_3_USA-TRUMP-TARIFFS-IMPORTS-1024x683.jpg",
+      "image": "./images/photos/cross-road-pantry-cross-road-package-3f85796938a4.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS Economy",
-      "imageCaption": "(Photo: PBS Economy)",
+      "imageSource": "Photo: Michael Rivera · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "Cross Road Pantry, Cross Road Package, Fule Stop gas station, Lakeland, Lanier County, Georgia. This has a Lakeland mailing address but is located… — Photo by Michael Rivera (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/economy/wholesale-prices-dropped-0-1-last-month-on-plunging-energy-prices-but-inflation-remains-high",
       "newsPeg": "PBS Economy (DEC 17, 2026): Wholesale prices dropped 0.1% last month on plunging energy prices, but inflation remains high",
@@ -814,7 +876,10 @@
         "In a Phoenix suburb, resident Dave Miller expressed his unbridled joy. \"My power bill went from $400 to $399.60,\" Miller said, while clutching a stack of past-due notices. \"I’m thinking about taking that forty cents and reinvesting it into a high-yield savings account so that by the time I’m 112, I can afford a medium-sized coffee at Starbucks. The recovery is real, and it’s spectacular in its invisibility.\"",
         "Mainstream media outlets have spent the morning debating whether this 0.1% drop is a sign of a 'Soft Landing' or a 'Cushioned Impact with a Concrete Wall.' One panelist on MSNBC suggested that the drop in energy prices is actually a result of Americans being too poor to turn their lights on, which is a brilliant new green energy initiative that the administration should take full credit for immediately.",
         "As the markets reacted with their usual sobriety—by jumping 400 points and then immediately crashing 500—investors remain hopeful. After all, if wholesale prices keep dropping at this rate, by the year 3042, things will cost exactly what they did in 2019. Until then, we recommend that all citizens maintain a steady diet of 0.1% cheaper air and high-quality government press releases."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Cross_Road_Pantry,_Cross_Road_Package,_Fuel_Stop_gas_station,_Lanier_County.jpg"
     },
     {
       "id": "wn-1",
@@ -825,10 +890,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Dopamine, Digital Serfdom Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2024/12/2024-12-17T115018Z_143668702_RC2YQBADAVNJ_RTRMADP_3_EU-TIKTOK-1024x683.jpg",
+      "image": "./images/photos/berleymont-headquarters-european-com-d1b59537454e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Dr Murali Mohan Gurram · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Náměstí Place Schuman v Bruselu, vpravo budova evropské komise Berlaymont — Photo by Dr Murali Mohan Gurram (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/eu-fines-tiktok-2-billion-as-regulators-target-features-that-keep-users-scrolling",
       "newsPeg": "PBS World (DEC 17, 2026): EU fines TikTok $2 billion as regulators target features that keep users scrolling",
@@ -849,7 +914,10 @@
         "Back in Des Moines, local father of four Gary Stumbles expressed confusion at the regulatory crackdown while manually refreshing his feed for the 90th time this hour. \"I don't see what the big deal is,\" Gary said, his eyes vibrating slightly in their sockets. \"If I want to lose my entire Saturday watching a guy in Uzbekistan power-wash a rug, that's my God-given American right. If the Europeans want to sit in a cafe and talk about philosophy, fine, but don't take away my digital pacifier.\"",
         "CNN’s tech panel spent the morning debating whether the fine was enough, with one analyst suggesting that TikTok should be forced to play a video of a German tax auditor explaining VAT exemptions every third swipe to act as a 'natural deterrent.' Meanwhile, TikTok executives are reportedly checking their couch cushions for the $2 billion, which represents approximately forty-five minutes of ad revenue generated by people accidentally clicking on 'Shop Now' while trying to skip a video.",
         "As the EU prepares to enforce 'meaningful pauses' between videos, many fear the continent is headed for a social catastrophe where people are forced to make eye contact on public transit. For now, the 189 million affected users remain blissfully unaware of the fine, as they are currently transfixed by a video of a golden retriever wearing sunglasses while sitting on a Roomba. The march of progress continues, one fifteen-second clip at a time."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:BERLEYMONT-HEADQUARTERS_EUROPEAN_COMMISSION-BRUSSELS-Dr._Murali_Mohan_Gurram_(10).jpg"
     },
     {
       "id": "wn-2",
@@ -860,10 +928,10 @@
       "date": "DEC 17, 2026",
       "byline": "Buck Scuttlebutt, Corruption & Nepotism Desk",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T025846Z_1665887326_RC2Q0PA8J2DV_RTRMADP_3_PHILIPPINES-POLITICS-1024x683.jpg",
+      "image": "./images/photos/bong-go-bato-dela-rosa-and-phillip-s-e1c2403e58ee.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Avito Dalan for the Philippine News Agency · Public Domain (Wikimedia Commons)",
+      "imageCaption": "MORE ASPIRANTS. Senators Ronald Dela Rosa (from left), Christopher Lawrence Go and actor Phillip Salvador file their certificates of candidacy (COCs)… — Photo by Avito Dalan for the Philippine News Agency (Public Domain, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/philippine-senators-remove-vice-president-sara-duterte-from-office-over-unexplained-wealth",
       "newsPeg": "PBS World (DEC 17, 2026): Philippine senators remove Vice President Sara Duterte from office over unexplained wealth",
@@ -884,7 +952,10 @@
         "Over in Phoenix, Arizona, local voter Brenda Millpond was unimpressed by the international drama. \"Wait, they can actually fire a Vice President for having too much money?\" Brenda asked while filling out a lottery ticket. \"If we did that in the U.S., our entire government would be run by a guy named Steve who works at the car wash. I like the idea of unexplained wealth. My dream is to have wealth so unexplained that even the FBI gives up trying to figure it out.\"",
         "The removal has sent shockwaves through the region, with other world leaders quickly double-checking the locks on their offshore accounts and making sure their 'donations' are properly labeled as 'freedom gifts.' Critics of the Senate move argue that removing a Duterte for corruption is like arresting a shark for eating a seal—it’s just what they do, and everyone was well aware of the job description when they voted for her in 2022.",
         "As Sara Duterte packs her bags, she remains defiant, hinting that she may return to politics once she finds a way to explain that her wealth was actually a very generous gift from a time-traveling ancestor. For now, President Marcos Jr. stands alone, presumably looking for a new running mate whose wealth is properly documented in a series of extremely confusing spreadsheets. The Philippine political circus continues, now with one less high-wire act and significantly more empty vaults."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Bong_Go,_Bato_dela_Rosa_and_Phillip_Salvador_file_their_certificates_of_candidacy_(COCs).jpg"
     },
     {
       "id": "wn-3",
@@ -895,10 +966,10 @@
       "date": "DEC 17, 2026",
       "byline": "Nigel Posh-Scoff, Class Warfare Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-17T104305Z_751065565_RC2L9PAOQAKC_RTRMADP_3_BRITAIN-POLITICS-BURNHAM-1024x683.jpg",
+      "image": "./images/photos/westminster-palace-58bd6b77408a.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: DaniKauf · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Westminster Palace in London, The Great Westminster Clock; The bell within the clock tower is named 'Big Ben.' — Photo by DaniKauf (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030",
       "newsPeg": "PBS World (DEC 17, 2026): Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030",
@@ -919,7 +990,10 @@
         "In a local pub in South Boston, construction worker Mike 'The Hammer' Kowalski offered a shrug. \"The British had a whole house full of guys named Lord Percy who got the job because their ancestors were good at archery? Honestly, that sounds way better than our system. At least those guys looked cool in the robes. Our guys just wear bad suits and lie about their golf handicaps. I say keep the Lords but make them fight in a cage for our amusement.\"",
         "The BBC’s political editor spent the afternoon mourning the loss of 'tradition,' noting that the House of Lords provided much-needed comedic relief during times of national crisis. Rival news outlets have speculated that the removal of the Lords will result in a 40% decrease in the production of snuff boxes and a total collapse of the high-end velvet industry. Burnham, however, remains undeterred, promising that the new second chamber will be 'modern, efficient, and equally ignored.'",
         "As the 2030 deadline approaches, the Lords are expected to spend their remaining years in office voting against their own extinction, a process that is as futile as it is dignified. The sun may have set on the British Empire long ago, but it is finally setting on the comfortable naps of 800 men in red leather chairs. The UK moves toward a future where being an 'Earl' finally means as much as being a 'Grand Vizier' at a medieval-themed dinner theater."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Westminster_palace.jpg"
     },
     {
       "id": "wn-4",
@@ -930,10 +1004,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip 'Silicon' Shank, Tech-Geopolitical Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/trumpxi-1024x683.jpg",
+      "image": "./images/photos/white-house-press-corp-outside-ee3238cee418.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: RadioFan ( talk ) · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "press setup on the west side of the north lawn of the White House. Live and other reports with the White House in the background are done from this… — Photo by RadioFan ( talk ) (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/show/trump-signals-openness-to-ai-cooperation-with-china-after-dinner-with-xi",
       "newsPeg": "PBS World (DEC 17, 2026): Trump signals openness to AI cooperation with China after dinner with Xi",
@@ -954,7 +1028,10 @@
         "Back in Boise, Idaho, where semiconductor plants have been shuttered for years, residents are thrilled by the news. 'It’s great to see the President thinking about our global reach,' said local resident and part-time delivery driver Gary Spackle. 'I don't know much about micro-processing, but if we’re finally selling them the stuff we can’t use anymore, that sounds like the kind of high-level dealmaking that definitely won't come back to haunt us in five years.'",
         "Cable news pundits immediately spent four hours debating whether the wine served at the dinner was chilled correctly, largely ignoring the potential military ramifications of the trade deal. The nightly news cycle prioritized Trump’s menu choice over the sudden transfer of strategic hardware, ensuring that the voting public remained blissfully distracted by the culinary aesthetics rather than the shift in global hegemony. It was, as always, a perfect display of prioritizing the trivial over the existential.",
         "As the first shipments of high-capacity chips prepare to depart, the administration maintains that the goodwill generated by the dinner is worth more than any proprietary code. In the world of modern statecraft, it seems a handshake at the dessert course is all it takes to redefine a superpower’s priorities. Truly, it has never been a better time to be a rival nation with a large checkbook and an empty server rack."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:White_House_Press_Corp_outside.jpg"
     },
     {
       "id": "wn-5",
@@ -965,10 +1042,10 @@
       "date": "DEC 17, 2026",
       "byline": "Pardon 'The Warden' Pringle, Caribbean Affairs Desk",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T144335Z_2086294201_RC2D8PAR30HI_RTRMADP_3_COLOMBIA-CUBA-1024x682.jpg",
+      "image": "./images/photos/el-capitolio-havana-cuba-eca8efa3cd3a.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Nigel Pacquette · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "The Cuba State Capitol (El Capitolio) in Havana. The photo is taken from a nearby rooftop. — Photo by Nigel Pacquette (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/cuba-to-pardon-more-than-700-people-unclear-if-people-imprisoned-for-political-reasons-included",
       "newsPeg": "PBS World (DEC 17, 2026): Cuba to pardon more than 700 people, unclear if people imprisoned for political reasons included",
@@ -989,7 +1066,10 @@
         "In Miami, the reaction was predictably polarized, with local residents expressing a mix of skepticism and weary optimism. 'My cousin is still waiting to hear if he’s on the list, but we’re assuming he’s staying put,' said one local, who asked to be identified only as an 'eternal pessimist.' 'Usually, these lists are just a way to make sure the people who are actually causing trouble are still the ones being looked after by the state.'",
         "International media outlets have scrambled to cover the story, with most news anchors focusing on the heartwarming angle of 'holiday releases' while glossing over the specifics of the detainees' crimes. The narrative of mercy fits perfectly into the pre-holiday media cycle, which favors feel-good snippets over the tedious reality of judicial transparency. Once the festive decorations are taken down, the spotlight will inevitably fade, leaving the status of the remaining prisoners comfortably buried in the archives.",
         "As the 709 individuals walk out of the gates, the world watches with bated breath to see if anything has actually changed or if it was just a musical chairs game of incarceration. It is the ultimate holiday gift: the appearance of change without the inconvenience of actually addressing the underlying issues. Merry Christmas to all, and to all, a very carefully monitored good night."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:El_Capitolio_Havana_Cuba.jpg"
     },
     {
       "id": "wn-6",
@@ -1000,10 +1080,10 @@
       "date": "DEC 17, 2026",
       "byline": "Barnaby 'Missile' Miff, Diplomacy & Drama Reporter",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-16T132309Z_1098279498_RC209PAR1SDI_RTRMADP_3_UKRAINE-CRISIS-FRANCE-1024x683.jpg",
+      "image": "./images/photos/volodymyr-zelenskyy-emmanuel-macron--310849acdded.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Christophe Licoppe / European Union, 2025 / EC -… · CC BY 4.0 (Wikimedia Commons)",
+      "imageCaption": "Volodymyr Zelenskyy , President of Ukraine, welcomed by Emmanuel Macron , President of the French Republic, to participate in the meeting on peace and… — Photo by Christophe Licoppe / European Union, 2025 / EC -… (CC BY 4.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/macron-rebukes-trump-over-his-ukraine-remarks-as-zelenskyy-seeks-missile-defense-help-in-paris",
       "newsPeg": "PBS World (DEC 17, 2026): Macron rebukes Trump over his Ukraine remarks as Zelenskyy seeks missile defense help in Paris",
@@ -1024,7 +1104,10 @@
         "In Chicago, local observers are mostly just tired of the constant bickering between world leaders. 'I can’t keep track of who likes who anymore,' said local barista Sarah Muffin. 'One day it’s 'Putin is my best buddy,' the next day it’s 'Why isn't everyone helping Ukraine?' I think they should just put them all in a room and make them share a single desk until they can figure out a sentence everyone can agree on.'",
         "The cable news landscape has devolved into a series of 'Who Said What to Whom' montages, with anchors breathlessly dissecting Macron’s facial expressions during his rebuke of Trump. The actual request for missile defense systems has been relegated to the ticker at the bottom of the screen, replaced by more engaging clips of Trump’s latest rally comments about how he and Putin have 'the best chemistry.' It is the pinnacle of modern political theater, where the stakes are existential but the coverage is purely tabloid.",
         "As Zelenskyy departs Paris with little more than a polite nod and a promise to 'keep talking,' the reality of the situation remains as cold as a Parisian winter. The world is watching a high-stakes poker game where the dealer has already decided that winning is secondary to keeping the other players entertained. It is a bold, terrifying, and utterly nonsensical way to run a global security apparatus, but at least the headlines are entertaining."
-      ]
+      ],
+      "imageLicense": "CC BY 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelenskyy_%26_Emmanuel_Macron_-_Paris,_France_2025.jpg"
     },
     {
       "id": "wn-7",
@@ -1035,10 +1118,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Goldleaf, Diplomatic Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-15T050008Z_630377998_RC2R7PAHVUIK_RTRMADP_3_G20-SUMMIT-CONFLICTS-1024x577.jpg",
+      "image": "./images/photos/participants-at-the-2015-g20-summit--7f0fa59a8ad2.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Russian Presidential Press and Information Office · CC BY 4.0 (Wikimedia Commons)",
+      "imageCaption": "Participants at the 2015 G20 Summit in Turkey — Photo by Russian Presidential Press and Information Office (CC BY 4.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/world/4-takeaways-from-g20-hosted-by-trump",
       "newsPeg": "PBS World (DEC 17, 2026): 4 takeaways from G20 hosted by Trump",
@@ -1059,7 +1142,10 @@
         "\"I don’t know much about the G20, but I did see the mayor of Berlin trying to find a bathroom for twenty minutes because he was intimidated by the gold eagle fountain,\" said Gary Miller, a local Florida man who was mostly annoyed by the traffic. \"It’s nice to see these fancy politicians finally struggling with the same things we do—trying to find the valet and wondering if they left their phone in the cart.\"",
         "Cable news pundits spent the afternoon debating the symbolic meaning of the red carpet, which was meticulously vacuumed to ensure no stray threads of reality could disrupt the narrative. While rival networks pointed out the complete lack of a joint agreement, our coverage focused exclusively on the buffet’s shrimp tower, which was clearly the highlight of the decade. Why talk about war when you can talk about the structural integrity of a cocktail-sauce-to-crustacean ratio?",
         "As the private jets departed the humid Florida sky, the legacy of the summit was firmly cemented in the soil of the 18th hole. The world may be falling apart, but the grass at Doral has never been shorter or more patriotic. It was a historic two days of absolute nothingness, proving that as long as the statues are big enough, no one will ever notice the lack of a plan."
-      ]
+      ],
+      "imageLicense": "CC BY 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Participants_at_the_2015_G20_Summit_in_Turkey.jpg"
     },
     {
       "id": "wn-8",
@@ -1070,10 +1156,10 @@
       "date": "DEC 17, 2026",
       "byline": "Misty Fogbottom, State Department Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-14T205913Z_638057023_RC2W7PAHHIIG_RTRMADP_3_G20-SUMMIT-1024x683.jpg",
+      "image": "./images/photos/russia-2007-moscow-kremlin-senate-at-9df08c3842f0.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Godot13 · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "Night view of the Kremlin Senate , the Kremlin's Senatskaya Tower , and Lenin's Mausoleum , in Red Square . — Photo by Godot13 (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/politics/watch-rubio-says-his-chat-with-russian-foreign-minister-lavrov-was-mostly-casual-and-social",
       "newsPeg": "PBS World (DEC 17, 2026): Rubio says his chat with Russian Foreign Minister Lavrov was 'mostly casual and social'",
@@ -1094,7 +1180,10 @@
         "\"I saw them talking and honestly, they looked like two dudes waiting for their wives to finish shopping,\" said local resident Sheila Henderson, who was watching from the resort lobby. \"It’s refreshing to know that even when the world is on the brink of total collapse, guys can still bond over the fact that they’re both wearing uncomfortable suits. Maybe if they just kept talking about the weather, we wouldn't have any of these problems in the first place.\"",
         "The media cycle immediately erupted into a frantic dance of speculation, with pundits trying to read lips from three hundred yards away. While some suggested the meeting signaled a shift in policy, others noted that Lavrov’s facial expression suggested he was merely waiting for a refill on his sparkling water. The beauty of modern foreign policy is that it is entirely open to interpretation, allowing everyone to be equally confident that nothing of importance actually happened.",
         "As the dinner concluded, both men parted ways with a friendly wave that could be interpreted as a gesture of peace or a subtle command to initiate a cyber-attack. Either way, the incident was quickly filed away as a success for the spirit of casual camaraderie. After all, why solve world peace when you can have a perfectly pleasant, non-binding chat about the humidity levels in the banquet hall?"
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Russia-2007-Moscow-Kremlin_Senate_at_night.jpg"
     },
     {
       "id": "wn-9",
@@ -1105,10 +1194,10 @@
       "date": "DEC 17, 2026",
       "byline": "Barry B. Blank, Global Affairs Desk",
       "readTime": "5 MIN READ",
-      "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/leadtapeg20summit-1024x713.jpg",
+      "image": "./images/photos/the-independence-square-with-a-polit-240ae702a975.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: PBS World",
-      "imageCaption": "(Photo: PBS World)",
+      "imageSource": "Photo: Marc Ben Fatma · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "The independence square (Maidan Nezalezhnosti) — Photo by Marc Ben Fatma (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "PBS World",
       "sourceUrl": "https://www.pbs.org/newshour/show/g20-ends-with-divisions-over-russia-and-ukraine-war-on-full-display",
       "newsPeg": "PBS World (DEC 17, 2026): G20 ends with divisions over Russia and Ukraine war on full display",
@@ -1129,7 +1218,10 @@
         "\"It’s honestly nice to see them take a break,\" said local diner owner Frank Miller. \"We see the war on the news every night and it’s exhausting. If those leaders want to spend their time looking at palm trees and talking about golf, that’s their prerogative. At least it means they aren't starting anything new. Sometimes the best thing a person in power can do is take a nap for forty-eight hours and stay out of the way.\"",
         "Critics in the international press tried to point out that the summit failed to address the very reasons it was convened, but they were quickly drowned out by a local brass band playing upbeat show tunes. The spin doctors were out in full force, describing the silence on the Ukraine war as a 'strategic pause for reflection,' which sounds much better than 'we were too busy playing golf to write a paragraph.'",
         "As the delegates filed onto their respective planes, the summit was declared a resounding success by everyone involved. They managed to accomplish the impossible: a gathering of the world's most powerful people that left the world exactly as broken as they found it. With the declaration signed and the golf carts parked, the global community can rest easy knowing that their leaders are perfectly capable of ignoring everything that matters."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:The_independence_square_with_a_political_meeting.jpg"
     },
     {
       "id": "fn-1",
@@ -1140,10 +1232,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Penny-Pincher, Investigative Grifter Beat",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/9d8d79fee10f8bcb8922f02db03bd2a52298d09e/0_235_3333_2667/master/3333.jpg?width=700&quality=85&auto=format&fit=max&s=4f479de35cc3d09dd237594ea5e73303",
+      "image": "./images/photos/western-daily-press-printing-press-1-5f8df81e2e3b.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Winni Wintermeyer/The Guardian · The Guardian Media",
-      "imageCaption": "(Photo: Winni Wintermeyer/The Guardian · The Guardian Media)",
+      "imageSource": "Photo: Samuel Loxton (artist) · Public Domain (Wikimedia Commons)",
+      "imageCaption": "First machine used for printing the 'Daily Press', Bristol, 1858 — Photo by Samuel Loxton (artist) (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/17/why-i-give-to-the-guardian",
       "newsPeg": "The Guardian Media (DEC 17, 2026): ‘Unbought and unbossed’: why I give to the Guardian | Rebecca Solnit",
@@ -1164,7 +1256,10 @@
         "\"I donated fifty dollars because I thought it would stop the bad headlines,\" said Gary Miller, a confused retiree from Des Moines, Iowa, while staring at his bank statement. \"Instead, I just keep getting emails asking me if I want to renew my digital access for another year at a discounted rate. I’m not sure if I’m unbossed, but my bank account is certainly feeling a little less bossy about my spending habits lately.\"",
         "Cable news pundits are currently locked in a heated debate over whether Solnit’s patronage is a sign of a burgeoning grassroots movement or just a really effective marketing campaign for a newspaper that realized people will pay anything to feel smarter than their neighbors. The consensus seems to be that as long as the check clears, the revolution is officially being televised, or at least being formatted for a mobile app interface.",
         "Ultimately, the 'unbought' lifestyle remains remarkably accessible to anyone with a high-speed internet connection and a moderate amount of disposable income. Whether this will actually change the course of human history remains to be seen, but at least the journalists can keep their desks stocked with artisan coffee for another quarter, which is surely the true measure of a vibrant democracy."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Western_Daily_Press_printing_press_1858.jpg"
     },
     {
       "id": "fn-2",
@@ -1175,10 +1270,10 @@
       "date": "DEC 17, 2026",
       "byline": "Patty Prop-Up, State Media Correspondence Desk",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/4e5985eb370821b886e199b5b360aa6dc12c5a9b/663_0_6620_5296/master/6620.jpg?width=700&quality=85&auto=format&fit=max&s=811e95f7d2c66afa393b54b11e5846a0",
+      "image": "./images/photos/palace-of-westminster-from-the-dome--fec126933e43.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Kin Cheung/AP · The Guardian Media",
-      "imageCaption": "(Photo: Kin Cheung/AP · The Guardian Media)",
+      "imageSource": "Photo: Colin · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "The Palace of Westminster (Houses of Parliament) from the dome on Methodist Central Hall , which is only open to the public once a year on Open House… — Photo by Colin (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/17/case-for-the-bbc-britain",
       "newsPeg": "The Guardian Media (DEC 17, 2026): We have failed to make the case for a BBC that’s so vital to Britain. For all our sakes, we must do so now | Tony Hall",
@@ -1199,7 +1294,10 @@
         "\"I don't really get why they are panicking,\" said Susan Jenkins, a school teacher from Dayton, Ohio, who has never seen the BBC. \"Back home, our media is just people yelling at each other about gas prices until the commercials come on. If they have to fight to stay on the air, maybe they should try putting a little more explosions in their documentaries about the history of the spoon or whatever.\"",
         "The battle to win the argument is reportedly being fought on all fronts, including Twitter, pamphlets, and hushed conversations in pubs where no one actually cares about charter renewals. As the review board prepares to weigh the evidence, it is clear that the fate of the nation rests on whether they can prove that a national broadcaster is worth more than the cost of a few streaming services that actually have decent user interfaces.",
         "Ultimately, the BBC’s survival strategy hinges on the hope that if they repeat the word 'vital' enough times, it will become true through sheer force of repetition. It’s a bold gamble that ignores the fact that the average viewer just wants to know if it’s going to rain, and they don't need a four-part investigative series to find that out."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg"
     },
     {
       "id": "fn-3",
@@ -1210,10 +1308,10 @@
       "date": "DEC 17, 2026",
       "byline": "Barry Blame-Game, Courtroom Drama Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/353d7620d07d010110dc441bf59c383b5c02aca8/1_0_4998_4000/master/4998.jpg?width=700&quality=85&auto=format&fit=max&s=3a56b8128455a6da7592cb77bd6b0a90",
+      "image": "./images/photos/omaha-bee-printing-presses-1901-955fda2784c7.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Guardian Design · The Guardian Media",
-      "imageCaption": "(Photo: Guardian Design · The Guardian Media)",
+      "imageSource": "Photo: Wikimedia Commons Contributor · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Photograph of the Omaha Bee printing presses, c.1901. — Photo by Wikimedia Commons Contributor (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/australia-news/video/2026/dec/17/alan-jones-on-trial-rivalry-treachery-and-opportunism-defence-make-their-final-case-video-ntwnfb",
       "newsPeg": "The Guardian Media (DEC 17, 2026): Alan Jones on Trial: Rivalry, treachery and opportunism. Defence make their final case – video",
@@ -1234,7 +1332,10 @@
         "\"I’m just trying to get through my shift at the warehouse,\" said Dave Henderson, a forklift driver from Gary, Indiana. \"I don't know who this Alan Jones guy is, but if he’s got enough money to pay for a legal team that calls betrayal 'career management,' then he’s doing better than the rest of us. Most of us just get fired for showing up five minutes late, not for being a master of corporate intrigue.\"",
         "As the trial winds down, the media remains obsessed with the theatrics of the case, treating it like a high-stakes soap opera where the only thing on the line is a reputation that was likely built on a foundation of sand anyway. Cable news producers are already salivating at the potential for a docuseries, ensuring that even if the defense fails, the brand will live on through a series of expensive streaming platform licensing deals.",
         "Judge Walsh is expected to adjourn for the year, leaving the public to ponder the moral implications of a world where 'opportunism' is the highest virtue. It’s a fitting end to a trial that proved, if nothing else, that no matter how much evidence you present, there is always a lawyer ready to argue that your worst qualities are actually just your greatest strengths."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Omaha_Bee_printing_presses,_1901.jpg"
     },
     {
       "id": "fn-4",
@@ -1245,10 +1346,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Chicanery, Senior Legal Chaos Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/9ad4c770401b8fdef9c530f6ab8ca341bdee05d3/0_92_2386_1909/master/2386.jpg?width=700&quality=85&auto=format&fit=max&s=dbb41dc1c4ba925abc94781ca97a3861",
+      "image": "./images/photos/ya-akov-eilon-at-i24-news-studio-3-4ffb1a88fc88.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Alexander Tamargo/Getty Images for American Business Forum · The Guardian Media",
-      "imageCaption": "(Photo: Alexander Tamargo/Getty Images for American Business Forum · The Guardian Media)",
+      "imageSource": "Photo: Michael Plutchok · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Ya'akov Eilon recording his show: \"The World This Week\" — Photo by Michael Plutchok (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/media/2026/dec/16/smartmatic-fox-news-maria-bartiromo-lawsuit",
       "newsPeg": "The Guardian Media (DEC 17, 2026): Voting firm Smartmatic asks judge to force Fox to share details on ouster of Maria Bartiromo",
@@ -1269,7 +1370,10 @@
         "Over at a diner in Muncie, Indiana, local man Gary Pringle expressed the general national sentiment while waiting for his hash browns. “I don’t know why they need to see Maria’s emails,” he said, gesturing vaguely at a silent television playing muted stock market tickers. “We all watched it happen. It was like seeing a car crash in slow motion, except the car was made of gold and the driver was reading aloud from a conspiracy forum.”",
         "As the discovery process drags on, rival cable networks are reportedly hovering like vultures, hoping that a leaked internal memo might finally explain why anyone thought turning voting statistics into a dramatic thriller was a sound business model. The entire industry is currently held together by duct tape, non-disclosure agreements, and the collective hope that no one actually checks the source material. It is the pinnacle of modern media: everyone involved is getting paid, while the truth remains perpetually stuck in a deposition.",
         "Ultimately, the goal is to see if the network’s chaos was a top-down mandate or just the result of a very confused newsroom. Whether or not Bartiromo’s files provide the smoking gun, the public remains the ultimate loser in this game of corporate hide-and-seek. After all, once you’ve seen behind the curtain, you realize there isn’t a wizard—just a very expensive intern trying to delete the search history."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Ya%27akov_Eilon_at_i24_News_studio_3.jpg"
     },
     {
       "id": "fn-5",
@@ -1280,10 +1384,10 @@
       "date": "DEC 17, 2026",
       "byline": "Penny Pincher-Williams, Bureaucracy & Tea Desk",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/80e2cef6975ce3b0606da421494e08b3191e14d0/0_0_5761_4608/master/5761.jpg?width=700&quality=85&auto=format&fit=max&s=c1a38669acfc154d11051713ac2b3de3",
+      "image": "./images/photos/bbc-broadcasting-house-portland-plac-ce5d4903b958.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Andy Rain/EPA · The Guardian Media",
-      "imageCaption": "(Photo: Andy Rain/EPA · The Guardian Media)",
+      "imageSource": "Photo: Richard Cooke · CC BY-SA 2.0 (Wikimedia Commons)",
+      "imageCaption": "BBC Broadcasting House, Portland Place — Photo by Richard Cooke (CC BY-SA 2.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/media/2026/dec/16/bbc-calculates-better-off-new-funding-plans-licence-fee",
       "newsPeg": "The Guardian Media (DEC 17, 2026): BBC scrambles to work out if it will be better off with new £150 universal licence fee",
@@ -1304,7 +1408,10 @@
         "For the average British taxpayer, the situation is as clear as a London fog during a power cut. “I just want to watch my nature documentaries without feeling like I’m funding a back-bench political grudge match,” sighed Nigel Crumpet, a resident of Sheffield who has spent the last decade complaining about the fee while watching strictly BBC programming. “If they want my £150, they can have it, but I expect at least one more talking dog show for the trouble.”",
         "The scramble to project future stability amidst political instability has turned the BBC into a parody of itself, with executives drafting scenarios for what the world looks like if they lose 20, 40, or 60 percent of their revenue. The consensus is that the network would likely pivot to selling its archival footage of mid-century gardening programs as high-end digital art to crypto-bros just to keep the heaters running in the newsroom.",
         "At the end of the day, the BBC’s struggle to survive on scraps is a tale as old as time, or at least as old as the last cabinet reshuffle. As they wait for the final verdict on their financial future, the network continues to broadcast with a stiff upper lip and a bank account that is sweating profusely. It is a masterclass in professional poise, assuming you don't look directly at the red ink."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:BBC_Broadcasting_House,_Portland_Place_(geograph_5077949).jpg"
     },
     {
       "id": "fn-6",
@@ -1315,10 +1422,10 @@
       "date": "DEC 17, 2026",
       "byline": "Arthur Argument, Opinionated Opinions Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/583656d05838d457f38c3fa388ace431a9c62a50/127_0_4910_3928/master/4910.jpg?width=700&quality=85&auto=format&fit=max&s=52a3f84940aef929e5d52035732813f4",
+      "image": "./images/photos/bbc-broadcasting-house-geograph-4148-f5c4a3279864.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Henry Nicholls/AFP/Getty Images · The Guardian Media",
-      "imageCaption": "(Photo: Henry Nicholls/AFP/Getty Images · The Guardian Media)",
+      "imageSource": "Photo: Paul Gillett · CC BY-SA 2.0 (Wikimedia Commons)",
+      "imageCaption": "BBC Broadcasting House — Photo by Paul Gillett (CC BY-SA 2.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Media",
       "sourceUrl": "https://www.theguardian.com/commentisfree/2026/dec/16/the-guardian-view-on-funding-the-bbc-a-botched-public-argument-has-jeopardised-trust",
       "newsPeg": "The Guardian Media (DEC 17, 2026): The Guardian view on funding the BBC: a botched public argument has jeopardised trust | Editorial",
@@ -1339,7 +1446,10 @@
         "Out in the suburbs, the average reader is struggling to care about the intricacies of the BBC funding debate. “I just want the news to tell me if it’s raining or if there’s a strike,” said Sarah Jenkins, a local teacher. “The idea that I’m supposed to be outraged about the mechanics of the license fee negotiations while reading a lecture on why my outrage is misplaced? It’s exhausting. I think I’ll just go back to reading the sports section.”",
         "The irony of the situation is that the more the press writes about the death of public trust, the more that trust seems to evaporate, leaving behind a residue of cynicism that even the most well-written editorial can’t wash away. The Guardian has successfully positioned itself as the weary parent of the British media landscape, sighing loudly while the kids—the government and the BBC—fight over the last slice of the funding pie.",
         "Ultimately, the editorial concludes that the government must be held to account, provided that the account is held in a way that respects the sensibilities of the broadsheet reader. It is a masterclass in having it both ways: attacking the process, criticizing the participants, and positioning oneself as the only sane voice in a room full of people screaming at a television. Truly, the public interest has never been better served by such well-meaning, circular logic."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:BBC_Broadcasting_House_(geograph_4148807).jpg"
     },
     {
       "id": "cw-1",
@@ -1350,10 +1460,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip 'Sticky-Fingers' Malone, Tech-Crime Desk",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/4d2f46cb73e869174dbbe9bb140d67ea4497db23/646_0_6829_5464/master/6829.jpg?width=700&quality=85&auto=format&fit=max&s=1638929fd7db3e28f209c0c4df5fc19a",
+      "image": "./images/photos/western-daily-press-printing-press-1-7f959ac27399.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Annabelle Chih/Bloomberg via Getty Images · The Guardian Tech",
-      "imageCaption": "(Photo: Annabelle Chih/Bloomberg via Getty Images · The Guardian Tech)",
+      "imageSource": "Photo: Samuel Loxton (artist) · Public Domain (Wikimedia Commons)",
+      "imageCaption": "One of the 'Annand' machines used for printing the 'Daily Press', 1908 — Photo by Samuel Loxton (artist) (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Guardian Tech",
       "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/16/stolen-nvidia-chips-california",
       "newsPeg": "The Guardian Tech (DEC 17, 2026): Over $200m worth of stolen Nvidia chips found in two trucks in California",
@@ -1374,7 +1484,10 @@
         "“I just went to the park to walk my golden retriever, and there were three helicopters circling a truck yard full of chips,” said local resident Gary Pringle of Fresno, while clutching a lukewarm coffee. “I asked a cop if I could buy one to play Minesweeper faster, and he told me to get lost. It’s funny how they call it a major heist, but if I forget to return a library book, the FBI is at my door within forty-eight hours.”",
         "Cable news networks have predictably turned the incident into a five-day long, high-definition spectacle, featuring tactical analysts debating the ‘strategic importance’ of the trucks’ tire pressure. CNN spent six hours discussing whether the trucks had ‘MAGA bumper stickers,’ while Fox News insisted the entire heist was a deep-state plot designed to prevent the chips from reaching a top-secret conservative chat-bot currently being trained to write more aggressive attack ads.",
         "Ultimately, the recovered chips are back under corporate lock and key, where they will safely process billions of terabytes of useless ad-targeting data rather than being used for something interesting like world domination. As the investigation continues, Nvidia stock remains stable, largely because Wall Street understands that being robbed is just another form of market-disrupting innovation that requires no actual work."
-      ]
+      ],
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Western_Daily_Press_printing_press_1908.jpg"
     },
     {
       "id": "cw-2",
@@ -1385,10 +1498,10 @@
       "date": "DEC 17, 2026",
       "byline": "Barista-Turned-Genius Sarah Solder, Labor Beat",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/814b236505dc3fdbf27cbdb13dbc3a56978467e4/472_0_2501_2000/master/2501.jpg?width=700&quality=85&auto=format&fit=max&s=9f57630ab347e439cf59e1e437c7abf2",
+      "image": "./images/photos/apple-store-fifth-avenue-7c909ff47baf.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Justin Sullivan/Getty Images · The Guardian Tech",
-      "imageCaption": "(Photo: Justin Sullivan/Getty Images · The Guardian Tech)",
+      "imageSource": "Photo: Ed Uthman, MD · CC BY-SA 2.5 (Wikimedia Commons)",
+      "imageCaption": "Apple Computer retail store on Fifth Avenue in New York City. The glass cube is the only portion of the Apple Store that stands above plaza level. Once… — Photo by Ed Uthman, MD (CC BY-SA 2.5, via Wikimedia Commons).",
       "sourceName": "The Guardian Tech",
       "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/17/apple-rival-genius-bar",
       "newsPeg": "The Guardian Tech (DEC 17, 2026): Fired Apple employees set up worker-owned ‘Genius Bar’ service",
@@ -1409,7 +1522,10 @@
         "“I brought in my laptop expecting to be told that it was a ‘legacy piece of hardware’ that needed to be discarded, but the guy just swapped out the battery and told me to have a nice day,” said Maryland resident Karen Miller, clearly traumatized by the positive experience. “I felt like I was in a Twilight Zone episode where I didn’t have to wait three hours for a teenager in a blue shirt to tell me my problem was my own fault.”",
         "Meanwhile, cable news pundits have spent the morning breathlessly asking if the shop is a ‘front for communist hardware infiltration’ or if it is merely a ‘distraction from the real issues facing the nation,’ such as whether or not the iPhone 20 will include a laser pointer. Industry analysts warn that if this ‘worker-owned’ trend continues, other tech giants may be forced to start treating their employees like human beings, a terrifying prospect that could lower quarterly earnings by at least three cents per share.",
         "As the shop continues to grow, Apple has reportedly filed a cease-and-desist letter regarding the use of the term ‘Genius,’ arguing that it is a protected brand trademark that implies a level of corporate-sanctioned arrogance that simply cannot be replicated by helpful, honest, and hardworking humans."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 2.5",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Apple_store_fifth_avenue.jpg"
     },
     {
       "id": "cw-3",
@@ -1420,10 +1536,10 @@
       "date": "DEC 17, 2026",
       "byline": "Algorithmic Auditor Artie Fact, Regulatory News",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/a2822da8cc25563517dfe9429eba3429a8fd42f8/554_0_4990_3993/master/4990.jpg?width=700&quality=85&auto=format&fit=max&s=b5ea3de3577ea1509863b3668c67bb3d",
+      "image": "./images/photos/san-jose-california-palm-tree-2010-da9b830ac285.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Scott Olson/Getty Images · The Guardian Tech",
-      "imageCaption": "(Photo: Scott Olson/Getty Images · The Guardian Tech)",
+      "imageSource": "Photo: Michael from San Jose, California, USA · CC BY 2.0 (Wikimedia Commons)",
+      "imageCaption": "Unidentified Phoenix palms, Palm Row, San Jose, California — Photo by Michael from San Jose, California, USA (CC BY 2.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Tech",
       "sourceUrl": "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools",
       "newsPeg": "The Guardian Tech (DEC 17, 2026): Google to pay $1bn and allow US schools to turn off AI mode as part of FTC deal",
@@ -1444,7 +1560,10 @@
         "“I was trying to help my son with his geography homework, and the laptop kept suggesting that he visit a country that doesn't exist,” said a confused parent from Chicago named Linda. “When I tried to turn off the AI, the computer told me that I was ‘resisting the inevitable evolution of information.’ I’m just happy that I can finally use the internet without having to negotiate with a sentient pop-up ad that thinks it’s Socrates.”",
         "The media has predictably reacted by framing the $1 billion payment as a ‘modest investment in public education’ rather than what it actually is: a massive fine for trying to turn a generation of students into training data for a machine that can’t tell the difference between a poem and a ransom note. Tech influencers are currently flooding social media with takes on how this ‘regulatory overreach’ will stifle innovation, despite nobody being able to define exactly what innovation is lost by letting kids read a textbook written by a human.",
         "With the settlement finalized, Google is reportedly already working on ‘Google Classroom 2.0,’ which will feature a ‘Non-AI Mode’ that is actually just an AI mode disguised behind a very convincing, low-resolution picture of a pencil, ensuring the transition to total algorithmic dominance remains right on schedule for the next fiscal quarter."
-      ]
+      ],
+      "imageLicense": "CC BY 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:SAN_JOSE_CALIFORNIA_PALM_TREE_2010.jpg"
     },
     {
       "id": "we-1",
@@ -1455,10 +1574,10 @@
       "date": "DEC 17, 2026",
       "byline": "Chip Pollinator, Agriculture Correspondent",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/3fdf2193f9e507f9efd31537acaffce7635e71ab/333_0_3334_2667/master/3334.jpg?width=700&quality=85&auto=format&fit=max&s=030f1ef1ade390f0cd861d48fe0ce553",
+      "image": "./images/photos/hoyo-hy554-tractor-at-indagra-farm-r-98b39733f7bb.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Bloomberg/Getty Images · The Guardian Weather & Climate",
-      "imageCaption": "(Photo: Bloomberg/Getty Images · The Guardian Weather & Climate)",
+      "imageSource": "Photo: Gabinho · CC BY 3.0 (Wikimedia Commons)",
+      "imageCaption": "HOYO HY554 tractor seen in Bucharest, Romania at Romexpo during the 2010 IndAgra Farm international exhibition of equipment and products from the… — Photo by Gabinho (CC BY 3.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Weather & Climate",
       "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/17/illinois-bayer-insecticide-seeds-neonicotinoid-lawsuit",
       "newsPeg": "The Guardian Weather & Climate (DEC 17, 2026): Illinois accuses Bayer of fraud over sales of insecticide-coated seeds",
@@ -1479,7 +1598,10 @@
         "“I used to like gardening, but now I just watch the dirt,” said Gary Miller, a confused resident of Peoria. “I planted a tomato last year, and it just stared back at me with a chemical-induced sadness. It didn’t even grow. I guess I’m just supposed to eat the seed coating directly? It tastes like a combination of battery acid and shareholder value, which I assume is what the future of American agriculture looks like for my grandkids.”",
         "The nightly cable news circuit has already begun its predictable theater, with pundits debating whether the death of pollinators is a 'woke' agenda item or a 'pro-growth' economic strategy. One network host suggested that bees are actually a socialist construct designed to keep workers from focusing on their true calling: maximizing datacenter efficiency. It is truly heartening to see our media landscape focus so intently on whether the bees are actually dead or just engaging in a labor strike.",
         "As the court case proceeds, Bayer remains optimistic that the justice system will recognize the inherent right of a multi-billion dollar corporation to replace biology with chemistry. After all, if the bees don’t like the seeds, they are always free to go find another planet to colonize. In the meantime, farmers are encouraged to continue purchasing the 'Silent Field' seed collection, now featuring a 20% increase in soul-crushing toxicity."
-      ]
+      ],
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:HOYO_HY554_tractor_at_IndAgra_Farm_Romexpo_2010.JPG"
     },
     {
       "id": "we-2",
@@ -1490,10 +1612,10 @@
       "date": "DEC 17, 2026",
       "byline": "Land Grabber, Conservation Beat",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/2a247e609a6905319fece7f57c2b0b37e53a927a/359_0_4313_3450/master/4313.jpg?width=700&quality=85&auto=format&fit=max&s=fe5a97e3aa6a9bd98054db77029853ef",
+      "image": "./images/photos/sierra-nevada-espa-a-spain-5-e2c36644640e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Justin Sullivan/Getty Images · The Guardian Weather & Climate",
-      "imageCaption": "(Photo: Justin Sullivan/Getty Images · The Guardian Weather & Climate)",
+      "imageSource": "Photo: Emilio J. Rodríguez Posada · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Sierra Nevada España (Spain). Bosque de Pinus sylvestris var. nevadensis . — Photo by Emilio J. Rodríguez Posada (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Weather & Climate",
       "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/17/us-forest-service-lake-tahoe-conservation-deal",
       "newsPeg": "The Guardian Weather & Climate (DEC 17, 2026): US Forest Service buys vast Lake Tahoe plot in ‘landmark’ conservation deal",
@@ -1514,7 +1636,10 @@
         "“I’m just happy the view hasn’t been ruined by a house,” said local resident Karen Hedges, peering through a set of binoculars at a patch of dirt that she is strictly prohibited from entering. “Even though I’ve lived here for forty years and can no longer afford the property taxes on my own shack, it gives me a sense of deep patriotic pride to know the government has locked this forest in a legal vault.”",
         "Meanwhile, the cable news talking heads are currently screaming at each other about whether this acquisition is a 'land grab' or a 'triumph of the green agenda.' One host argued that the Forest Service should be turning the land into a series of massive carbon-offsetting concrete parking lots, while the other insisted the land should be auctioned off to the highest bidder for a luxury retreat. Nobody mentioned that the plot is currently so steep, you’d need a mountain goat to even stand on it.",
         "As the paperwork settles, the Forest Service has promised to install a single, confusing sign at the edge of the property that warns hikers of 'active management' while providing no actual trails. It is a stunning victory for conservationists everywhere, proving that with enough public funding, you too can ensure that millions of dollars of taxpayer money are spent to keep people away from the great outdoors."
-      ]
+      ],
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Sierra_Nevada_Espa%C3%B1a_(Spain)_5.JPG"
     },
     {
       "id": "we-3",
@@ -1525,10 +1650,10 @@
       "date": "DEC 17, 2026",
       "byline": "Watt Ever, Tech & Emissions Reporter",
       "readTime": "5 MIN READ",
-      "image": "https://i.guim.co.uk/img/media/9975a179887b4f45b8facbe7d96f408e7235b509/440_0_4400_3520/master/4400.jpg?width=700&quality=85&auto=format&fit=max&s=1440610943d0237d9e199b61b8311e75",
+      "image": "./images/photos/journalists-press-conference-bengali-d03c8ed2e335.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: The Washington Post/Getty Images · The Guardian Weather & Climate",
-      "imageCaption": "(Photo: The Washington Post/Getty Images · The Guardian Weather & Climate)",
+      "imageSource": "Photo: Biswarup Ganguly · CC BY 3.0 (Wikimedia Commons)",
+      "imageCaption": "Photographed during the Press Conference for the 'Bengali Wikipedia 10th Anniversary Celebration' this will be held at Jadavpur University, Kolkata on… — Photo by Biswarup Ganguly (CC BY 3.0, via Wikimedia Commons).",
       "sourceName": "The Guardian Weather & Climate",
       "sourceUrl": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
       "newsPeg": "The Guardian Weather & Climate (DEC 17, 2026): New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
@@ -1549,7 +1674,10 @@
         "“I just wanted my phone to tell me what to cook for dinner,” said Sarah Jenkins, a resident of Austin, Texas, as her electricity bill spiked for the fourth time this year to accommodate a nearby server farm. “Now I feel like I’m paying a monthly subscription fee to watch the sky turn orange. If this is the cost of AI, I think I’d prefer to go back to reading a paper cookbook, even if it doesn't give me personalized health advice.”",
         "Cable news pundits have predictably treated the report as a lighthearted 'tech boom' story, interviewing Silicon Valley insiders about the exciting potential for AI to 'solve' climate change. One segment featured an AI-generated reporter explaining why burning natural gas is actually a 'naturally carbon-sequestering' activity, which was then followed by a three-minute advertisement for an electric vehicle that requires its own mini-power plant to charge. The level of irony was so thick you could cut it with a non-recyclable plastic knife.",
         "As the 130 plants break ground, tech leaders have promised to 'offset' their carbon footprint by 2040, a date far enough in the future that most of the current board members will be retired or living on secure island bunkers. Until then, remember to keep your inquiries short, because every time you ask an AI to write an email, a small piece of the arctic tundra takes a permanent vacation."
-      ]
+      ],
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Journalists_-_Press_Conference_-_Bengali_Wikipedia_10th_Anniversary_Celebration_-_Kolkata_2015-01-02_2254.JPG"
     }
   ],
   "generatorParts": {

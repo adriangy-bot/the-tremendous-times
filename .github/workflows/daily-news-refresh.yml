@@ -56,6 +56,7 @@ jobs:
               "## ★ The Tremendous Times — Daily Refresh Summary",
               `- **Edition:** ${ed.dateLabel || ed.dateKey}`,
               `- **Provider:** \`${ed.provider}\` (${ed.aiArticlesGenerated || 0} / ${ed.totalArticles} custom AI-written stories)`,
+              `- **Copyright-Safe Photos:** ${ed.copyrightSafePhotos || 0} / ${ed.totalArticles} open-licensed Wikimedia Commons photos`,
               `- **Average Length:** ~${ed.avgWordsPerArticle} words/article`,
               `- **Live Site:** https://adriangy-bot.github.io/the-tremendous-times/`
             ];
@@ -69,7 +70,7 @@ jobs:
         run: |
           git config user.name "tremendous-times-bot"
           git config user.email "bot@tremendoustimes.local"
-          git add articles.js articles.json editions/
+          git add -A articles.js articles.json editions/ images/photos/
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

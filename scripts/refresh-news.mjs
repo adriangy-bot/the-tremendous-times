@@ -39,6 +39,7 @@ import {
   UNIQUE_CLOSERS,
   UNIQUE_FACT_GENERATORS
 } from './satire-pools.mjs';
+import { fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1498,6 +1499,35 @@ async function main() {
     globalOffset += catItems.length;
   }
 
+  let copyrightSafePhotos = 0;
+  if (IMAGE_MODE === 'real' && !OFFLINE && !DRY_RUN) {
+    console.log(`  Fetching copyright-safe Wikimedia Commons photographs (Public Domain / CC BY / CC BY-SA)...`);
+    const usedFiles = new Set();
+    for (const art of allArticles) {
+      const safe = await fetchCopyrightSafePhoto({
+        text: `${art.newsPeg || ''} ${art.headline || ''}`,
+        category: art.category,
+        rootDir: ROOT_DIR,
+        usedFiles
+      });
+      if (safe) {
+        art.image = safe.image;
+        art.fallbackImage = '';
+        art.imageSource = safe.imageSource;
+        art.imageLicense = safe.imageLicense;
+        art.imageLicenseUrl = safe.imageLicenseUrl;
+        art.imagePageUrl = safe.imagePageUrl;
+        art.imageCaption = safe.imageCaption;
+        copyrightSafePhotos++;
+      } else {
+        // Never fall back to copyrighted third-party hotlinks
+        art.image = '';
+        art.fallbackImage = '';
+      }
+    }
+    console.log(`  Copyright-safe photos attached: ${copyrightSafePhotos}/${allArticles.length}`);
+  }
+
   const avgWords = Math.round(
     allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
   );
@@ -1514,7 +1544,9 @@ async function main() {
       aiArticlesGenerated: totalAiArticles,
       liveHeadlinesUsed: liveFetchedCount,
       totalArticles: allArticles.length,
-      avgWordsPerArticle: avgWords
+      avgWordsPerArticle: avgWords,
+      photoLicenseMode: copyrightSafePhotos > 0 ? 'wikimedia-open-license' : 'none',
+      copyrightSafePhotos
     },
     categories: CATEGORIES.map(({ id, label, navLabel, description }) => ({
       id,
@@ -1612,6 +1644,11 @@ async function main() {
 
   await fs.writeFile(indexTmp, JSON.stringify(mergedIndex, null, 2) + '\n', 'utf8');
   await fs.rename(indexTmp, indexPath);
+
+  const pruned = await pruneUnusedPhotos(ROOT_DIR);
+  if (pruned > 0) {
+    console.log(`✓ Pruned ${pruned} expired local photo(s) from images/photos/`);
+  }
 
   console.log(`\n✓ Refreshed ${allArticles.length} illustrated long-form stories (~${avgWords} words avg) -> ${jsPath}`);
   console.log(`✓ Saved JSON snapshot   -> ${jsonPath}`);

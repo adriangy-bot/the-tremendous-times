@@ -301,10 +301,13 @@
         const imgSrc = article.image || '';
         const creditLabel =
           article.imageSource ||
-          (article.sourceName ? `Photo: ${article.sourceName}` : 'Wire Photo');
-        const sourceLinkHtml = article.sourceUrl
-          ? `<a class="card-photo-credit-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Source ↗</a>`
-          : '';
+          (article.sourceName ? `Photo: ${article.sourceName}` : 'Open-Licensed Photo');
+        const licenseHref = article.imagePageUrl || article.imageLicenseUrl || article.sourceUrl || '';
+        const licensePillHtml = article.imageLicense
+          ? `<a class="card-photo-license-pill" href="${escapeHtml(licenseHref || '#')}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Verify photo license on Wikimedia Commons">✓ ${escapeHtml(article.imageLicense)} ↗</a>`
+          : article.sourceUrl
+            ? `<a class="card-photo-credit-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Source ↗</a>`
+            : '';
         return `
           <article
             class="article-card ${article.featured ? 'is-featured' : ''}"
@@ -319,15 +322,14 @@
                 src="${escapeHtml(imgSrc)}"
                 alt="${escapeHtml(article.imageCaption || article.headline)}"
                 loading="lazy"
-                referrerpolicy="no-referrer"
                 onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('img-failed');"
               />
-              <div class="img-failed-placeholder" aria-hidden="true">📰 ORIGINAL PHOTO BLOCKED BY NETWORK — CLICK SOURCE ↗</div>
+              <div class="img-failed-placeholder" aria-hidden="true">📰 PHOTO UNAVAILABLE — CLICK LICENSE ↗</div>
               <span class="${badgeClass(article.badgeTone)} card-image-badge">${escapeHtml(article.badge)}</span>
             </div>
             <div class="card-photo-credit">
               <span class="card-photo-credit-text" title="${escapeHtml(creditLabel)}">📷 ${escapeHtml(creditLabel)}</span>
-              ${sourceLinkHtml}
+              ${licensePillHtml}
             </div>
             <div class="card-body">
               <h3 class="card-headline">${escapeHtml(article.headline)}</h3>
@@ -361,20 +363,24 @@
     const captionText =
       article.imageCaption ||
       article.imageSource ||
-      'Original wire photograph.';
-    const captionSourceLink = article.sourceUrl
-      ? ` &mdash; <a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original Source (${escapeHtml(article.sourceName || 'Publisher')}) ↗</a>`
+      'Open-licensed photograph via Wikimedia Commons.';
+    const licenseBadgeHtml = article.imageLicense
+      ? ` <a class="reader-license-pill" href="${escapeHtml(article.imageLicenseUrl || article.imagePageUrl || '#')}" target="_blank" rel="noopener noreferrer">✓ ${escapeHtml(article.imageLicense)}</a>`
       : '';
+    const captionSourceLink = article.imagePageUrl
+      ? ` &mdash; <a class="reader-source-link" href="${escapeHtml(article.imagePageUrl)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons File ↗</a>`
+      : article.sourceUrl
+        ? ` &mdash; <a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original Source (${escapeHtml(article.sourceName || 'Publisher')}) ↗</a>`
+        : '';
     const figureHtml = `
       <figure class="reader-figure">
         <img
           class="reader-hero-img"
           src="${escapeHtml(imgSrc)}"
           alt="${escapeHtml(captionText)}"
-          referrerpolicy="no-referrer"
           onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('img-failed');"
         />
-        <figcaption class="reader-caption">📷 ${escapeHtml(captionText)}${captionSourceLink}</figcaption>
+        <figcaption class="reader-caption">📷 ${escapeHtml(captionText)}${licenseBadgeHtml}${captionSourceLink}</figcaption>
       </figure>
     `;
 
