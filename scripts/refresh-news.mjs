@@ -148,47 +148,37 @@ const ILLUSTRATION_LIBRARY = [
   }
 ];
 
-const CATEGORY_DEFAULT_IMAGES = {
-  'tremendous-news': ['whitehouse-podium', 'capitol-clock', 'supreme-court', 'space-rocket', 'trade-ships', 'grocery-cart', 'media-press'],
-  'perfect-opinions': ['opinion-podium', 'ai-robots', 'capitol-clock', 'grocery-cart', 'media-press'],
-  'economy': ['wallstreet-charts', 'fed-vault', 'grocery-cart', 'trade-ships', 'whitehouse-podium'],
-  'world-news': ['global-summit', 'trade-ships', 'ai-robots', 'whitehouse-podium', 'space-rocket', 'capitol-clock', 'media-press'],
-  'fake-news-corner': ['media-press', 'supreme-court', 'opinion-podium', 'wallstreet-charts', 'ai-robots', 'whitehouse-podium'],
-  'covfefe-watch': ['covfefe-desk', 'ai-robots', 'media-press'],
-  'weather': ['winter-sunshine', 'global-summit', 'trade-ships']
+const CATEGORY_FALLBACK_IMAGE = {
+  'tremendous-news': 'whitehouse-podium',
+  'perfect-opinions': 'opinion-podium',
+  'economy': 'wallstreet-charts',
+  'world-news': 'global-summit',
+  'fake-news-corner': 'media-press',
+  'covfefe-watch': 'covfefe-desk',
+  'weather': 'winter-sunshine'
 };
 
-function pickUniqueIllustration(catId, headlineText, usedInCategory) {
-  // 1. Try best keyword match not yet used in this category
+function pickFallbackIllustration(catId, headlineText) {
+  let best = null;
+  let bestScore = 0;
+
   for (const img of ILLUSTRATION_LIBRARY) {
-    if (!usedInCategory.has(img.id) && img.keywords.test(headlineText)) {
-      usedInCategory.add(img.id);
-      return img;
+    const matches = headlineText.match(new RegExp(img.keywords.source, 'gi'));
+    const score = matches ? matches.length : 0;
+    if (score > bestScore) {
+      bestScore = score;
+      best = img;
     }
   }
-  // 2. Fall back to category-curated default sequence (still unique per category)
-  const preferred = CATEGORY_DEFAULT_IMAGES[catId] || [];
-  for (const id of preferred) {
-    if (!usedInCategory.has(id)) {
-      const found = ILLUSTRATION_LIBRARY.find((img) => img.id === id);
-      if (found) {
-        usedInCategory.add(found.id);
-        return found;
-      }
-    }
-  }
-  // 3. Any remaining unused illustration
-  for (const img of ILLUSTRATION_LIBRARY) {
-    if (!usedInCategory.has(img.id)) {
-      usedInCategory.add(img.id);
-      return img;
-    }
-  }
-  return ILLUSTRATION_LIBRARY[0];
+
+  if (best && bestScore > 0) return best;
+
+  const defaultId = CATEGORY_FALLBACK_IMAGE[catId] || 'whitehouse-podium';
+  return ILLUSTRATION_LIBRARY.find((img) => img.id === defaultId) || ILLUSTRATION_LIBRARY[0];
 }
 
 // ============================================================================
-// Category Schema & Public U.S. News RSS Feeds
+// Category Schema & Photo-Rich Public U.S. News RSS Feeds
 // ============================================================================
 
 const CATEGORIES = [
@@ -200,9 +190,10 @@ const CATEGORIES = [
     navLabel: 'TREMENDOUS NEWS',
     description: "Today's biggest U.S. headlines—reimagined with maximum superlatives.",
     feeds: [
-      'https://feeds.npr.org/1014/rss.xml',
-      'https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en',
-      'https://feeds.npr.org/1001/rss.xml'
+      { url: 'https://www.pbs.org/newshour/feeds/rss/politics', label: 'PBS NewsHour' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml', label: 'NYT Politics' },
+      { url: 'https://www.theguardian.com/us-news/us-politics/rss', label: 'The Guardian US' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
     ]
   },
   {
@@ -213,9 +204,9 @@ const CATEGORIES = [
     navLabel: 'PERFECT OPINIONS',
     description: "100% correct viewpoints on today's biggest American debates.",
     feeds: [
-      'https://feeds.npr.org/1019/rss.xml',
-      'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en',
-      'https://feeds.npr.org/1008/rss.xml'
+      { url: 'https://www.theguardian.com/us/commentisfree/rss', label: 'The Guardian Opinion' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml', label: 'NYT Tech' },
+      { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' }
     ]
   },
   {
@@ -226,8 +217,9 @@ const CATEGORIES = [
     navLabel: 'ECONOMY (DOING GREAT, BELIEVE ME)',
     description: "Today's Wall Street swings, Fed signals, and inflation—viewed upside down.",
     feeds: [
-      'https://feeds.npr.org/1006/rss.xml',
-      'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en'
+      { url: 'https://www.pbs.org/newshour/feeds/rss/economy', label: 'PBS Economy' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', label: 'NYT Business' },
+      { url: 'https://www.theguardian.com/us/business/rss', label: 'The Guardian Business' }
     ]
   },
   {
@@ -238,8 +230,9 @@ const CATEGORIES = [
     navLabel: 'WORLD NEWS (THEY LOVE US)',
     description: 'Global summits, trade diplomacy, and international reactions.',
     feeds: [
-      'https://feeds.npr.org/1004/rss.xml',
-      'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en'
+      { url: 'https://www.pbs.org/newshour/feeds/rss/world', label: 'PBS World' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', label: 'NYT World' },
+      { url: 'https://www.theguardian.com/world/rss', label: 'The Guardian World' }
     ]
   },
   {
@@ -250,9 +243,9 @@ const CATEGORIES = [
     navLabel: "FAKE NEWS CORNER (THAT'S THEM, NOT US)",
     description: "Fact checks, polls, media drama, and today's political spin.",
     feeds: [
-      'https://feeds.npr.org/1020/rss.xml',
-      'https://feeds.npr.org/1007/rss.xml',
-      'https://news.google.com/rss/search?q=polls+OR+Supreme+Court+OR+media+US&hl=en-US&gl=US&ceid=US:en'
+      { url: 'https://www.theguardian.com/media/rss', label: 'The Guardian Media' },
+      { url: 'https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml', label: 'BBC US' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/US.xml', label: 'NYT US' }
     ]
   },
   {
@@ -263,8 +256,9 @@ const CATEGORIES = [
     navLabel: 'COVFEFE WATCH',
     description: 'Round-the-clock monitoring of late-night dispatches and viral buzz.',
     feeds: [
-      'https://news.google.com/rss/search?q=White+House+OR+AI+OR+social+media+US&hl=en-US&gl=US&ceid=US:en',
-      'https://feeds.npr.org/1014/rss.xml'
+      { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' },
+      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
     ]
   },
   {
@@ -275,8 +269,9 @@ const CATEGORIES = [
     navLabel: 'WEATHER (BEAUTIFUL)',
     description: "Today's U.S. weather alerts—rebranded as tremendous sunshine.",
     feeds: [
-      'https://news.google.com/rss/search?q=US+weather+forecast+storm+National+Weather+Service&hl=en-US&gl=US&ceid=US:en',
-      'https://feeds.npr.org/1025/rss.xml'
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml', label: 'NYT Climate & Weather' },
+      { url: 'https://www.theguardian.com/us/environment/rss', label: 'The Guardian Weather & Climate' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/science', label: 'PBS Science' }
     ]
   }
 ];
@@ -354,9 +349,44 @@ function decodeXmlEntities(str = '') {
 
 function cleanWireTitle(title) {
   return title
-    .replace(/^(WATCH LIVE|LIVE UPDATES|LIVE|VIDEO|LISTEN|ANALYSIS|OPINION)\s*:\s*/i, '')
+    .replace(/^(WATCH LIVE|LIVE UPDATES|WATCH|LIVE|VIDEO|LISTEN|ANALYSIS|OPINION)\s*:\s*/i, '')
     .replace(/[.?!]+$/, '')
     .trim();
+}
+
+function extractBestStoryImage(block) {
+  const candidates = [];
+  const tagRegex = /<(?:media:content|media:thumbnail|enclosure)\b([^>]+)>/gi;
+  let match;
+  while ((match = tagRegex.exec(block)) !== null) {
+    const attrs = match[1];
+    const urlMatch = attrs.match(/\burl=["']([^"']+)["']/i);
+    if (!urlMatch) continue;
+    let url = urlMatch[1].replace(/&amp;/g, '&').trim();
+    if (!/^https?:\/\//i.test(url)) continue;
+    if (/tracking|pixel|1x1|gravatar|avatar/i.test(url)) continue;
+
+    // Upgrade BBC small thumbnails to crisp 800px wide images
+    if (url.includes('ichef.bbci.co.uk/ace/standard/240/')) {
+      url = url.replace('/240/', '/800/');
+    }
+
+    const widthMatch = attrs.match(/\bwidth=["'](\d+)["']/i);
+    const width = widthMatch ? Number(widthMatch[1]) : 600;
+    candidates.push({ url, width });
+  }
+
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => b.width - a.width);
+    return candidates[0].url;
+  }
+
+  const imgMatch = block.match(/<img[^>]+src=['"](https?:\/\/[^'"]+)['"]/i);
+  if (imgMatch && !/tracking|pixel|1x1/i.test(imgMatch[1])) {
+    return imgMatch[1].replace(/&amp;/g, '&').trim();
+  }
+
+  return '';
 }
 
 function parseRssItems(xmlText, fallbackSource) {
@@ -369,6 +399,8 @@ function parseRssItems(xmlText, fallbackSource) {
     const rawSource = (block.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || '';
     const rawLink = (block.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '';
     const rawDate = (block.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1] || '';
+    const rawCredit = (block.match(/<media:credit\b[^>]*>([\s\S]*?)<\/media:credit>/i) || [])[1] || '';
+    const rawMediaDesc = (block.match(/<media:description\b[^>]*>([\s\S]*?)<\/media:description>/i) || [])[1] || '';
 
     let title = decodeXmlEntities(rawTitle);
     let source = decodeXmlEntities(rawSource) || fallbackSource;
@@ -389,34 +421,38 @@ function parseRssItems(xmlText, fallbackSource) {
       description: decodeXmlEntities(rawDesc).slice(0, 320),
       source: source || 'U.S. News Wire',
       link: decodeXmlEntities(rawLink),
-      pubDate: decodeXmlEntities(rawDate)
+      pubDate: decodeXmlEntities(rawDate),
+      imageUrl: extractBestStoryImage(block),
+      imageCredit: decodeXmlEntities(rawCredit),
+      imageDesc: decodeXmlEntities(rawMediaDesc)
     });
   }
 
   return items;
 }
 
-async function fetchFeed(url) {
+async function fetchFeed(feedEntry) {
+  const url = typeof feedEntry === 'string' ? feedEntry : feedEntry.url;
+  const label = typeof feedEntry === 'string' ? new URL(url).hostname.replace(/^feeds\.|^www\./, '').toUpperCase() : feedEntry.label;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 9000);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'TheTremendousTimesBot/2.0 (+https://adriangy-bot.github.io/the-tremendous-times/)'
+        'User-Agent': 'TheTremendousTimesBot/2.1 (+https://adriangy-bot.github.io/the-tremendous-times/)'
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
-    const host = new URL(url).hostname.replace(/^feeds\.|^www\./, '');
-    return parseRssItems(xml, host.toUpperCase());
+    return parseRssItems(xml, label);
   } finally {
     clearTimeout(timeout);
   }
 }
 
 const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now)\b/i;
+  /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
 
 function isSuitableForSatire(title) {
   return !SENSITIVE_OR_PROMO_REGEX.test(title);
@@ -424,6 +460,7 @@ function isSuitableForSatire(title) {
 
 async function collectHeadlinesByCategory() {
   const usedTitles = new Set();
+  const usedImages = new Set();
   const result = {};
   let liveFetchedCount = 0;
 
@@ -431,23 +468,28 @@ async function collectHeadlinesByCategory() {
     let pool = [];
 
     if (!OFFLINE) {
-      for (const feedUrl of cat.feeds) {
+      for (const feedEntry of cat.feeds) {
         try {
-          const items = await fetchFeed(feedUrl);
+          const items = await fetchFeed(feedEntry);
           pool.push(...items);
-          if (pool.length >= cat.count * 3) break;
+          if (pool.filter((i) => i.imageUrl).length >= cat.count * 3) break;
         } catch (err) {
-          console.warn(`  [warn] Feed failed (${feedUrl}): ${err.message}`);
+          console.warn(`  [warn] Feed failed (${feedEntry.url || feedEntry}): ${err.message}`);
         }
       }
     }
+
+    // Prioritize items that carry their own real story photo
+    pool.sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl)));
 
     const chosen = [];
     for (const item of pool) {
       if (!isSuitableForSatire(item.title)) continue;
       const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       if (!key || usedTitles.has(key)) continue;
+      if (item.imageUrl && usedImages.has(item.imageUrl)) continue;
       usedTitles.add(key);
+      if (item.imageUrl) usedImages.add(item.imageUrl);
       chosen.push(item);
       liveFetchedCount++;
       if (chosen.length >= cat.count) break;
@@ -741,9 +783,20 @@ function estimateReadTime(paragraphs) {
   return `${mins} MIN READ`;
 }
 
+function buildStoryCaption(item, fallbackImg) {
+  if (item.imageUrl) {
+    if (item.imageDesc && item.imageDesc.length > 20) {
+      const credit = item.imageCredit ? ` (${item.imageCredit})` : ` (${item.source})`;
+      return `${item.imageDesc}${credit}`;
+    }
+    const credit = item.imageCredit ? `Photo: ${item.imageCredit} via ${item.source}` : `Photo via ${item.source}`;
+    return `${credit} — File scene connected to today's report: "${cleanWireTitle(item.title)}."`;
+  }
+  return fallbackImg.caption;
+}
+
 function buildLongFormBuiltin(cat, items, todayShort) {
   const profile = BUILTIN_PROFILES[cat.id] || BUILTIN_PROFILES['tremendous-news'];
-  const usedImages = new Set();
 
   return items.map((item, idx) => {
     const badgeObj = profile.badges[idx % profile.badges.length];
@@ -756,7 +809,9 @@ function buildLongFormBuiltin(cat, items, todayShort) {
     const citizen = CITIZEN_VOICES[(idx + cat.count) % CITIZEN_VOICES.length];
     const expert = EXPERT_VOICES[(idx * 2 + cat.prefix.charCodeAt(0)) % EXPERT_VOICES.length];
 
-    const img = pickUniqueIllustration(cat.id, `${item.title} ${item.description || ''}`, usedImages);
+    const fallbackImg = pickFallbackIllustration(cat.id, `${item.title} ${item.description || ''}`);
+    const imageSrc = item.imageUrl || fallbackImg.path;
+    const imageCaption = buildStoryCaption(item, fallbackImg);
     const cleanTitle = cleanWireTitle(item.title);
     const lowerTopic = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
@@ -801,8 +856,9 @@ function buildLongFormBuiltin(cat, items, todayShort) {
       date: todayShort,
       byline,
       readTime: estimateReadTime(body),
-      image: img.path,
-      imageCaption: img.caption,
+      image: imageSrc,
+      fallbackImage: fallbackImg.path,
+      imageCaption,
       newsPeg: `${item.source} (${todayShort}): ${item.title}`,
       headline,
       subheading,
@@ -922,9 +978,9 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
       throw new Error(`Expected ${items.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
     }
 
-    const usedImages = new Set();
     return aiRows.map((row, idx) => {
-      const img = pickUniqueIllustration(cat.id, `${items[idx].title} ${row.headline || ''}`, usedImages);
+      const item = items[idx];
+      const fallbackImg = pickFallbackIllustration(cat.id, `${item.title} ${row.headline || ''}`);
       const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
       return {
         id: `${cat.prefix}-${idx + 1}`,
@@ -935,10 +991,11 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
         date: todayShort,
         byline: String(row.byline || 'John Barron, Staff Correspondent'),
         readTime: estimateReadTime(body),
-        image: img.path,
-        imageCaption: String(row.imageCaption || img.caption),
-        newsPeg: `${items[idx].source} (${todayShort}): ${items[idx].title}`,
-        headline: String(row.headline || items[idx].title).toUpperCase(),
+        image: item.imageUrl || fallbackImg.path,
+        fallbackImage: fallbackImg.path,
+        imageCaption: String(row.imageCaption || buildStoryCaption(item, fallbackImg)),
+        newsPeg: `${item.source} (${todayShort}): ${item.title}`,
+        headline: String(row.headline || item.title).toUpperCase(),
         subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),
         excerpt: String(row.excerpt || ''),
         quote: String(row.quote || ''),

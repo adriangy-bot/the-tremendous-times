@@ -281,7 +281,8 @@
 
     articlesGrid.innerHTML = list
       .map((article) => {
-        const imgSrc = article.image || fallbackImages[article.category] || './images/whitehouse-podium.jpg';
+        const fallbackSrc = article.fallbackImage || fallbackImages[article.category] || './images/whitehouse-podium.jpg';
+        const imgSrc = article.image || fallbackSrc;
         return `
           <article
             class="article-card ${article.featured ? 'is-featured' : ''}"
@@ -296,6 +297,8 @@
                 src="${escapeHtml(imgSrc)}"
                 alt="${escapeHtml(article.imageCaption || article.headline)}"
                 loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
               />
               <span class="${badgeClass(article.badgeTone)} card-image-badge">${escapeHtml(article.badge)}</span>
             </div>
@@ -327,12 +330,19 @@
     readerHeadline.textContent = article.headline;
     readerByline.innerHTML = `By <strong>${escapeHtml(article.byline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
 
-    const imgSrc = article.image || './images/whitehouse-podium.jpg';
+    const fallbackSrc = article.fallbackImage || './images/whitehouse-podium.jpg';
+    const imgSrc = article.image || fallbackSrc;
     const captionText =
       article.imageCaption || 'Editorial illustration by The Tremendous Times Art Department (The Best Artists).';
     const figureHtml = `
       <figure class="reader-figure">
-        <img class="reader-hero-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(captionText)}" />
+        <img
+          class="reader-hero-img"
+          src="${escapeHtml(imgSrc)}"
+          alt="${escapeHtml(captionText)}"
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';"
+        />
         <figcaption class="reader-caption">${escapeHtml(captionText)}</figcaption>
       </figure>
     `;
