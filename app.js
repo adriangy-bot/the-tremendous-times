@@ -519,7 +519,7 @@
       el.classList.remove('open');
     });
     document.body.style.overflow = '';
-    if (!keepArticleUrl) {
+    if (keepArticleUrl !== true) {
       syncArticleUrl(null);
       document.title = 'The Tremendous Times — The Best Newspaper. Everyone Says So.';
     }
