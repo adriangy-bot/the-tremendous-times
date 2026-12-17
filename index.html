@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261217l" />
+  <link rel="stylesheet" href="./styles.css?v=20261217m" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -110,6 +110,75 @@
     <div id="specialBannerHost"></div>
 
     <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
+
+    <!-- ==================== DAILY EDITORIAL CARTOON & CAPTION CONTEST ==================== -->
+    <section class="broadsheet-feature" id="cartoonSection" aria-labelledby="cartoonHeading">
+      <div class="feature-bar">
+        <div class="feature-bar-left">
+          <span class="feature-kicker">★ THE EDITORIAL FUNNIES DESK ★</span>
+          <h2 class="feature-heading" id="cartoonHeading">🎨 DAILY EDITORIAL CARTOON &amp; CAPTION CONTEST</h2>
+        </div>
+        <div class="cartoon-nav-controls">
+          <button type="button" class="btn-secondary feature-action-btn" id="prevCartoonBtn">← PREVIOUS</button>
+          <span class="cartoon-counter-pill" id="cartoonCounterPill">CARTOON 1 OF 4</span>
+          <button type="button" class="btn-primary feature-action-btn" id="nextCartoonBtn">NEXT CARTOON →</button>
+        </div>
+      </div>
+
+      <div class="cartoon-layout">
+        <figure class="cartoon-frame">
+          <div class="cartoon-art-wrap">
+            <img
+              id="cartoonImage"
+              class="cartoon-image"
+              src="./images/cartoons/emergency-podium.jpg"
+              alt="Editorial cartoon"
+              loading="lazy"
+            />
+          </div>
+          <div class="cartoon-caption-plaque">
+            <span class="cartoon-caption-badge" id="cartoonCaptionBadge">OFFICIAL CARTOONIST CAPTION</span>
+            <figcaption class="cartoon-displayed-caption" id="cartoonDisplayedCaption"></figcaption>
+          </div>
+          <div class="cartoon-credit-bar">
+            <span>🎨 AI-ILLUSTRATED EDITORIAL CARTOON &bull; INK &amp; WATERCOLOR DESK</span>
+            <span id="cartoonEditionTag">EDITION #104</span>
+          </div>
+        </figure>
+
+        <aside class="cartoon-sidebar">
+          <div class="cartoon-info-box">
+            <h3 class="cartoon-title" id="cartoonTitle"></h3>
+            <p class="cartoon-note" id="cartoonNote"></p>
+            <div class="cartoon-reactions" id="cartoonReactions"></div>
+          </div>
+
+          <div class="caption-contest-box">
+            <span class="extra-box-kicker">✍️ READER CAPTION CONTEST</span>
+            <h4 class="caption-contest-heading">SUBMIT YOUR OWN CAPTION</h4>
+            <p class="caption-contest-sub">Type a punchline below to print it live beneath today's cartoon.</p>
+            <form id="captionContestForm" class="caption-form">
+              <input
+                type="text"
+                id="captionInput"
+                class="caption-input"
+                maxlength="160"
+                placeholder='e.g., "Great news, folks—the fire is trending upward!"'
+                aria-label="Enter your satirical cartoon caption"
+                required
+              />
+              <div class="caption-form-actions">
+                <button type="submit" class="btn-primary" id="submitCaptionBtn">★ PRINT MY CAPTION</button>
+                <button type="button" class="btn-secondary" id="resetCaptionBtn">RESTORE OFFICIAL</button>
+              </div>
+            </form>
+            <div class="caption-finalists" id="captionFinalists"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="cartoon-thumbs" id="cartoonThumbs" role="tablist" aria-label="Select an editorial cartoon"></div>
+    </section>
 
     <!-- ==================== FAKE BROADSHEET ADS & CLASSIFIEDS ==================== -->
     <section class="broadsheet-feature" id="classifiedsSection" aria-labelledby="classifiedsHeading">
@@ -375,7 +444,7 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Close archive">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin-top:0;">Select any previous day's edition of <strong>The Tremendous Times</strong> to read its full 36-story front page, breaking ticker, and satirical archive. New editions are archived automatically every morning.</p>
+        <p style="margin-top:0;">Select any previous day's edition of <strong>The Tremendous Times</strong> to read its full 42-story front page, breaking ticker, and satirical archive. New editions are archived automatically every morning.</p>
         <div class="archive-list" id="archiveList"></div>
       </div>
     </div>
@@ -383,7 +452,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./articles.js?v=20261217l"></script>
-  <script src="./app.js?v=20261217l"></script>
+  <script src="./articles.js?v=20261217m"></script>
+  <script src="./app.js?v=20261217m"></script>
 </body>
 </html>

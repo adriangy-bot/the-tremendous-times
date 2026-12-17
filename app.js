@@ -1240,6 +1240,313 @@
     });
   }
 
+  /* ==================== DAILY EDITORIAL CARTOON & CAPTION CONTEST ==================== */
+  const EDITORIAL_CARTOONS = [
+    {
+      id: 'emergency-podium',
+      editionTag: 'CARTOON #104 • BRIEFING DESK',
+      title: 'Everything Is Under Historic Control',
+      image: './images/cartoons/emergency-podium.jpg',
+      alt: 'Editorial cartoon of panicked bureaucrats wheeling a golden podium in front of a burning trash can and flying papers while a smiling spokesperson points at an unlabeled green upward arrow.',
+      note: 'Our press-room sketch artist captured the exact millisecond an emergency podium was deployed to block cameras from noticing the ambient indoor campfire.',
+      officialCaption: '“As you can plainly see from this completely unlabeled green arrow, our minor paperwork warmth is trending 104% upward!”',
+      finalists: [
+        {
+          text: '“Please ignore the desk fire—that is simply our new bipartisan heating initiative.”',
+          author: 'M. Vance • Arlington, VA',
+        },
+        {
+          text: '“Bring out the shinier podium! The regular mahogany one isn’t distracting enough!”',
+          author: 'R. Kowalski • Chicago, IL',
+        },
+      ],
+      baseReactions: { laugh: 412, eyeroll: 189, frame: 94 },
+    },
+    {
+      id: 'monitor-flip',
+      editionTag: 'CARTOON #105 • WALL STREET DESK',
+      title: 'Innovative Q4 Chart Engineering',
+      image: './images/cartoons/monitor-flip.jpg',
+      alt: 'Editorial cartoon of two ecstatic Wall Street analysts on stepladders bolting a financial monitor upside down so a jagged red chart line points steeply upward while a stunned intern holds coffee.',
+      note: 'After three grueling minutes of macroeconomic analysis, senior analysts discovered a bold new Phillips screwdriver strategy to restore bull-market momentum.',
+      officialCaption: '“Relax, kid—once we bolt the TV upside down, the quarterly crash becomes a historic vertical rally!”',
+      finalists: [
+        {
+          text: '“Don’t plug it back in yet—the unplugged screen is outperforming our crypto fund.”',
+          author: 'D. Patel • Jersey City, NJ',
+        },
+        {
+          text: '“Wait until the board sees what happens when we tilt the monitor sideways for ‘flat inflation’.”',
+          author: 'S. Holloway • Austin, TX',
+        },
+      ],
+      baseReactions: { laugh: 528, eyeroll: 142, frame: 131 },
+    },
+    {
+      id: 'sunny-forecast',
+      editionTag: 'CARTOON #106 • METEOROLOGY DESK',
+      title: '100% Certified Beach Weather',
+      image: './images/cartoons/sunny-forecast.jpg',
+      alt: 'Editorial cartoon of a grinning weatherman in sunglasses and a Hawaiian shirt buried waist-deep in snow holding a cardboard smiling sun while two deadpan penguins in scarves hold umbrellas.',
+      note: 'Our Senior Sunshine Correspondent filed this live report from the middle of a Category-5 blizzard after declining to acknowledge the existence of winter.',
+      officialCaption: '“Folks, don’t listen to the biased penguins—this is officially the warmest, sunniest blizzard in American history!”',
+      finalists: [
+        {
+          text: '“Bring sunscreen! The frostbite glare off these snowdrifts is practically tropical!”',
+          author: 'K. Lindqvist • Minneapolis, MN',
+        },
+        {
+          text: '“Even the penguins brought umbrellas, which proves our cardboard sun is doing tremendous work.”',
+          author: 'T. Morales • Denver, CO',
+        },
+      ],
+      baseReactions: { laugh: 486, eyeroll: 164, frame: 118 },
+    },
+    {
+      id: 'ribbon-cutting',
+      editionTag: 'CARTOON #107 • INFRASTRUCTURE DESK',
+      title: 'A Monumental Civic Milestone',
+      image: './images/cartoons/ribbon-cutting.jpg',
+      alt: 'Editorial cartoon of three pompous top-hatted officials wielding giant six-foot golden scissors to cut a red ribbon over a tiny pothole and traffic cone while press photographers snap pictures.',
+      note: 'Following a 14-month feasibility committee and a $2.4 million ceremonial scissors procurement, officials proudly unveiled an orange plastic cone.',
+      officialCaption: '“After six studies and three subcommittees, we are proud to officially inaugurate this historic medium-sized pothole!”',
+      finalists: [
+        {
+          text: '“Next Tuesday we return with even bigger scissors to announce a task force about filling it.”',
+          author: 'L. Jenkins • Boston, MA',
+        },
+        {
+          text: '“Smile for the flashbulbs, gentlemen—the traffic cone only took four legislative sessions!”',
+          author: 'A. Chen • Seattle, WA',
+        },
+      ],
+      baseReactions: { laugh: 395, eyeroll: 221, frame: 109 },
+    },
+  ];
+
+  const cartoonImageEl = document.getElementById('cartoonImage');
+  const cartoonCaptionBadgeEl = document.getElementById('cartoonCaptionBadge');
+  const cartoonDisplayedCaptionEl = document.getElementById('cartoonDisplayedCaption');
+  const cartoonEditionTagEl = document.getElementById('cartoonEditionTag');
+  const cartoonTitleEl = document.getElementById('cartoonTitle');
+  const cartoonNoteEl = document.getElementById('cartoonNote');
+  const cartoonReactionsEl = document.getElementById('cartoonReactions');
+  const cartoonCounterPillEl = document.getElementById('cartoonCounterPill');
+  const cartoonThumbsEl = document.getElementById('cartoonThumbs');
+  const prevCartoonBtn = document.getElementById('prevCartoonBtn');
+  const nextCartoonBtn = document.getElementById('nextCartoonBtn');
+  const captionContestForm = document.getElementById('captionContestForm');
+  const captionInput = document.getElementById('captionInput');
+  const resetCaptionBtn = document.getElementById('resetCaptionBtn');
+  const captionFinalistsEl = document.getElementById('captionFinalists');
+
+  let activeCartoonIdx = 0;
+  let cartoonCaptionState = {};
+  let cartoonReactionState = {};
+
+  try {
+    cartoonCaptionState = JSON.parse(localStorage.getItem('ttt_cartoon_captions_v1') || '{}') || {};
+    cartoonReactionState = JSON.parse(localStorage.getItem('ttt_cartoon_reactions_v1') || '{}') || {};
+  } catch (_) {
+    cartoonCaptionState = {};
+    cartoonReactionState = {};
+  }
+
+  function saveCartoonStorage() {
+    try {
+      localStorage.setItem('ttt_cartoon_captions_v1', JSON.stringify(cartoonCaptionState));
+      localStorage.setItem('ttt_cartoon_reactions_v1', JSON.stringify(cartoonReactionState));
+    } catch (_) {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  function renderCartoon() {
+    if (!cartoonImageEl || !cartoonDisplayedCaptionEl) return;
+
+    const cartoon = EDITORIAL_CARTOONS[activeCartoonIdx] || EDITORIAL_CARTOONS[0];
+    const savedCaption = cartoonCaptionState[cartoon.id] || null;
+    const activeCaptionText = savedCaption ? savedCaption.text : cartoon.officialCaption;
+    const activeCaptionSource = savedCaption ? savedCaption.source : 'official';
+
+    cartoonImageEl.src = cartoon.image;
+    cartoonImageEl.alt = cartoon.alt;
+    cartoonDisplayedCaptionEl.textContent = activeCaptionText;
+
+    if (cartoonCaptionBadgeEl) {
+      if (activeCaptionSource === 'user') {
+        cartoonCaptionBadgeEl.textContent = '★ YOUR CONTEST CAPTION ★';
+        cartoonCaptionBadgeEl.classList.add('is-custom');
+      } else if (activeCaptionSource === 'finalist') {
+        cartoonCaptionBadgeEl.textContent = `★ READER FINALIST (${savedCaption.author}) ★`;
+        cartoonCaptionBadgeEl.classList.add('is-custom');
+      } else {
+        cartoonCaptionBadgeEl.textContent = 'OFFICIAL CARTOONIST CAPTION';
+        cartoonCaptionBadgeEl.classList.remove('is-custom');
+      }
+    }
+
+    if (cartoonEditionTagEl) cartoonEditionTagEl.textContent = cartoon.editionTag;
+    if (cartoonTitleEl) cartoonTitleEl.textContent = cartoon.title;
+    if (cartoonNoteEl) cartoonNoteEl.textContent = cartoon.note;
+    if (cartoonCounterPillEl) {
+      cartoonCounterPillEl.textContent = `CARTOON ${activeCartoonIdx + 1} OF ${EDITORIAL_CARTOONS.length}`;
+    }
+
+    if (cartoonReactionsEl) {
+      const userReacts = cartoonReactionState[cartoon.id] || {};
+      const buttons = [
+        { key: 'laugh', label: '😂 LAUGH', count: cartoon.baseReactions.laugh + (userReacts.laugh ? 1 : 0) },
+        { key: 'eyeroll', label: '🙄 EYE-ROLL', count: cartoon.baseReactions.eyeroll + (userReacts.eyeroll ? 1 : 0) },
+        { key: 'frame', label: '🏆 FRAME THIS', count: cartoon.baseReactions.frame + (userReacts.frame ? 1 : 0) },
+      ];
+      cartoonReactionsEl.innerHTML = buttons
+        .map(
+          (b) => `
+            <button
+              type="button"
+              class="cartoon-react-btn ${userReacts[b.key] ? 'reacted' : ''}"
+              data-cartoon-react="${b.key}"
+              aria-pressed="${Boolean(userReacts[b.key])}"
+            >
+              <span>${b.label}</span>
+              <span>(${b.count})</span>
+            </button>
+          `
+        )
+        .join('');
+    }
+
+    if (captionFinalistsEl) {
+      captionFinalistsEl.innerHTML = `
+        <span class="caption-finalists-label">🏆 CLICK A READER FINALIST TO TEST UNDER THIS CARTOON:</span>
+        <div class="caption-finalist-list">
+          ${cartoon.finalists
+            .map(
+              (f, idx) => `
+                <button
+                  type="button"
+                  class="caption-finalist-btn ${savedCaption && savedCaption.source === 'finalist' && savedCaption.text === f.text ? 'active' : ''}"
+                  data-finalist-idx="${idx}"
+                >
+                  ${escapeHtml(f.text)}
+                  <span class="caption-finalist-author">— ${escapeHtml(f.author)}</span>
+                </button>
+              `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    if (cartoonThumbsEl) {
+      cartoonThumbsEl.innerHTML = EDITORIAL_CARTOONS.map(
+        (c, idx) => `
+          <button
+            type="button"
+            class="cartoon-thumb-btn ${idx === activeCartoonIdx ? 'active' : ''}"
+            data-cartoon-idx="${idx}"
+            role="tab"
+            aria-selected="${idx === activeCartoonIdx}"
+          >
+            <img class="cartoon-thumb-img" src="${c.image}" alt="" loading="lazy" />
+            <span class="cartoon-thumb-title">${idx + 1}. ${escapeHtml(c.title)}</span>
+          </button>
+        `
+      ).join('');
+    }
+  }
+
+  if (prevCartoonBtn) {
+    prevCartoonBtn.addEventListener('click', () => {
+      activeCartoonIdx = (activeCartoonIdx - 1 + EDITORIAL_CARTOONS.length) % EDITORIAL_CARTOONS.length;
+      renderCartoon();
+    });
+  }
+
+  if (nextCartoonBtn) {
+    nextCartoonBtn.addEventListener('click', () => {
+      activeCartoonIdx = (activeCartoonIdx + 1) % EDITORIAL_CARTOONS.length;
+      renderCartoon();
+    });
+  }
+
+  if (cartoonThumbsEl) {
+    cartoonThumbsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cartoon-idx]');
+      if (!btn) return;
+      activeCartoonIdx = Number(btn.getAttribute('data-cartoon-idx')) || 0;
+      renderCartoon();
+    });
+  }
+
+  if (cartoonReactionsEl) {
+    cartoonReactionsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cartoon-react]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-cartoon-react');
+      const cartoon = EDITORIAL_CARTOONS[activeCartoonIdx];
+      if (!cartoon || !key) return;
+      const current = cartoonReactionState[cartoon.id] || {};
+      current[key] = !current[key];
+      cartoonReactionState[cartoon.id] = current;
+      saveCartoonStorage();
+      renderCartoon();
+      const toastMap = {
+        laugh: current[key] ? '😂 LAUGH RECORDED BY THE COMEDY AUDITORS!' : 'LAUGH WITHDRAWN.',
+        eyeroll: current[key] ? '🙄 HISTORIC EYE-ROLL LOGGED IN THE ARCHIVES!' : 'EYE-ROLL WITHDRAWN.',
+        frame: current[key] ? '🏆 ADDED TO THE GOLD-PLATED HALL OF CARTOONS!' : 'REMOVED FROM FRAME.',
+      };
+      showToast(toastMap[key] || 'REACTION UPDATED!');
+    });
+  }
+
+  if (captionContestForm && captionInput) {
+    captionContestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = captionInput.value.trim();
+      if (!raw) return;
+      const formatted = /^[“"']/.test(raw) ? raw : `“${raw}”`;
+      const cartoon = EDITORIAL_CARTOONS[activeCartoonIdx];
+      cartoonCaptionState[cartoon.id] = {
+        source: 'user',
+        text: formatted,
+      };
+      saveCartoonStorage();
+      captionInput.value = '';
+      renderCartoon();
+      showToast('✍️ YOUR CAPTION IS NOW PRINTED IN THE SUNDAY EDITION!');
+    });
+  }
+
+  if (resetCaptionBtn) {
+    resetCaptionBtn.addEventListener('click', () => {
+      const cartoon = EDITORIAL_CARTOONS[activeCartoonIdx];
+      delete cartoonCaptionState[cartoon.id];
+      saveCartoonStorage();
+      renderCartoon();
+      showToast('🎨 RESTORED OFFICIAL CARTOONIST CAPTION!');
+    });
+  }
+
+  if (captionFinalistsEl) {
+    captionFinalistsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-finalist-idx]');
+      if (!btn) return;
+      const cartoon = EDITORIAL_CARTOONS[activeCartoonIdx];
+      const finalist = cartoon && cartoon.finalists[Number(btn.getAttribute('data-finalist-idx'))];
+      if (!finalist) return;
+      cartoonCaptionState[cartoon.id] = {
+        source: 'finalist',
+        text: finalist.text,
+        author: finalist.author,
+      };
+      saveCartoonStorage();
+      renderCartoon();
+      showToast(`🏆 PREVIEWING FINALIST CAPTION BY ${finalist.author.toUpperCase()}!`);
+    });
+  }
+
   // Support deep-linking to a section (?category=...) or modal (?modal=...) from awards.html
   try {
     const params = new URLSearchParams(window.location.search);
@@ -1260,6 +1567,7 @@
   renderTicker();
   renderCategoryTabs();
   renderArticles();
+  renderCartoon();
   renderClassifieds();
   renderHoroscopes();
   renderPoll();
