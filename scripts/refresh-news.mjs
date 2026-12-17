@@ -1255,39 +1255,61 @@ async function callGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
   const candidates = await discoverGeminiModels();
   const startIdx = Math.max(0, candidates.indexOf(activeGeminiModel));
+  const ordered = [...candidates.slice(startIdx), ...candidates.slice(0, startIdx)];
+  let lastErr = new Error('No available Gemini generateContent model accepted the request');
 
-  for (let i = startIdx; i < Math.min(candidates.length, startIdx + 4); i++) {
-    const model = candidates[i];
+  for (const model of ordered.slice(0, 6)) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      signal: AbortSignal.timeout(55000),
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.92,
-          maxOutputTokens: 8192
-        }
-      })
+    const makePayload = (withThinkingOff) => ({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.92,
+        maxOutputTokens: 8192,
+        ...(withThinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+      }
     });
-    if (res.status === 404 || res.status === 400) {
-      const errBody = await res.text().catch(() => '');
-      console.warn(`  [gemini] Model ${model} unavailable (HTTP ${res.status}: ${errBody.slice(0, 120)}); trying next model...`);
-      continue;
+
+    for (const withThinkingOff of [true, false]) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          signal: AbortSignal.timeout(45000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(makePayload(withThinkingOff))
+        });
+
+        if (res.status === 400 && withThinkingOff) {
+          // Model may not accept thinkingBudget: 0; retry same model without thinkingConfig
+          continue;
+        }
+        if (res.status === 404 || res.status === 400 || res.status === 429 || res.status === 503 || res.status === 500) {
+          const errBody = await res.text().catch(() => '');
+          lastErr = new Error(`Gemini HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`);
+          console.warn(`  [gemini] ${model} returned HTTP ${res.status}; switching to next available Flash model...`);
+          break;
+        }
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => '');
+          throw new Error(`Gemini HTTP ${res.status} (${model})${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
+        }
+
+        activeGeminiModel = model;
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        return extractJsonArray(text);
+      } catch (err) {
+        lastErr = err;
+        if (/timeout|abort|fetch failed/i.test(err.message)) {
+          console.warn(`  [gemini] ${model} timed out; switching to next available Flash model...`);
+          break;
+        }
+        if (!withThinkingOff) throw err;
+      }
     }
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => '');
-      throw new Error(`Gemini HTTP ${res.status} (${model})${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
-    }
-    activeGeminiModel = model;
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    return extractJsonArray(text);
   }
 
-  throw new Error('No available Gemini generateContent model accepted the request');
+  throw lastErr;
 }
 
 async function callOpenAI(prompt) {
