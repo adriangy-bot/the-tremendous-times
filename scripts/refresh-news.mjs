@@ -1115,11 +1115,64 @@ function buildLongFormBuiltin(cat, items, todayShort, globalOffset = 0, dateSalt
 // ============================================================================
 
 const AI_BATCH_SIZE = 3;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const CONFIGURED_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim();
+const OPENAI_MODEL = (process.env.OPENAI_MODEL || 'gpt-4o-mini').trim();
+let geminiCandidateModels = null;
+let activeGeminiModel = CONFIGURED_GEMINI_MODEL || 'gemini-flash-latest';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function discoverGeminiModels() {
+  if (geminiCandidateModels) return geminiCandidateModels;
+  const apiKey = process.env.GEMINI_API_KEY;
+  const preferred = [];
+  if (CONFIGURED_GEMINI_MODEL) preferred.push(CONFIGURED_GEMINI_MODEL);
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`,
+      { signal: AbortSignal.timeout(15000) }
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const models = (data.models || [])
+        .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map((m) => String(m.name || '').replace(/^models\//, ''))
+        .filter((name) => /^gemini-/i.test(name) && !/(tts|image|audio|embedding|vision|robotics|computer-use|aqa|bisheng|veo|lyria|gemma)/i.test(name));
+
+      const scoreModel = (name) => {
+        let s = 0;
+        if (/flash-latest$/i.test(name)) s += 120;
+        const ver = name.match(/^gemini-(\d+(?:\.\d+)?)/i);
+        if (ver) s += parseFloat(ver[1]) * 30;
+        if (/flash/i.test(name)) s += 40;
+        if (/lite/i.test(name)) s -= 15;
+        if (/preview|exp/i.test(name)) s -= 5;
+        if (/pro/i.test(name)) s += 10;
+        return s;
+      };
+
+      models.sort((a, b) => scoreModel(b) - scoreModel(a));
+      for (const m of models) {
+        if (!preferred.includes(m)) preferred.push(m);
+      }
+      if (models.length > 0) {
+        console.log(`  [gemini] Discovered available models: ${models.slice(0, 6).join(', ')}`);
+      }
+    }
+  } catch (err) {
+    console.warn(`  [warn] Gemini model discovery failed (${err.message}); using fallback list.`);
+  }
+
+  for (const fallback of ['gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']) {
+    if (!preferred.includes(fallback)) preferred.push(fallback);
+  }
+  geminiCandidateModels = preferred;
+  activeGeminiModel = preferred[0];
+  console.log(`  [gemini] Selected model: ${activeGeminiModel}`);
+  return geminiCandidateModels;
 }
 
 function extractJsonArray(rawText) {
@@ -1190,7 +1243,7 @@ async function fetchWithRetry(fn, label, maxAttempts = 3) {
       lastErr = err;
       const retryable = /HTTP (429|500|502|503|504)|timeout|fetch failed|JSON/i.test(err.message);
       if (!retryable || attempt === maxAttempts) break;
-      const delayMs = attempt * 3500;
+      const delayMs = attempt * 4000;
       console.warn(`  [retry] ${label} attempt ${attempt} failed (${err.message}); waiting ${delayMs}ms...`);
       await sleep(delayMs);
     }
@@ -1200,27 +1253,41 @@ async function fetchWithRetry(fn, label, maxAttempts = 3) {
 
 async function callGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    signal: AbortSignal.timeout(45000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.92,
-        maxOutputTokens: 8192
-      }
-    })
-  });
-  if (!res.ok) {
-    const errBody = await res.text().catch(() => '');
-    throw new Error(`Gemini HTTP ${res.status}${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
+  const candidates = await discoverGeminiModels();
+  const startIdx = Math.max(0, candidates.indexOf(activeGeminiModel));
+
+  for (let i = startIdx; i < Math.min(candidates.length, startIdx + 4); i++) {
+    const model = candidates[i];
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      signal: AbortSignal.timeout(55000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.92,
+          maxOutputTokens: 8192
+        }
+      })
+    });
+    if (res.status === 404 || res.status === 400) {
+      const errBody = await res.text().catch(() => '');
+      console.warn(`  [gemini] Model ${model} unavailable (HTTP ${res.status}: ${errBody.slice(0, 120)}); trying next model...`);
+      continue;
+    }
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      throw new Error(`Gemini HTTP ${res.status} (${model})${errBody ? `: ${errBody.slice(0, 140)}` : ''}`);
+    }
+    activeGeminiModel = model;
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    return extractJsonArray(text);
   }
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  return extractJsonArray(text);
+
+  throw new Error('No available Gemini generateContent model accepted the request');
 }
 
 async function callOpenAI(prompt) {
