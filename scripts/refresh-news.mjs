@@ -23,6 +23,22 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  UNIQUE_BYLINES,
+  UNIQUE_PUNCHES,
+  UNIQUE_SUBHEADINGS,
+  UNIQUE_QUOTES,
+  UNIQUE_DESC_TAGS,
+  UNIQUE_EXCERPTS,
+  UNIQUE_LEADS,
+  UNIQUE_OFFICIAL_SPIN,
+  UNIQUE_ESCALATIONS,
+  UNIQUE_EXPERTS,
+  UNIQUE_CITIZENS,
+  UNIQUE_RIVAL_ROASTS,
+  UNIQUE_CLOSERS,
+  UNIQUE_FACT_GENERATORS
+} from './satire-pools.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1008,18 +1024,33 @@ function buildPhotoAttribution(item, aiImg) {
   };
 }
 
-function buildLongFormBuiltin(cat, items, todayShort) {
+function buildLongFormBuiltin(cat, items, todayShort, globalOffset = 0, dateSalt = 0) {
   const profile = BUILTIN_PROFILES[cat.id] || BUILTIN_PROFILES['tremendous-news'];
   const usedInCategory = new Set();
+  const sliceLen = items.length || 1;
+  const pickSlot = (pool, idx, shift) => {
+    const localIdx = (idx + dateSalt + shift) % sliceLen;
+    return pool[(globalOffset + localIdx) % pool.length];
+  };
 
   return items.map((item, idx) => {
-    const seed = idx + cat.prefix.charCodeAt(0) + cat.prefix.charCodeAt(1);
     const badgeObj = profile.badges[idx % profile.badges.length];
-    const byline = profile.bylines[idx % profile.bylines.length];
-    const punch = profile.punches[idx % profile.punches.length];
-    const quote = profile.quotes[idx % profile.quotes.length];
-    const subheading = profile.subheadings[idx % profile.subheadings.length];
     const dateline = profile.datelines[idx % profile.datelines.length];
+
+    const byline = pickSlot(UNIQUE_BYLINES, idx, 0);
+    const punch = pickSlot(UNIQUE_PUNCHES, idx, 1);
+    const quote = pickSlot(UNIQUE_QUOTES, idx, 2);
+    const subheading = pickSlot(UNIQUE_SUBHEADINGS, idx, 3);
+    const descTag = pickSlot(UNIQUE_DESC_TAGS, idx, 4);
+    const excerptFn = pickSlot(UNIQUE_EXCERPTS, idx, 1);
+    const leadFn = pickSlot(UNIQUE_LEADS, idx, 0);
+    const spinFn = pickSlot(UNIQUE_OFFICIAL_SPIN, idx, 2);
+    const escalationFn = pickSlot(UNIQUE_ESCALATIONS, idx, 3);
+    const expertFn = pickSlot(UNIQUE_EXPERTS, idx, 4);
+    const citizenFn = pickSlot(UNIQUE_CITIZENS, idx, 1);
+    const rivalRoast = pickSlot(UNIQUE_RIVAL_ROASTS, idx, 2);
+    const kickerFn = pickSlot(UNIQUE_CLOSERS, idx, 3);
+    const factsFn = pickSlot(UNIQUE_FACT_GENERATORS, idx, 4);
 
     const aiImg = pickAiIllustration(cat.id, item.title, usedInCategory);
     const photo = buildPhotoAttribution(item, aiImg);
@@ -1027,43 +1058,28 @@ function buildLongFormBuiltin(cat, items, todayShort) {
     const inlineTopic = formatInlineTopic(cleanTitle);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
 
-    const excerptStyles = [
-      `Responding to fresh reports from ${item.source} that ${inlineTopic}, officials unveiled a brave new spin strategy: insisting it's actually a historic triumph if you squint hard enough and skip the fine print.`,
-      `After ${item.source} reported that ${inlineTopic}, Washington and corporate PR teams immediately sprang into action—not to fix anything, obviously, but to argue furiously over who deserves credit for the mess.`,
-      `With ${item.source} reporting that ${inlineTopic}, experts confirmed the situation has officially crossed the rare threshold where satire writers can simply copy the facts and clock out early.`
-    ];
-    const excerpt = excerptStyles[seed % excerptStyles.length];
+    const excerpt = excerptFn(item.source, inlineTopic);
 
     const cleanDesc = (item.description || '').replace(/[.?!]+$/, '').trim();
     const descSnippet =
       cleanDesc.length > 45 && !cleanDesc.toLowerCase().startsWith(cleanTitle.toLowerCase().slice(0, 30))
-        ? ` Early wire dispatches added: "${cleanDesc}"—a revelation spokespeople promptly rebranded as "bold, dynamic momentum."`
+        ? ` Early dispatches noted: "${cleanDesc}"${descTag}`
         : '';
 
-    const leadFn = LEAD_OPENERS[seed % LEAD_OPENERS.length];
-    const spinFn = OFFICIAL_SPIN_PARAS[(seed + 1) % OFFICIAL_SPIN_PARAS.length];
-    const expertFn = EXPERT_ROASTS[(seed + 2) % EXPERT_ROASTS.length];
-    const citizenFn = CITIZEN_REACTIONS[(seed + 3) % CITIZEN_REACTIONS.length];
-    const rivalRoast = RIVAL_MEDIA_ROASTS[(seed + 2) % RIVAL_MEDIA_ROASTS.length];
-    const kickerFn = CLOSING_KICKERS[(seed + 1) % CLOSING_KICKERS.length];
-
     const shortTopicRef = cleanTitle.length > 72 ? `${cleanTitle.slice(0, 69)}...` : cleanTitle;
+    const shortFactRef = shortTopicRef.length > 48 ? `${shortTopicRef.slice(0, 45)}...` : shortTopicRef;
 
     const body = [
       leadFn(dateline, item.source, inlineTopic, descSnippet),
       spinFn(shortTopicRef),
-      getTopicComedyRiff(cleanTitle),
+      escalationFn(item.source, shortTopicRef),
       expertFn(shortTopicRef),
       citizenFn(inlineTopic.slice(0, 75)),
       rivalRoast,
       kickerFn(dateline)
     ];
 
-    const facts = [
-      `0 — Number of officials caught voluntarily admitting "yeah, we probably could have handled that better."`,
-      `${12 + (seed % 28)} Minutes — Time elapsed between the ${item.source} report dropping and the first fundraising email blaming the other side.`,
-      `104% — Share of Americans who read "${shortTopicRef.slice(0, 48)}${shortTopicRef.length > 48 ? '...' : ''}" and immediately muttered, "Of course."`
-    ];
+    const facts = factsFn(item.source, shortFactRef);
 
     return {
       id: `${cat.prefix}-${idx + 1}`,
@@ -1186,9 +1202,9 @@ function resolveProvider() {
   return 'builtin';
 }
 
-async function generateCategoryArticles(cat, items, todayShort, provider) {
+async function generateCategoryArticles(cat, items, todayShort, provider, globalOffset = 0, dateSalt = 0) {
   if (provider === 'builtin') {
-    return buildLongFormBuiltin(cat, items, todayShort);
+    return buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt);
   }
 
   try {
@@ -1230,7 +1246,7 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
     });
   } catch (err) {
     console.warn(`  [warn] ${provider} failed for ${cat.id} (${err.message}); falling back to builtin engine.`);
-    return buildLongFormBuiltin(cat, items, todayShort);
+    return buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt);
   }
 }
 
@@ -1289,11 +1305,14 @@ async function main() {
   const { byCategory, liveFetchedCount } = await collectHeadlinesByCategory();
   console.log(`  Headlines collected: 36 (${liveFetchedCount} live RSS, ${36 - liveFetchedCount} fallback seeds)`);
 
+  const dateSalt = now.getDate() + now.getMonth() * 31;
   const allArticles = [];
+  let globalOffset = 0;
   for (const cat of CATEGORIES) {
     const catItems = byCategory[cat.id] || [];
-    const generated = await generateCategoryArticles(cat, catItems, todayShort, provider);
+    const generated = await generateCategoryArticles(cat, catItems, todayShort, provider, globalOffset, dateSalt);
     allArticles.push(...generated);
+    globalOffset += catItems.length;
   }
 
   const avgWords = Math.round(
