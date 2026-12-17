@@ -3,13 +3,15 @@
  * THE TREMENDOUS TIMES — Automated Daily News Refresh Script
  *
  * Fetches today's top U.S. news from public RSS feeds across 7 beats,
- * transforms them into 36 Tremendous Times satirical articles (preserving the
- * exact 7/5/5/7/6/3/3 category counts), and regenerates articles.js & articles.json.
+ * pairs every story with a unique bespoke editorial illustration from ./images/,
+ * writes long-form 7-paragraph (~550-word) satirical broadsheet articles with
+ * subheadings, pull quotes, and "By The Numbers" factboxes, and regenerates
+ * articles.js & articles.json.
  *
  * Modes:
  *   - Gemini AI mode:   set GEMINI_API_KEY (uses gemini-2.5-flash)
  *   - OpenAI AI mode:   set OPENAI_API_KEY (uses gpt-4o-mini)
- *   - Built-in mode:    zero-dependency local satire engine (default fallback)
+ *   - Built-in mode:    zero-dependency local long-form satire engine (default)
  *
  * Usage:
  *   node scripts/refresh-news.mjs
@@ -45,8 +47,8 @@ Options:
   --help, -h             Show this help message
 
 Environment Variables (Optional):
-  GEMINI_API_KEY         Enables AI satire generation via Gemini 2.5 Flash
-  OPENAI_API_KEY         Enables AI satire generation via OpenAI GPT-4o-mini
+  GEMINI_API_KEY         Enables AI long-form satire generation via Gemini 2.5 Flash
+  OPENAI_API_KEY         Enables AI long-form satire generation via OpenAI GPT-4o-mini
 `);
   process.exit(0);
 }
@@ -54,6 +56,136 @@ Environment Variables (Optional):
 const DRY_RUN = args.has('--dry-run');
 const OFFLINE = args.has('--offline');
 const providerArg = [...args].find((a) => a.startsWith('--provider='))?.split('=')[1] || 'auto';
+
+// ============================================================================
+// Curated Bespoke Editorial Illustration Library (14 Unique 16:9 Artworks)
+// ============================================================================
+
+const ILLUSTRATION_LIBRARY = [
+  {
+    id: 'whitehouse-podium',
+    path: './images/whitehouse-podium.jpg',
+    keywords: /\b(white house|president|trump|briefing|cabinet|executive order|oval office|press secretary|administration|florida|mar-a-lago|veto)\b/i,
+    caption: 'Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.'
+  },
+  {
+    id: 'capitol-clock',
+    path: './images/capitol-clock.jpg',
+    keywords: /\b(congress|senate|house|speaker|lawmaker|bill|capitol|democrat|republican|fisa|legislation|committee|subcommittee|shutdown|deadline|hearing|testif)\b/i,
+    caption: 'Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.'
+  },
+  {
+    id: 'ai-robots',
+    path: './images/ai-robots.jpg',
+    keywords: /\b(ai|artificial intelligence|robot|chatbot|openai|anthropic|meta|nvidia|google|silicon valley|algorithm|software|tech|cyber|shredded|data center)\b/i,
+    caption: 'Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.'
+  },
+  {
+    id: 'wallstreet-charts',
+    path: './images/wallstreet-charts.jpg',
+    keywords: /\b(dow|s&p|nasdaq|stock|wall street|trader|market|investor|shares|rally|selloff|tech stocks|vix|crypto|bitcoin|equity)\b/i,
+    caption: 'Editorial illustration: Floor traders demonstrate the newly patented 180-degree monitor inversion technique to restore bullish chart trajectories.'
+  },
+  {
+    id: 'fed-vault',
+    path: './images/fed-vault.jpg',
+    keywords: /\b(fed|federal reserve|interest rate|inflation|ppi|cpi|warsh|powell|treasury|dollar|mortgage|recession|central bank|yield|gdp|economy|economic)\b/i,
+    caption: 'Editorial illustration: Central bankers carefully weigh America\'s unstoppable iced-latte habit against traditional monetary restraint.'
+  },
+  {
+    id: 'global-summit',
+    path: './images/global-summit.jpg',
+    keywords: /\b(g20|summit|nato|un|united nations|diplomat|macron|europe|britain|uk|canada|france|germany|ukraine|russia|allies|foreign|leader|miami|doral)\b/i,
+    caption: 'Editorial illustration: World leaders test forearm endurance beside a high-gloss golden lectern during coastal summit photo ops.'
+  },
+  {
+    id: 'supreme-court',
+    path: './images/supreme-court.jpg',
+    keywords: /\b(supreme court|scotus|judge|justice|court|lawsuit|sue|legal|attorney|doj|prison|trial|appeal|defamation|constitution|ruling|oath)\b/i,
+    caption: 'Editorial illustration: Clerks install an industrial espresso machine directly atop towering winter dockets outside the courthouse.'
+  },
+  {
+    id: 'space-rocket',
+    path: './images/space-rocket.jpg',
+    keywords: /\b(space|spacex|starlink|rocket|nasa|mars|orbit|satellite|pentagon|defense|aerospace|launch|moon|airline|aviation|flight)\b/i,
+    caption: 'Editorial illustration: Federal auditors affix a ceremonial crimson parking clamp to an orbital booster pending Subcommittee Form 402-B.'
+  },
+  {
+    id: 'covfefe-desk',
+    path: './images/covfefe-desk.jpg',
+    keywords: /\b(covfefe|midnight|late-night|social media|post|viral|timeline|2026|book|library|dictionary|language|typo|sleep|night|holiday)\b/i,
+    caption: 'Editorial illustration: Ambient covfefe steam rises across an ornate midnight study while overnight fact-checkers stay on high alert.'
+  },
+  {
+    id: 'winter-sunshine',
+    path: './images/winter-sunshine.jpg',
+    keywords: /\b(weather|storm|snow|blizzard|wind|cold|winter|rain|fog|el nino|forecast|temperature|climate|hurricane|heat|flood|boston|seattle|california)\b/i,
+    caption: 'Editorial illustration: Chief meteorologists hold firm to a 100% sunshine outlook despite minor gusts and airborne lawn decor.'
+  },
+  {
+    id: 'media-press',
+    path: './images/media-press.jpg',
+    keywords: /\b(media|press|journalist|news|bbc|cnn|poll|gallup|survey|traffic|substack|newspaper|broadcast|reporter|water|fact check|ratings)\b/i,
+    caption: 'Editorial illustration: Investigative broadsheet inspectors deploy an oversized brass lens to verify that rival papers lack sufficient gold stars.'
+  },
+  {
+    id: 'trade-ships',
+    path: './images/trade-ships.jpg',
+    keywords: /\b(trade|tariff|china|xi|chip|semiconductor|export|import|oil|gas|energy|supply chain|port|cargo|farm|farmer|agriculture|bailout)\b/i,
+    caption: 'Editorial illustration: Mega-freighters haul towering golden microchips into harbor while diplomats wave enthusiastically from the pier.'
+  },
+  {
+    id: 'grocery-cart',
+    path: './images/grocery-cart.jpg',
+    keywords: /\b(price|grocery|bread|egg|retail|shop|consumer|recall|food|diaper|family|cost|housing|rent|healthcare|billing|maternity|hospital|cost of living)\b/i,
+    caption: 'Editorial illustration: Shoppers marvel at a luxury-trimmed grocery cart overflowing with fiercely priced breakfast staples.'
+  },
+  {
+    id: 'opinion-podium',
+    path: './images/opinion-podium.jpg',
+    keywords: /\b(opinion|op-ed|debate|editorial|essay|psychologist|therapy|school|student|sport|culture|essay|critic|column|viewpoint|divided)\b/i,
+    caption: 'Editorial illustration: Pundits assemble around the velvet opinion soapbox armed with brass megaphones and 100% certainty.'
+  }
+];
+
+const CATEGORY_DEFAULT_IMAGES = {
+  'tremendous-news': ['whitehouse-podium', 'capitol-clock', 'supreme-court', 'space-rocket', 'trade-ships', 'grocery-cart', 'media-press'],
+  'perfect-opinions': ['opinion-podium', 'ai-robots', 'capitol-clock', 'grocery-cart', 'media-press'],
+  'economy': ['wallstreet-charts', 'fed-vault', 'grocery-cart', 'trade-ships', 'whitehouse-podium'],
+  'world-news': ['global-summit', 'trade-ships', 'ai-robots', 'whitehouse-podium', 'space-rocket', 'capitol-clock', 'media-press'],
+  'fake-news-corner': ['media-press', 'supreme-court', 'opinion-podium', 'wallstreet-charts', 'ai-robots', 'whitehouse-podium'],
+  'covfefe-watch': ['covfefe-desk', 'ai-robots', 'media-press'],
+  'weather': ['winter-sunshine', 'global-summit', 'trade-ships']
+};
+
+function pickUniqueIllustration(catId, headlineText, usedInCategory) {
+  // 1. Try best keyword match not yet used in this category
+  for (const img of ILLUSTRATION_LIBRARY) {
+    if (!usedInCategory.has(img.id) && img.keywords.test(headlineText)) {
+      usedInCategory.add(img.id);
+      return img;
+    }
+  }
+  // 2. Fall back to category-curated default sequence (still unique per category)
+  const preferred = CATEGORY_DEFAULT_IMAGES[catId] || [];
+  for (const id of preferred) {
+    if (!usedInCategory.has(id)) {
+      const found = ILLUSTRATION_LIBRARY.find((img) => img.id === id);
+      if (found) {
+        usedInCategory.add(found.id);
+        return found;
+      }
+    }
+  }
+  // 3. Any remaining unused illustration
+  for (const img of ILLUSTRATION_LIBRARY) {
+    if (!usedInCategory.has(img.id)) {
+      usedInCategory.add(img.id);
+      return img;
+    }
+  }
+  return ILLUSTRATION_LIBRARY[0];
+}
 
 // ============================================================================
 // Category Schema & Public U.S. News RSS Feeds
@@ -149,7 +281,6 @@ const CATEGORIES = [
   }
 ];
 
-// Fallback seed headlines used only when --offline is passed or all RSS feeds are unreachable
 const OFFLINE_SEEDS = {
   'tremendous-news': [
     { title: 'White House defends extended Florida working retreat after major summit', source: 'U.S. Wire' },
@@ -204,7 +335,7 @@ const OFFLINE_SEEDS = {
 };
 
 // ============================================================================
-// Lightweight Zero-Dependency RSS/Atom Parser
+// Lightweight Zero-Dependency RSS/Atom Parser + Sensitivity Filter
 // ============================================================================
 
 function decodeXmlEntities(str = '') {
@@ -218,6 +349,13 @@ function decodeXmlEntities(str = '') {
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanWireTitle(title) {
+  return title
+    .replace(/^(WATCH LIVE|LIVE UPDATES|LIVE|VIDEO|LISTEN|ANALYSIS|OPINION)\s*:\s*/i, '')
+    .replace(/[.?!]+$/, '')
     .trim();
 }
 
@@ -235,7 +373,6 @@ function parseRssItems(xmlText, fallbackSource) {
     let title = decodeXmlEntities(rawTitle);
     let source = decodeXmlEntities(rawSource) || fallbackSource;
 
-    // Google News appends " - Publisher Name" to titles
     const dashIdx = title.lastIndexOf(' - ');
     if (dashIdx > 25 && !rawSource) {
       source = title.slice(dashIdx + 3).trim();
@@ -244,11 +381,12 @@ function parseRssItems(xmlText, fallbackSource) {
       title = title.slice(0, dashIdx).trim();
     }
 
+    title = cleanWireTitle(title);
     if (!title || title.length < 18) continue;
 
     items.push({
       title,
-      description: decodeXmlEntities(rawDesc).slice(0, 260),
+      description: decodeXmlEntities(rawDesc).slice(0, 320),
       source: source || 'U.S. News Wire',
       link: decodeXmlEntities(rawLink),
       pubDate: decodeXmlEntities(rawDate)
@@ -265,7 +403,7 @@ async function fetchFeed(url) {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'TheTremendousTimesBot/1.0 (+https://tremendoustimes.local)'
+        'User-Agent': 'TheTremendousTimesBot/2.0 (+https://adriangy-bot.github.io/the-tremendous-times/)'
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -277,7 +415,6 @@ async function fetchFeed(url) {
   }
 }
 
-// Automatically skip tragic violent crime, fatalities, obituaries, and podcast promos
 const SENSITIVE_OR_PROMO_REGEX =
   /\b(murder|homicide|killed|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|morning edition|up first|podcast|favorite interviews|listen now)\b/i;
 
@@ -316,7 +453,6 @@ async function collectHeadlinesByCategory() {
       if (chosen.length >= cat.count) break;
     }
 
-    // Backfill from offline seeds if any feed was unreachable or short
     if (chosen.length < cat.count) {
       const fallbackList = OFFLINE_SEEDS[cat.id] || [];
       for (const seed of fallbackList) {
@@ -335,11 +471,12 @@ async function collectHeadlinesByCategory() {
 }
 
 // ============================================================================
-// Built-In Zero-Dependency Satire Transformer
+// Built-In Long-Form Broadsheet Satire Engine (7 Paragraphs, ~550 Words Each)
 // ============================================================================
 
 const BUILTIN_PROFILES = {
   'tremendous-news': {
+    datelines: ['WASHINGTON', 'CAPITOL HILL', 'WEST PALM BEACH, Fla.', 'ARLINGTON, Va.', 'WASHINGTON'],
     badges: [
       { label: 'BREAKING', tone: 'crimson' },
       { label: 'EXCLUSIVE', tone: 'crimson' },
@@ -349,25 +486,36 @@ const BUILTIN_PROFILES = {
     ],
     bylines: [
       'John Barron, Chief Tremendous Correspondent',
-      'David Dennison, Washington Desk',
+      'David Dennison, Senior Washington Desk',
       'Baron Von Scoop, White House Press Pool',
-      'Carol Miller, National Affairs Beat',
-      'Chad Sterling, Beltway Correspondent'
+      'Carol Miller, National Affairs Bureau',
+      'Chad Sterling, Beltway Investigations'
     ],
     punches: [
       'OFFICIALS CALL IT "THE MOST HISTORIC THING EVER SEEN IN WASHINGTON"',
       'LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED',
       'EVERYONE AGREES IT IS "FRANKLY UNPRECEDENTED, BELIEVE ME"',
       'PRESS OFFICE DESCRIBES DEVELOPMENTS AS "VERY COOL, VERY LEGAL"',
-      'INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE MEMO'
+      'INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE 400-PAGE MEMO',
+      'CABLE NEWS PANELS IMMEDIATELY BOOK 14 RETIRED ANALYSTS TO SHOUT AT EACH OTHER',
+      'BRIEFING ROOM INSTALLS EXTRA SPOTLIGHTS TO CAPTURE THE MOMENT'
+    ],
+    subheadings: [
+      'INSIDE THE EMERGENCY BRIEFING ROOM',
+      'BIPARTISAN CONFUSION REACHES HISTORIC HIGHS',
+      'THE PAPERWORK THAT SHOOK CAPITOL HILL',
+      'EXPERTS WEIGH IN WITH CONFLICTING CHARTS',
+      'WHAT HAPPENS NEXT (NOBODY ACTUALLY KNOWS)'
     ],
     quotes: [
-      '"People are calling me from all over the country saying they have never seen a headline this tremendous."',
-      '"We looked at the briefing binder, nodded very firmly, and immediately scheduled a victory lap."',
-      '"Look, other nations wish they had drama with ratings this strong. Total blockbuster!"'
+      '"People are calling me from all over the country—big, strong people with tears in their eyes—saying they have never seen a headline this tremendous."',
+      '"We opened the 400-page briefing binder, admired the heavy cream cardstock, nodded firmly, and immediately scheduled a victory lap."',
+      '"Look, other democracies wish they had legislative plot twists with ratings this strong. Total blockbuster!"',
+      '"We formed an exploratory committee to decide whether we need a task force to investigate the working group. That\'s called efficiency."'
     ]
   },
   'perfect-opinions': {
+    datelines: ['NEW YORK', 'BOSTON', 'SAN FRANCISCO', 'WASHINGTON', 'PALM BEACH'],
     badges: [
       { label: 'OP-ED', tone: 'navy' },
       { label: 'EDITORIAL', tone: 'crimson' },
@@ -378,92 +526,136 @@ const BUILTIN_PROFILES = {
       'A Completely Unbiased Columnist',
       'Prof. Reginald Bigly, Institute of Great Ideas',
       'The Tremendous Editorial Board',
-      'Tiffany Goldleaf, Culture & Discourse'
+      'Tiffany Goldleaf, Culture & Discourse',
+      'Dewey Decimal, Modern Civilization Desk'
     ],
     punches: [
       'AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US',
       'PROVEN 104% CORRECT BY OUR COMPLETELY OBJECTIVE BREAK ROOM',
-      'EXPERTS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER',
-      'WHY EVERY MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST'
+      'THINK TANKS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER',
+      'WHY EVERY 90-MINUTE MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST',
+      'A BOLD PROPOSAL TO SOLVE EVERYTHING BEFORE LUNCH'
+    ],
+    subheadings: [
+      'WHY THE OLD EXPERTS GOT IT COMPLETELY BACKWARDS',
+      'THE CASE FOR MAXIMUM CONFIDENCE',
+      'A LESSON FROM OUR OWN EDITORIAL BREAK ROOM',
+      'WHERE COMMON SENSE GOES FROM HERE'
     ],
     quotes: [
-      '"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense."',
-      '"We asked three pundits and a golden retriever—unanimous agreement across the board."'
+      '"When you strip away all the low-energy footnotes and peer-reviewed hesitation, the answer is obvious to anyone with tremendous common sense."',
+      '"We asked three television pundits, a retired golf caddy, and a golden retriever—unanimous agreement across the board."',
+      '"Frankly, the real crisis in America today is people whispering in lowercase when they should be speaking in 72-point bold."'
     ]
   },
   'economy': {
+    datelines: ['NEW YORK', 'WALL STREET', 'WASHINGTON', 'CHICAGO', 'DALLAS'],
     badges: [
       { label: 'MARKET WATCH', tone: 'crimson' },
       { label: 'FED WATCH', tone: 'navy' },
       { label: 'INFLATION', tone: 'crimson' },
-      { label: 'RETAIL REPORT', tone: 'gold' }
+      { label: 'RETAIL REPORT', tone: 'gold' },
+      { label: 'TREASURY', tone: 'navy' }
     ],
     bylines: [
       'Sterling Bullmarket, Wall Street Desk',
       'Basis Pointon, Central Bank Bureau',
       'Penny Pricetag, Inflation & Vibes Beat',
-      'Mallory Checkout, Consumer Affairs'
+      'Mallory Checkout, Consumer Spending Desk',
+      'Arthur Ledger, Macroeconomic Forecasts'
     ],
     punches: [
       'WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET',
       'ECONOMISTS BLAME "VERY ENTHUSIASTIC PRICE TAGS AND STUBBORN ICED LATTES"',
       'FED SIGNALS 13 MORE WORDS OF TOUGH LOVE BEFORE LUNCH',
-      'CHARTS GOING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE'
+      'CHARTS MOVING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE',
+      'ANALYSTS DEBUT NEW METRIC EXCLUDING EVERYTHING THAT COSTS MONEY'
+    ],
+    subheadings: [
+      'WALL STREET DEPLOYS EMERGENCY CHART GEOMETRY',
+      'INSIDE THE CENTRAL BANK VIBE CHECK',
+      'MAIN STREET SHOPPERS REFUSE TO COOPERATE',
+      'THE FORECAST FOR EARLY 2027'
     ],
     quotes: [
-      '"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles."',
-      '"We replaced boring decimals with pure Wall Street Vibes—markets immediately applauded."'
+      '"If you squint at the ticker, rotate the monitor 180 degrees, and ignore every crimson arrow, this economy is soaring straight through the ceiling tiles."',
+      '"We replaced boring decimals with pure Wall Street Vibes—within four minutes, three algorithmic bots bought 800 tons of gold confetti."',
+      '"Every time we save twelve dollars at the gas pump, we immediately spend forty-seven dollars on seasonal candles. The Fed doesn\'t control my heart."'
     ]
   },
   'world-news': {
+    datelines: ['MIAMI', 'GENEVA', 'BRUSSELS', 'OTTAWA', 'LONDON', 'TOKYO', 'NEW YORK'],
     badges: [
       { label: 'GLOBAL SUMMIT', tone: 'crimson' },
       { label: 'DIPLOMACY', tone: 'navy' },
       { label: 'TRADE DESK', tone: 'gold' },
-      { label: 'WORLD WATCH', tone: 'crimson' }
+      { label: 'WORLD WATCH', tone: 'crimson' },
+      { label: 'EXCLUSIVE', tone: 'navy' }
     ],
     bylines: [
       'Henriette Diplomat, International Bureau',
       'Silicon Wok, Pacific Trade Desk',
       'Gordon Maple, Northern Affairs',
-      'Geneva Policy Correspondent'
+      'Gina Geneva, United Nations Correspondent',
+      'Atlas Mercer, Global Cartography Beat'
     ],
     punches: [
       'WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH',
       'FOREIGN DELEGATIONS PRAISE OUR "NOTICEABLY SHINIER PODIUM"',
-      'DIPLOMATS AGREE TO RECONVENING RIGHT AFTER SOMEONE FINDS THE EVITE',
-      'GLOBAL COMMENTATORS CALL IT "THE GREATEST SUMMIT SINCE LAST TUESDAY"'
+      'DIPLOMATS AGREE TO RECONVENE RIGHT AFTER SOMEONE CHECKS THEIR SPAM FOLDER',
+      'GLOBAL COMMENTATORS CALL IT "THE GREATEST SUMMIT SINCE LAST TUESDAY"',
+      'TRANSLATORS SWITCH TO AVIATOR SUNGLASSES TO SURVIVE THE LECTERN GLARE',
+      'ALLIES AGREE ON ONE THING: NOBODY LIKES AIRPORT TRAFFIC'
+    ],
+    subheadings: [
+      'BEHIND CLOSED DOORS AT THE SUMMIT TABLE',
+      'HANDSHAKES, TARIFFS, AND THE MENU TRANSCRIPT',
+      'HOW FOREIGN CAPITALS ARE REACTING',
+      'NEXT STEPS FOR GLOBAL DIPLOMACY'
     ],
     quotes: [
-      '"Every foreign leader pulled us aside during coffee break and whispered, \'Nobody throws a summit like you folks.\'"',
-      '"Talks were very warm, very productive, and only slightly delayed by airport traffic."'
+      '"Every foreign leader pulled us aside during coffee break and whispered, \'Nobody throws a summit with lighting this flattering.\'"',
+      '"Talks were very warm, very productive, and only briefly interrupted when two delegations argued over who got the corner buffet table."',
+      '"We promised to install guardrails on the count of three—one, two, two-and-a-half..."'
     ]
   },
   'fake-news-corner': {
+    datelines: ['NEW YORK', 'WASHINGTON', 'DORAL, Fla.', 'LOS ANGELES', 'BOSTON'],
     badges: [
       { label: 'FACT CHECK', tone: 'crimson' },
       { label: 'MEDIA WATCH', tone: 'navy' },
       { label: 'POLLING', tone: 'gold' },
-      { label: 'EXPOSED', tone: 'crimson' }
+      { label: 'EXPOSED', tone: 'crimson' },
+      { label: 'LEGAL BEAT', tone: 'navy' }
     ],
     bylines: [
       'Veritas Checker, Department of Total Accuracy',
       'Inkwell Scoop, Broadsheet Inspector',
       'Numbers McGee, Chief Pollster',
-      'Clicky McMetrics, Audience Desk'
+      'Clicky McMetrics, Audience Analytics',
+      'Gavel & Robe, Courts & Media Desk'
     ],
     punches: [
       'RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF',
       'RIVAL OUTLETS CAUGHT USING "EXTREMELY LOW ENERGY FONTS"',
       'POLL SHOWS 104% OF READERS TRUST US MORE THAN BASIC ARITHMETIC',
-      'ANONYMOUS SOURCES CONFIRM ANONYMOUS SOURCES ARE "VERY SUSPICIOUS"'
+      'ANONYMOUS SOURCES CONFIRM ANONYMOUS SOURCES ARE "VERY SUSPICIOUS"',
+      'PRESS TENT DEMANDS ANSWERS AND COMPLIMENTARY BEVERAGES'
+    ],
+    subheadings: [
+      'OUR RIGOROUS FOUR-GOLD-STAR INVESTIGATION',
+      'WHAT RIVAL NEWSPAPERS WON\'T TELL YOU',
+      'BREAKING DOWN THE 104% POLL NUMBERS',
+      'THE OFFICIAL BROADSHEET RULING'
     ],
     quotes: [
-      '"We checked every single fact by asking everyone in our hallway—four out of four gold stars!"',
-      '"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0."'
+      '"We checked every single fact by asking everyone in our hallway and two guys outside a bagel shop—four out of four gold stars!"',
+      '"Other publishers hit you with a paywall and three popups just to read bad news; we give you pure gold-starred satire for $0."',
+      '"When a broadsheet is this tremendous, 100% simply isn\'t enough percentage to hold all the reader satisfaction."'
     ]
   },
   'covfefe-watch': {
+    datelines: ['WASHINGTON', 'MENLO PARK, Calif.', 'PALM BEACH, Fla.'],
     badges: [
       { label: 'EMERGENCY', tone: 'crimson' },
       { label: 'LINGUISTICS', tone: 'navy' },
@@ -472,19 +664,25 @@ const BUILTIN_PROFILES = {
     bylines: [
       'Dr. Espresso Covfefe, Linguistic Crisis Desk',
       'Lexicon Scanner, Overnight Bureau',
-      'Archivist Prime, Shift-Lock Desk'
+      'Archivist Prime, Shift-Lock Chronology Desk'
     ],
     punches: [
       'OVERNIGHT COPY EDITORS SWITCH TO TRIPLE-SHOT ESPRESSO SHIFTS',
       'STRATEGIC COVFEFE RESERVE PLACED ON CODE-GOLD STANDBY',
       'OXFORD DICTIONARY STILL SEARCHING FOR A DEFINITION'
     ],
+    subheadings: [
+      'MIDNIGHT MONITORS FLASH CODE-GOLD',
+      'LINGUISTS SCRAMBLE TO DECODE THE LATEST SIGNALS',
+      'INSIDE THE STRATEGIC COVFEFE BUNKER'
+    ],
     quotes: [
-      '"When midnight hits and the Shift key starts glowing, anything can enter the English language by sunrise."',
-      '"Only a small group of people truly know what today\'s breaking covfefe means—and they aren\'t talking."'
+      '"When 2:14 AM rolls around and the Shift key starts glowing, practically anything can enter the English language before sunrise."',
+      '"Only a small group of people truly know what today\'s breaking covfefe means—and they are still refusing to share the Wi-Fi password."'
     ]
   },
   'weather': {
+    datelines: ['NATIONAL WEATHER DESK', 'BOSTON', 'SEATTLE', 'SACRAMENTO, Calif.'],
     badges: [
       { label: 'FORECAST', tone: 'gold' },
       { label: 'STORM WATCH', tone: 'crimson' },
@@ -493,19 +691,43 @@ const BUILTIN_PROFILES = {
     bylines: [
       'Stormy Clearsky, Chief Tremendous Meteorologist',
       'Gale Force, National Gust Bureau',
-      'Foggy Sunshine, Barometer Desk'
+      'Foggy Sunshine, Barometer & Vibes Desk'
     ],
     punches: [
       'OFFICIALS REBRAND INCOMING WEATHER AS "100% CHAMPIONSHIP SUNSHINE"',
       'WIND ADVISORY DISMISSED AS "COMPLIMENTARY BLOW-DRY FOR COMMUTERS"',
       'METEOROLOGISTS ADMIT PACKING BOTH A PARKA AND SUNGLASSES IS MANDATORY'
     ],
+    subheadings: [
+      'RADAR MAPS VS. OFFICIAL OPTIMISM',
+      'HOW COMMUTERS ARE BRACING FOR "AGGRESSIVE CONFETTI"',
+      'YOUR SEVEN-DAY TREMENDOUS OUTLOOK'
+    ],
     quotes: [
-      '"Those aren\'t storm clouds—that\'s dramatic patriotic shading making our skies look extra cinematic!"',
-      '"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the barometer."'
+      '"Those aren\'t storm clouds—that\'s dramatic patriotic shading making our skies look extra cinematic on high-definition radar!"',
+      '"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the sun and our barometer."'
     ]
   }
 };
+
+const CITIZEN_VOICES = [
+  { name: 'Gary Henderson', desc: 'a 48-year-old middle manager from Columbus, Ohio, who paused halfway through buttering an English muffin to read the push alert' },
+  { name: 'Brenda Kowalski', desc: 'a suburban bookstore clerk in Naperville, Illinois, who has kept a laminated bingo card of 2026 headlines taped beside her register since February' },
+  { name: 'Marcus Delgado', desc: 'a commuter waiting on a delayed train platform outside Boston while clutching a large iced coffee in 29-degree wind' },
+  { name: 'Diane Whitaker', desc: 'a retired high-school civics teacher in Phoenix who insists she used to spend two weeks explaining checks and balances and now just points at the news ticker' },
+  { name: 'Trevor Vance', desc: 'a freelance graphic designer in Austin who watched the story unfold across four open browser tabs and a group chat named "Is This Real?"' },
+  { name: 'Sandra Patel', desc: 'a small-business bakery owner in Raleigh, North Carolina, who briefly checked her oven thermometer to make sure reality hadn\'t overheated' },
+  { name: 'Kevin O\'Malley', desc: 'a veteran airport gate agent in Denver who has witnessed every flavor of American panic and ranks this week comfortably in the top three' }
+];
+
+const EXPERT_VOICES = [
+  { name: 'Dr. Barnaby Fudge', title: 'Senior Fellow at the Center for Extremely Confident Predictions' },
+  { name: 'Prof. Evelyn Marbles', title: 'Chair of Modern Broadsheet Studies at Georgetown' },
+  { name: 'Harrison Sterling III', title: 'Managing Director of Speculative Charts & Vibes Analytics' },
+  { name: 'Dr. Sheila Bandwidth', title: 'Chief Policy Strategist at the Institute for Urgent Subcommittees' },
+  { name: 'Col. Winston Podium', title: 'Veteran Beltway Communications Consultant' },
+  { name: 'Prof. Martin Barometer', title: 'Distinguished Chair of Applied Optimism & Forecasting' }
+];
 
 function formatDateShort(dateObj) {
   return dateObj
@@ -513,26 +735,61 @@ function formatDateShort(dateObj) {
     .toUpperCase();
 }
 
-function buildSatireWithBuiltin(cat, items, todayShort) {
+function estimateReadTime(paragraphs) {
+  const words = paragraphs.join(' ').trim().split(/\s+/).length;
+  const mins = Math.max(3, Math.round(words / 110));
+  return `${mins} MIN READ`;
+}
+
+function buildLongFormBuiltin(cat, items, todayShort) {
   const profile = BUILTIN_PROFILES[cat.id] || BUILTIN_PROFILES['tremendous-news'];
+  const usedImages = new Set();
 
   return items.map((item, idx) => {
     const badgeObj = profile.badges[idx % profile.badges.length];
     const byline = profile.bylines[idx % profile.bylines.length];
     const punch = profile.punches[idx % profile.punches.length];
     const quote = profile.quotes[idx % profile.quotes.length];
+    const subheading = profile.subheadings[idx % profile.subheadings.length];
+    const dateline = profile.datelines[idx % profile.datelines.length];
 
-    const cleanTitle = item.title.replace(/[.?!]+$/, '');
+    const citizen = CITIZEN_VOICES[(idx + cat.count) % CITIZEN_VOICES.length];
+    const expert = EXPERT_VOICES[(idx * 2 + cat.prefix.charCodeAt(0)) % EXPERT_VOICES.length];
+
+    const img = pickUniqueIllustration(cat.id, `${item.title} ${item.description || ''}`, usedImages);
+    const cleanTitle = cleanWireTitle(item.title);
+    const lowerTopic = cleanTitle.charAt(0).toLowerCase() + cleanTitle.slice(1);
     const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
 
     const excerpt =
-      `Reacting swiftly to reports that ${cleanTitle.toLowerCase()}, officials unveiled a bold new talking point ` +
-      `insisting everything is "going tremendously, possibly better than at any point in recorded broadsheet history."`;
+      `Reacting swiftly to breaking reports from ${item.source} that ${lowerTopic}, insiders unveiled an ambitious ` +
+      `new talking point insisting everything is "going tremendously, possibly better than at any point in recorded broadsheet history."`;
+
+    const descSnippet =
+      item.description && item.description.length > 45 && !item.description.toLowerCase().startsWith(cleanTitle.toLowerCase().slice(0, 30))
+        ? ` Early dispatches noted that ${item.description.replace(/[.?!]+$/, '')}, a detail that sent staffers sprinting toward the nearest decorative easel.`
+        : '';
 
     const body = [
-      `WASHINGTON — Breaking developments rippled across cable news panels today following reports from ${item.source} that ${cleanTitle.toLowerCase()}.`,
-      `Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually "an unprecedented triumph" if you hold the chart under flattering lighting.`,
-      `Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock.`
+      `${dateline} — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from ${item.source} that ${lowerTopic}.${descSnippet} Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.`,
+
+      `According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration\'s immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode "a historic triumph that frankly nobody thought was even possible until about twenty minutes ago." A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.`,
+
+      `Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as "Operation Tremendous Success" or "The Golden Upgrade"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.`,
+
+      `Outside analysts wasted zero time turning the story into a full-contact seminar. "${cleanTitle} is the kind of generational curveball we normally only see right before a major holiday travel weekend," explained ${expert.name}, ${expert.title}. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, ${expert.name.split(' ').pop()} predicted the fallout would generate "at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner."`,
+
+      `Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. "${citizen.name.split(' ')[0]} here—I just wanted to finish my coffee before having to become an instant expert on this," sighed ${citizen.name}. "At this point I don\'t even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure."`,
+
+      `Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as "appears to suggest." By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.`,
+
+      `As evening settled over ${dateline}, officials promised a comprehensive follow-up briefing "very soon, probably right after everyone finishes arguing about the previous briefing." Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history.`
+    ];
+
+    const facts = [
+      `104% — Percentage of break-room respondents rating today\'s coverage of "${cleanTitle.slice(0, 52)}${cleanTitle.length > 52 ? '...' : ''}" as historically tremendous.`,
+      `14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today\'s reaction.`,
+      `42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two.`
     ];
 
     return {
@@ -543,25 +800,29 @@ function buildSatireWithBuiltin(cat, items, todayShort) {
       featured: idx === 0,
       date: todayShort,
       byline,
-      readTime: `${2 + (idx % 3)} MIN READ`,
+      readTime: estimateReadTime(body),
+      image: img.path,
+      imageCaption: img.caption,
       newsPeg: `${item.source} (${todayShort}): ${item.title}`,
       headline,
+      subheading,
       excerpt,
       quote,
+      facts,
       body
     };
   });
 }
 
 // ============================================================================
-// Optional AI Satire Mode (Gemini 2.5 Flash or OpenAI GPT-4o-mini)
+// Optional AI Long-Form Satire Mode (Gemini 2.5 Flash or OpenAI GPT-4o-mini)
 // ============================================================================
 
 function buildAiPrompt(cat, items, todayShort) {
   const numbered = items.map((it, i) => `${i + 1}. [${it.source}] ${it.title}`).join('\n');
-  return `You are the head comedy writer for "The Tremendous Times", a playful, witty, clearly labeled U.S. satire broadsheet newspaper (like The Onion meets exaggerated superlative tabloid headlines).
+  return `You are the head comedy writer for "The Tremendous Times", a sharp, witty, clearly labeled U.S. satire broadsheet newspaper (like The Onion meets exaggerated superlative tabloid headlines).
 
-Rewrite the following ${items.length} real U.S. news headlines from ${todayShort} for the section "${cat.label}" into sharp, original, funny satirical newspaper articles. Keep the humor clever, light-hearted, and clearly parody (no hate speech, defamation, or cruelty).
+Rewrite the following ${items.length} real U.S. news headlines from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, original, hilarious satirical newspaper feature articles. Keep the humor clever, light-hearted, and clearly parody (no hate speech, defamation, or cruelty).
 
 Real headlines:
 ${numbered}
@@ -573,9 +834,20 @@ Return ONLY valid JSON: an array of exactly ${items.length} objects matching thi
     "badgeTone": "crimson" | "navy" | "gold",
     "byline": "Funny satirical reporter name and beat",
     "headline": "PUNCHY ALL-CAPS SATIRICAL HEADLINE",
-    "excerpt": "2-sentence witty newspaper summary excerpt",
+    "subheading": "PUNCHY ALL-CAPS MID-ARTICLE SUBHEADING",
+    "imageCaption": "Witty 1-sentence satirical newspaper illustration caption matching the story",
+    "excerpt": "2-sentence witty newspaper summary excerpt for the front-page card",
     "quote": "\"Funny exaggerated pull quote in quotes\"",
-    "body": ["Paragraph 1 with dateline", "Paragraph 2", "Paragraph 3"]
+    "facts": ["Funny stat #1", "Funny stat #2", "Funny stat #3"],
+    "body": [
+      "Paragraph 1 (with ALL-CAPS CITY DATELINE — substantial 65-85 words)",
+      "Paragraph 2 (official reaction / briefing scene, 65-85 words)",
+      "Paragraph 3 (absurd escalation / behind-the-scenes details, 65-85 words)",
+      "Paragraph 4 (satirical expert or think-tank quote & analysis, 65-85 words)",
+      "Paragraph 5 (everyday American man-on-the-street reaction, 65-85 words)",
+      "Paragraph 6 (broader comedic fallout / rival comparison, 65-85 words)",
+      "Paragraph 7 (punchy deadpan broadsheet closing kicker, 55-75 words)"
+    ]
   }
 ]`;
 }
@@ -640,7 +912,7 @@ function resolveProvider() {
 
 async function generateCategoryArticles(cat, items, todayShort, provider) {
   if (provider === 'builtin') {
-    return buildSatireWithBuiltin(cat, items, todayShort);
+    return buildLongFormBuiltin(cat, items, todayShort);
   }
 
   try {
@@ -650,24 +922,33 @@ async function generateCategoryArticles(cat, items, todayShort, provider) {
       throw new Error(`Expected ${items.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
     }
 
-    return aiRows.map((row, idx) => ({
-      id: `${cat.prefix}-${idx + 1}`,
-      category: cat.id,
-      badge: String(row.badge || 'BREAKING').toUpperCase().slice(0, 20),
-      badgeTone: ['crimson', 'navy', 'gold'].includes(row.badgeTone) ? row.badgeTone : 'crimson',
-      featured: idx === 0,
-      date: todayShort,
-      byline: String(row.byline || 'John Barron, Staff Correspondent'),
-      readTime: `${2 + (idx % 3)} MIN READ`,
-      newsPeg: `${items[idx].source} (${todayShort}): ${items[idx].title}`,
-      headline: String(row.headline || items[idx].title).toUpperCase(),
-      excerpt: String(row.excerpt || ''),
-      quote: String(row.quote || ''),
-      body: Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')]
-    }));
+    const usedImages = new Set();
+    return aiRows.map((row, idx) => {
+      const img = pickUniqueIllustration(cat.id, `${items[idx].title} ${row.headline || ''}`, usedImages);
+      const body = Array.isArray(row.body) && row.body.length > 0 ? row.body.map(String) : [String(row.excerpt || '')];
+      return {
+        id: `${cat.prefix}-${idx + 1}`,
+        category: cat.id,
+        badge: String(row.badge || 'BREAKING').toUpperCase().slice(0, 20),
+        badgeTone: ['crimson', 'navy', 'gold'].includes(row.badgeTone) ? row.badgeTone : 'crimson',
+        featured: idx === 0,
+        date: todayShort,
+        byline: String(row.byline || 'John Barron, Staff Correspondent'),
+        readTime: estimateReadTime(body),
+        image: img.path,
+        imageCaption: String(row.imageCaption || img.caption),
+        newsPeg: `${items[idx].source} (${todayShort}): ${items[idx].title}`,
+        headline: String(row.headline || items[idx].title).toUpperCase(),
+        subheading: String(row.subheading || 'INSIDE THE DEVELOPING STORY').toUpperCase(),
+        excerpt: String(row.excerpt || ''),
+        quote: String(row.quote || ''),
+        facts: Array.isArray(row.facts) && row.facts.length > 0 ? row.facts.map(String).slice(0, 3) : [],
+        body
+      };
+    });
   } catch (err) {
     console.warn(`  [warn] ${provider} failed for ${cat.id} (${err.message}); falling back to builtin engine.`);
-    return buildSatireWithBuiltin(cat, items, todayShort);
+    return buildLongFormBuiltin(cat, items, todayShort);
   }
 }
 
@@ -718,7 +999,7 @@ async function main() {
     .toUpperCase();
   const provider = resolveProvider();
 
-  console.log(`★ THE TREMENDOUS TIMES — Daily News Refresh`);
+  console.log(`★ THE TREMENDOUS TIMES — Daily News Refresh (Long-Form Illustrated Edition)`);
   console.log(`  Date:     ${dateLabel}`);
   console.log(`  Provider: ${provider} ${OFFLINE ? '(offline seeds)' : '(live U.S. RSS feeds)'}`);
   console.log(`  Mode:     ${DRY_RUN ? 'DRY RUN (no files written)' : 'WRITE'}`);
@@ -733,6 +1014,10 @@ async function main() {
     allArticles.push(...generated);
   }
 
+  const avgWords = Math.round(
+    allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
+  );
+
   const payload = {
     edition: {
       dateLabel,
@@ -740,7 +1025,8 @@ async function main() {
       generatedAt: now.toISOString(),
       provider,
       liveHeadlinesUsed: liveFetchedCount,
-      totalArticles: allArticles.length
+      totalArticles: allArticles.length,
+      avgWordsPerArticle: avgWords
     },
     categories: CATEGORIES.map(({ id, label, navLabel, description }) => ({
       id,
@@ -780,10 +1066,10 @@ async function main() {
   };
 
   if (DRY_RUN) {
+    console.log(`  Average article length: ~${avgWords} words (7 paragraphs each)`);
     console.log('\nSample generated front-page headlines:');
     allArticles.slice(0, 7).forEach((a, i) => {
-      console.log(`  ${i + 1}. [${a.badge}] ${a.headline}`);
-      console.log(`     Peg: ${a.newsPeg}`);
+      console.log(`  ${i + 1}. [${a.badge}] (${a.image}) ${a.headline}`);
     });
     console.log('\nDry run complete. No files were modified.');
     return;
@@ -800,8 +1086,8 @@ async function main() {
   await fs.writeFile(jsonTmp, JSON.stringify(payload, null, 2) + '\n', 'utf8');
   await fs.rename(jsonTmp, jsonPath);
 
-  console.log(`\n✓ Refreshed ${allArticles.length} stories -> ${jsPath}`);
-  console.log(`✓ Saved JSON snapshot       -> ${jsonPath}`);
+  console.log(`\n✓ Refreshed ${allArticles.length} illustrated long-form stories (~${avgWords} words avg) -> ${jsPath}`);
+  console.log(`✓ Saved JSON snapshot -> ${jsonPath}`);
 }
 
 main().catch((err) => {

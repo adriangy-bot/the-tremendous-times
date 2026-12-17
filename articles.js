@@ -6,10 +6,11 @@
 window.TREMENDOUS_EDITION = {
   "dateLabel": "THURSDAY, DECEMBER 17, 2026",
   "dateShort": "DEC 17, 2026",
-  "generatedAt": "2026-12-17T14:23:06.952Z",
+  "generatedAt": "2026-12-17T14:46:16.350Z",
   "provider": "builtin",
   "liveHeadlinesUsed": 36,
-  "totalArticles": 36
+  "totalArticles": 36,
+  "avgWordsPerArticle": 541
 };
 
 window.TREMENDOUS_CATEGORIES = [
@@ -59,7 +60,7 @@ window.TREMENDOUS_CATEGORIES = [
 
 window.TREMENDOUS_TICKER = [
   {
-    "text": "TRUMP VETOES EPSTEIN BILL. AND, SCOTUS TO HEAR DOJ'S APPEAL OF E. JEAN CARROLL'S CASE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
+    "text": "FEDERAL PRISONS ARE AT A BREAKING POINT. THE HEAD OF THE SYSTEM SAYS HE HAS A PLAN — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
     "articleId": "tn-1"
   },
   {
@@ -79,7 +80,7 @@ window.TREMENDOUS_TICKER = [
     "articleId": "cw-1"
   },
   {
-    "text": "NEW WINTER STORM WATCH ISSUED AS 2 FEET OF HEAVY SNOW, 45 MPH WINDS APPROACH THE PACIFIC NORTHWEST — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
+    "text": "NATIONAL WEATHER SERVICE WARNS OF POTENTIAL DISRUPTIVE CHRISTMAS EVE AND CHRISTMAS DAY STORM IMPACTS ACROSS MARYLAND, D.C., AND VIRGINIA — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
     "articleId": "we-1"
   }
 ];
@@ -93,15 +94,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "John Barron, Chief Tremendous Correspondent",
-    "readTime": "2 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
-    "headline": "TRUMP VETOES EPSTEIN BILL. AND, SCOTUS TO HEAR DOJ'S APPEAL OF E. JEAN CARROLL'S CASE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
-    "excerpt": "Reacting swiftly to reports that trump vetoes epstein bill. and, scotus to hear doj's appeal of e. jean carroll's case, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+    "readTime": "5 MIN READ",
+    "image": "./images/supreme-court.jpg",
+    "imageCaption": "Editorial illustration: Clerks install an industrial espresso machine directly atop towering winter dockets outside the courthouse.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Federal prisons are at a breaking point. The head of the system says he has a plan",
+    "headline": "FEDERAL PRISONS ARE AT A BREAKING POINT. THE HEAD OF THE SYSTEM SAYS HE HAS A PLAN — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
+    "subheading": "INSIDE THE EMERGENCY BRIEFING ROOM",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that federal prisons are at a breaking point. The head of the system says he has a plan, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"People are calling me from all over the country—big, strong people with tears in their eyes—saying they have never seen a headline this tremendous.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Federal prisons are at a breaking point. The head of...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that trump vetoes epstein bill. and, scotus to hear doj's appeal of e. jean carroll's case.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that federal prisons are at a breaking point. The head of the system says he has a plan. Early dispatches noted that Staff shortages at federal prisons are at what the employee union calls \"a catastrophic point.\" NPR toured a prison with the head of the Bureau of Prisons, who laid out plans for improving conditions, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Federal prisons are at a breaking point. The head of the system says he has a plan is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Gary here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Gary Henderson. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -111,16 +124,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "David Dennison, Washington Desk",
-    "readTime": "3 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Federal prisons are at a breaking point. The head of the system says he has a plan",
-    "headline": "FEDERAL PRISONS ARE AT A BREAKING POINT. THE HEAD OF THE SYSTEM SAYS HE HAS A PLAN — LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED",
-    "excerpt": "Reacting swiftly to reports that federal prisons are at a breaking point. the head of the system says he has a plan, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We looked at the briefing binder, nodded very firmly, and immediately scheduled a victory lap.\"",
+    "byline": "David Dennison, Senior Washington Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/whitehouse-podium.jpg",
+    "imageCaption": "Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+    "headline": "COMMERCE SECRETARY HOWARD LUTNICK TESTIFIES TO SENATE AMID NVIDIA SCANDAL — LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED",
+    "subheading": "BIPARTISAN CONFUSION REACHES HISTORIC HIGHS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We opened the 400-page briefing binder, admired the heavy cream cardstock, nodded firmly, and immediately scheduled a victory lap.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Commerce Secretary Howard Lutnick testifies to Senat...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that federal prisons are at a breaking point. the head of the system says he has a plan.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "CAPITOL HILL — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal. Early dispatches noted that Lutnick will be questioned about how the Trump administration enforced export controls and what senior officials knew about chip smuggling to China, amid the ongoing scandal surrounding semiconductor giant Nvidia, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Brenda here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Brenda Kowalski. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over CAPITOL HILL, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -131,15 +156,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Baron Von Scoop, White House Press Pool",
-    "readTime": "4 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
-    "headline": "WATCH LIVE: COMMERCE SECRETARY HOWARD LUTNICK TESTIFIES TO SENATE AMID NVIDIA SCANDAL — EVERYONE AGREES IT IS \"FRANKLY UNPRECEDENTED, BELIEVE ME\"",
-    "excerpt": "Reacting swiftly to reports that watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Look, other nations wish they had drama with ratings this strong. Total blockbuster!\"",
+    "readTime": "5 MIN READ",
+    "image": "./images/capitol-clock.jpg",
+    "imageCaption": "Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Swing voters weigh in on Nvidia scandal",
+    "headline": "SWING VOTERS WEIGH IN ON NVIDIA SCANDAL — EVERYONE AGREES IT IS \"FRANKLY UNPRECEDENTED, BELIEVE ME\"",
+    "subheading": "THE PAPERWORK THAT SHOOK CAPITOL HILL",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that swing voters weigh in on Nvidia scandal, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Look, other democracies wish they had legislative plot twists with ratings this strong. Total blockbuster!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Swing voters weigh in on Nvidia scandal\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that watch live: commerce secretary howard lutnick testifies to senate amid nvidia scandal.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WEST PALM BEACH, Fla. — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that swing voters weigh in on Nvidia scandal. Early dispatches noted that As Commerce Secretary Howard Lutnick takes questions about the Nvidia scandal in the U.S. Senate, NPR checks in with swing voters to see what they think of it all, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Swing voters weigh in on Nvidia scandal is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Marcus here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Marcus Delgado. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WEST PALM BEACH, Fla., officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -149,16 +186,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Carol Miller, National Affairs Beat",
-    "readTime": "2 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Swing voters weigh in on Nvidia scandal",
-    "headline": "SWING VOTERS WEIGH IN ON NVIDIA SCANDAL — PRESS OFFICE DESCRIBES DEVELOPMENTS AS \"VERY COOL, VERY LEGAL\"",
-    "excerpt": "Reacting swiftly to reports that swing voters weigh in on nvidia scandal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+    "byline": "Carol Miller, National Affairs Bureau",
+    "readTime": "5 MIN READ",
+    "image": "./images/ai-robots.jpg",
+    "imageCaption": "Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Former U.S.trade official discusses Lutnick's role in Nvidia and export controls",
+    "headline": "FORMER U.S.TRADE OFFICIAL DISCUSSES LUTNICK'S ROLE IN NVIDIA AND EXPORT CONTROLS — PRESS OFFICE DESCRIBES DEVELOPMENTS AS \"VERY COOL, VERY LEGAL\"",
+    "subheading": "EXPERTS WEIGH IN WITH CONFLICTING CHARTS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that former U.S.trade official discusses Lutnick's role in Nvidia and export controls, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We formed an exploratory committee to decide whether we need a task force to investigate the working group. That's called efficiency.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Former U.S.trade official discusses Lutnick's role i...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that swing voters weigh in on nvidia scandal.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "ARLINGTON, Va. — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that former U.S.trade official discusses Lutnick's role in Nvidia and export controls. Early dispatches noted that NPR's Michel Martin speaks with former Deputy Assistant U.S. Trade Representative Emily Kilcrease about Commerce Secretary Howard Lutnick and Nvidia AI chips that wound up in China, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Former U.S.trade official discusses Lutnick's role in Nvidia and export controls is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Diane here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Diane Whitaker. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over ARLINGTON, Va., officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -168,16 +217,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "gold",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Chad Sterling, Beltway Correspondent",
-    "readTime": "3 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Former U.S.trade official discusses Lutnick's role in Nvidia and export controls",
-    "headline": "FORMER U.S.TRADE OFFICIAL DISCUSSES LUTNICK'S ROLE IN NVIDIA AND EXPORT CONTROLS — INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE MEMO",
-    "excerpt": "Reacting swiftly to reports that former u.s.trade official discusses lutnick's role in nvidia and export controls, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We looked at the briefing binder, nodded very firmly, and immediately scheduled a victory lap.\"",
+    "byline": "Chad Sterling, Beltway Investigations",
+    "readTime": "5 MIN READ",
+    "image": "./images/space-rocket.jpg",
+    "imageCaption": "Editorial illustration: Federal auditors affix a ceremonial crimson parking clamp to an orbital booster pending Subcommittee Form 402-B.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): A Trump order led to an English-only federal voter registration form and a lawsuit",
+    "headline": "A TRUMP ORDER LED TO AN ENGLISH-ONLY FEDERAL VOTER REGISTRATION FORM AND A LAWSUIT — INSIDERS CONFIRM NOBODY READ PAST PAGE ONE OF THE 400-PAGE MEMO",
+    "subheading": "WHAT HAPPENS NEXT (NOBODY ACTUALLY KNOWS)",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that a Trump order led to an English-only federal voter registration form and a lawsuit, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"People are calling me from all over the country—big, strong people with tears in their eyes—saying they have never seen a headline this tremendous.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"A Trump order led to an English-only federal voter r...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that former u.s.trade official discusses lutnick's role in nvidia and export controls.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that a Trump order led to an English-only federal voter registration form and a lawsuit. Early dispatches noted that Civil rights groups argue Trump officials discriminated against naturalized U.S. citizens by removing links to translations of federal voter registration forms and other resources in 20 languages, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"A Trump order led to an English-only federal voter registration form and a lawsuit is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Trevor here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Trevor Vance. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -188,15 +249,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "John Barron, Chief Tremendous Correspondent",
-    "readTime": "4 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Trump vetoes Epstein transparency bill, as lawmakers look to override",
-    "headline": "TRUMP VETOES EPSTEIN TRANSPARENCY BILL, AS LAWMAKERS LOOK TO OVERRIDE — OFFICIALS CALL IT \"THE MOST HISTORIC THING EVER SEEN IN WASHINGTON\"",
-    "excerpt": "Reacting swiftly to reports that trump vetoes epstein transparency bill, as lawmakers look to override, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Look, other nations wish they had drama with ratings this strong. Total blockbuster!\"",
+    "readTime": "5 MIN READ",
+    "image": "./images/global-summit.jpg",
+    "imageCaption": "Editorial illustration: World leaders test forearm endurance beside a high-gloss golden lectern during coastal summit photo ops.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House",
+    "headline": "REP. HENRY CUELLAR, WHO TRUMP PARDONED, MAY NOW BE FACING A CENSURE IN THE HOUSE — CABLE NEWS PANELS IMMEDIATELY BOOK 14 RETIRED ANALYSTS TO SHOUT AT EACH OTHER",
+    "subheading": "INSIDE THE EMERGENCY BRIEFING ROOM",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We opened the 400-page briefing binder, admired the heavy cream cardstock, nodded firmly, and immediately scheduled a victory lap.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Rep. Henry Cuellar, who Trump pardoned, may now be f...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that trump vetoes epstein transparency bill, as lawmakers look to override.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House. Early dispatches noted that The House ethics committee has recommended the Texas Democrat face a censure vote after concluding he took hundreds of thousands of dollars in \"impermissible payments\" from foreign entities, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -206,16 +279,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "David Dennison, Washington Desk",
-    "readTime": "2 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): A Trump order led to an English-only federal voter registration form and a lawsuit",
-    "headline": "A TRUMP ORDER LED TO AN ENGLISH-ONLY FEDERAL VOTER REGISTRATION FORM AND A LAWSUIT — LAWMAKERS IMMEDIATELY FORM 19-MEMBER SUBCOMMITTEE TO LOOK VERY CONCERNED",
-    "excerpt": "Reacting swiftly to reports that a trump order led to an english-only federal voter registration form and a lawsuit, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"People are calling me from all over the country saying they have never seen a headline this tremendous.\"",
+    "byline": "David Dennison, Senior Washington Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/fed-vault.jpg",
+    "imageCaption": "Editorial illustration: Central bankers carefully weigh America's unstoppable iced-latte habit against traditional monetary restraint.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict",
+    "headline": "SUPREME COURT TO HEAR TRUMP'S APPEAL OF E. JEAN CARROLL DEFAMATION VERDICT — BRIEFING ROOM INSTALLS EXTRA SPOTLIGHTS TO CAPTURE THE MOMENT",
+    "subheading": "BIPARTISAN CONFUSION REACHES HISTORIC HIGHS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Look, other democracies wish they had legislative plot twists with ratings this strong. Total blockbuster!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Supreme Court to hear Trump's appeal of E. Jean Carr...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a trump order led to an english-only federal voter registration form and a lawsuit.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "CAPITOL HILL — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict. Early dispatches noted that The Supreme Court revived President Trump's challenge to a multi-million dollar jury award won by writer E. Jean Carroll, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Kevin here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Kevin O'Malley. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over CAPITOL HILL, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -226,15 +311,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "A Completely Unbiased Columnist",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/ai-robots.jpg",
+    "imageCaption": "Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal",
     "headline": "GOOGLE WILL LET PARENTS, SCHOOLS TURN OFF AI IN SEARCH AS PART OF $1 BILLION FTC DEAL — AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US",
-    "excerpt": "Reacting swiftly to reports that google will let parents, schools turn off ai in search as part of $1 billion ftc deal, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+    "subheading": "WHY THE OLD EXPERTS GOT IT COMPLETELY BACKWARDS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that google will let parents, schools turn off AI in Search as part of $1 billion FTC deal, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When you strip away all the low-energy footnotes and peer-reviewed hesitation, the answer is obvious to anyone with tremendous common sense.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Google will let parents, schools turn off AI in Sear...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that google will let parents, schools turn off ai in search as part of $1 billion ftc deal.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NEW YORK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that google will let parents, schools turn off AI in Search as part of $1 billion FTC deal. Early dispatches noted that Google makes a deal with the FTC for a record-breaking $1 billion to settle charges on violating children's privacy law, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NEW YORK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -245,15 +342,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Prof. Reginald Bigly, Institute of Great Ideas",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/opinion-podium.jpg",
+    "imageCaption": "Editorial illustration: Pundits assemble around the velvet opinion soapbox armed with brass megaphones and 100% certainty.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): A round-up of this week's not-so-serious tech stories",
     "headline": "A ROUND-UP OF THIS WEEK'S NOT-SO-SERIOUS TECH STORIES — PROVEN 104% CORRECT BY OUR COMPLETELY OBJECTIVE BREAK ROOM",
-    "excerpt": "Reacting swiftly to reports that a round-up of this week's not-so-serious tech stories, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We asked three pundits and a golden retriever—unanimous agreement across the board.\"",
+    "subheading": "THE CASE FOR MAXIMUM CONFIDENCE",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that a round-up of this week's not-so-serious tech stories, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We asked three television pundits, a retired golf caddy, and a golden retriever—unanimous agreement across the board.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"A round-up of this week's not-so-serious tech storie...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a round-up of this week's not-so-serious tech stories.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "BOSTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that a round-up of this week's not-so-serious tech stories. Early dispatches noted that This week on Machine Gods — the newest podcast from NPR — hosts Kevin Roose and Casey Newton unpack some not-so-serious tech stories that fell through the cracks, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"A round-up of this week's not-so-serious tech stories is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Kevin here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Kevin O'Malley. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over BOSTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -264,15 +373,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "The Tremendous Editorial Board",
-    "readTime": "4 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/capitol-clock.jpg",
+    "imageCaption": "Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Google says it will let schools turn off its AI features following a $1B settlement",
-    "headline": "GOOGLE SAYS IT WILL LET SCHOOLS TURN OFF ITS AI FEATURES FOLLOWING A $1B SETTLEMENT — EXPERTS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER",
-    "excerpt": "Reacting swiftly to reports that google says it will let schools turn off its ai features following a $1b settlement, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+    "headline": "GOOGLE SAYS IT WILL LET SCHOOLS TURN OFF ITS AI FEATURES FOLLOWING A $1B SETTLEMENT — THINK TANKS BAFFLED THAT NOBODY THOUGHT OF THIS SOONER",
+    "subheading": "A LESSON FROM OUR OWN EDITORIAL BREAK ROOM",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that google says it will let schools turn off its AI features following a $1B settlement, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Frankly, the real crisis in America today is people whispering in lowercase when they should be speaking in 72-point bold.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Google says it will let schools turn off its AI feat...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that google says it will let schools turn off its ai features following a $1b settlement.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "SAN FRANCISCO — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that google says it will let schools turn off its AI features following a $1B settlement. Early dispatches noted that Google said it will let schools turn off AI features in its search engine following a $1 billion settlement with the FTC, which accused the tech giant of deceptively integrating AI into software, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Google says it will let schools turn off its AI features following a $1B settlement is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Gary here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Gary Henderson. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over SAN FRANCISCO, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -283,15 +404,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Tiffany Goldleaf, Culture & Discourse",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/covfefe-desk.jpg",
+    "imageCaption": "Editorial illustration: Ambient covfefe steam rises across an ornate midnight study while overnight fact-checkers stay on high alert.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
-    "headline": "A BLUE 5-GALLON BUCKET WENT VIRAL OVER THE WEEKEND. YEP, A BUCKET — WHY EVERY MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST",
-    "excerpt": "Reacting swiftly to reports that a blue 5-gallon bucket went viral over the weekend. yep, a bucket, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We asked three pundits and a golden retriever—unanimous agreement across the board.\"",
+    "headline": "A BLUE 5-GALLON BUCKET WENT VIRAL OVER THE WEEKEND. YEP, A BUCKET — WHY EVERY 90-MINUTE MEETING ABOUT THIS COULD HAVE BEEN ONE ALL-CAPS POST",
+    "subheading": "WHERE COMMON SENSE GOES FROM HERE",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that a blue 5-gallon bucket went viral over the weekend. Yep, a bucket, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When you strip away all the low-energy footnotes and peer-reviewed hesitation, the answer is obvious to anyone with tremendous common sense.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"A blue 5-gallon bucket went viral over the weekend. ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that a blue 5-gallon bucket went viral over the weekend. yep, a bucket.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that a blue 5-gallon bucket went viral over the weekend. Yep, a bucket. Early dispatches noted that When 26-year-old Carter Nelson's dad saw a problem with the classic 5-gallon bucket, Nelson, an entrepreneur in Minneapolis, got to work. He designed a new one — and now, social media can't get enough, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"A blue 5-gallon bucket went viral over the weekend. Yep, a bucket is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Brenda here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Brenda Kowalski. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -301,16 +434,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "navy",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "A Completely Unbiased Columnist",
-    "readTime": "3 MIN READ",
+    "byline": "Dewey Decimal, Modern Civilization Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/supreme-court.jpg",
+    "imageCaption": "Editorial illustration: Clerks install an industrial espresso machine directly atop towering winter dockets outside the courthouse.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
-    "headline": "STATES SUE OPENAI, META, ANTHROPIC AND CHINESE AI GIANTS OVER 'CATASTROPHIC' RISKS — AND FRANKLY EVERYONE WHO MATTERS ALREADY AGREES WITH US",
-    "excerpt": "Reacting swiftly to reports that states sue openai, meta, anthropic and chinese ai giants over 'catastrophic' risks, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"When you strip away all the low-energy footnotes, the answer is obvious to anyone with tremendous common sense.\"",
+    "headline": "STATES SUE OPENAI, META, ANTHROPIC AND CHINESE AI GIANTS OVER 'CATASTROPHIC' RISKS — A BOLD PROPOSAL TO SOLVE EVERYTHING BEFORE LUNCH",
+    "subheading": "WHY THE OLD EXPERTS GOT IT COMPLETELY BACKWARDS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that states sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We asked three television pundits, a retired golf caddy, and a golden retriever—unanimous agreement across the board.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"States sue OpenAI, Meta, Anthropic and Chinese AI gi...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that states sue openai, meta, anthropic and chinese ai giants over 'catastrophic' risks.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "PALM BEACH — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that states sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks. Early dispatches noted that A bipartisan group of attorneys general are asking a federal court to force AI developers to adopt new safety practices in face of threats to security and critical infrastructure, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Marcus here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Marcus Delgado. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over PALM BEACH, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -321,15 +466,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "Sterling Bullmarket, Wall Street Desk",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/capitol-clock.jpg",
+    "imageCaption": "Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows",
     "headline": "WHO'S BEHIND A FIRM PROFITING FROM U.S. RARE EARTH INVESTMENTS? NOT EVEN CONGRESS KNOWS — WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET",
-    "excerpt": "Reacting swiftly to reports that who's behind a firm profiting from u.s. rare earth investments? not even congress knows, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+    "subheading": "WALL STREET DEPLOYS EMERGENCY CHART GEOMETRY",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"If you squint at the ticker, rotate the monitor 180 degrees, and ignore every crimson arrow, this economy is soaring straight through the ceiling tiles.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Who's behind a firm profiting from U.S. rare earth i...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that who's behind a firm profiting from u.s. rare earth investments? not even congress knows.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NEW YORK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows. Early dispatches noted that Commerce Secretary Howard Lutnick faces scrutiny for his role in a secretive, multi-billion-dollar deal to mine rare earth minerals, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NEW YORK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -340,15 +497,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Basis Pointon, Central Bank Bureau",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/wallstreet-charts.jpg",
+    "imageCaption": "Editorial illustration: Floor traders demonstrate the newly patented 180-degree monitor inversion technique to restore bullish chart trajectories.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): What creates a successful entrepreneur? Early work experience may matter more than startup money",
     "headline": "WHAT CREATES A SUCCESSFUL ENTREPRENEUR? EARLY WORK EXPERIENCE MAY MATTER MORE THAN STARTUP MONEY — ECONOMISTS BLAME \"VERY ENTHUSIASTIC PRICE TAGS AND STUBBORN ICED LATTES\"",
-    "excerpt": "Reacting swiftly to reports that what creates a successful entrepreneur? early work experience may matter more than startup money, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We replaced boring decimals with pure Wall Street Vibes—markets immediately applauded.\"",
+    "subheading": "INSIDE THE CENTRAL BANK VIBE CHECK",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that what creates a successful entrepreneur? Early work experience may matter more than startup money, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We replaced boring decimals with pure Wall Street Vibes—within four minutes, three algorithmic bots bought 800 tons of gold confetti.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"What creates a successful entrepreneur? Early work e...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that what creates a successful entrepreneur? early work experience may matter more than startup money.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WALL STREET — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that what creates a successful entrepreneur? Early work experience may matter more than startup money. Early dispatches noted that A sweeping study of nearly 10 million American founders suggests early-career experience may matter more than financing in determining who starts a successful business, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"What creates a successful entrepreneur? Early work experience may matter more than startup money is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Kevin here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Kevin O'Malley. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WALL STREET, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -359,15 +528,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Penny Pricetag, Inflation & Vibes Beat",
-    "readTime": "4 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/whitehouse-podium.jpg",
+    "imageCaption": "Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): BBC lawyers to question Trump under oath next month in defamation case",
     "headline": "BBC LAWYERS TO QUESTION TRUMP UNDER OATH NEXT MONTH IN DEFAMATION CASE — FED SIGNALS 13 MORE WORDS OF TOUGH LOVE BEFORE LUNCH",
-    "excerpt": "Reacting swiftly to reports that bbc lawyers to question trump under oath next month in defamation case, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+    "subheading": "MAIN STREET SHOPPERS REFUSE TO COOPERATE",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that bBC lawyers to question Trump under oath next month in defamation case, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Every time we save twelve dollars at the gas pump, we immediately spend forty-seven dollars on seasonal candles. The Fed doesn't control my heart.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"BBC lawyers to question Trump under oath next month ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that bbc lawyers to question trump under oath next month in defamation case.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that bBC lawyers to question Trump under oath next month in defamation case. Early dispatches noted that While he has testified in lawsuits numerous times, it will be the first time Trump has been deposed for any litigation while serving in office, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"BBC lawyers to question Trump under oath next month in defamation case is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Sheila Bandwidth, Chief Policy Strategist at the Institute for Urgent Subcommittees. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Bandwidth predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Gary here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Gary Henderson. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -377,35 +558,59 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "gold",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Mallory Checkout, Consumer Affairs",
-    "readTime": "2 MIN READ",
+    "byline": "Mallory Checkout, Consumer Spending Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/media-press.jpg",
+    "imageCaption": "Editorial illustration: Investigative broadsheet inspectors deploy an oversized brass lens to verify that rival papers lack sufficient gold stars.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): 'Very random': Trump's Truth Social venture is merging with a nuclear fusion company",
-    "headline": "'VERY RANDOM': TRUMP'S TRUTH SOCIAL VENTURE IS MERGING WITH A NUCLEAR FUSION COMPANY — CHARTS GOING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE",
-    "excerpt": "Reacting swiftly to reports that 'very random': trump's truth social venture is merging with a nuclear fusion company, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We replaced boring decimals with pure Wall Street Vibes—markets immediately applauded.\"",
+    "headline": "'VERY RANDOM': TRUMP'S TRUTH SOCIAL VENTURE IS MERGING WITH A NUCLEAR FUSION COMPANY — CHARTS MOVING AT ANGLES MATHEMATICIANS PREVIOUSLY CALLED IMPOSSIBLE",
+    "subheading": "THE FORECAST FOR EARLY 2027",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that 'Very random': Trump's Truth Social venture is merging with a nuclear fusion company, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"If you squint at the ticker, rotate the monitor 180 degrees, and ignore every crimson arrow, this economy is soaring straight through the ceiling tiles.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"'Very random': Trump's Truth Social venture is mergi...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that 'very random': trump's truth social venture is merging with a nuclear fusion company.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "CHICAGO — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that 'Very random': Trump's Truth Social venture is merging with a nuclear fusion company. Early dispatches noted that Trump Media, which runs Truth Social, is merging with a nuclear fusion company called TAE Technologies. It's a deal that not many – in Wall Street or in nuclear fusion – seem to understand, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"'Very random': Trump's Truth Social venture is merging with a nuclear fusion company is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Brenda here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Brenda Kowalski. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over CHICAGO, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
     "id": "ec-5",
     "category": "economy",
-    "badge": "MARKET WATCH",
-    "badgeTone": "crimson",
+    "badge": "TREASURY",
+    "badgeTone": "navy",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Sterling Bullmarket, Wall Street Desk",
-    "readTime": "3 MIN READ",
+    "byline": "Arthur Ledger, Macroeconomic Forecasts",
+    "readTime": "5 MIN READ",
+    "image": "./images/fed-vault.jpg",
+    "imageCaption": "Editorial illustration: Central bankers carefully weigh America's unstoppable iced-latte habit against traditional monetary restraint.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): How a company with ties to Donald Trump Jr received millions in federal money",
-    "headline": "HOW A COMPANY WITH TIES TO DONALD TRUMP JR RECEIVED MILLIONS IN FEDERAL MONEY — WALL STREET TRADERS CALMLY FLIP MONITORS UPSIDE DOWN TO RESTORE BULL MARKET",
-    "excerpt": "Reacting swiftly to reports that how a company with ties to donald trump jr received millions in federal money, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"If you squint at the ticker and ignore every red number, this economy is practically soaring through the ceiling tiles.\"",
+    "headline": "HOW A COMPANY WITH TIES TO DONALD TRUMP JR RECEIVED MILLIONS IN FEDERAL MONEY — ANALYSTS DEBUT NEW METRIC EXCLUDING EVERYTHING THAT COSTS MONEY",
+    "subheading": "WALL STREET DEPLOYS EMERGENCY CHART GEOMETRY",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that how a company with ties to Donald Trump Jr received millions in federal money, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We replaced boring decimals with pure Wall Street Vibes—within four minutes, three algorithmic bots bought 800 tons of gold confetti.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"How a company with ties to Donald Trump Jr received ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that how a company with ties to donald trump jr received millions in federal money.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "DALLAS — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that how a company with ties to Donald Trump Jr received millions in federal money. Early dispatches noted that Vulcan Elements — a rare earth magnets start-up — recently received $35 million from the federal government, a move that has gained scrutiny due to its financial ties to Donald Trump Jr, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"How a company with ties to Donald Trump Jr received millions in federal money is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Marcus here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Marcus Delgado. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over DALLAS, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -416,15 +621,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "Henriette Diplomat, International Bureau",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/whitehouse-podium.jpg",
+    "imageCaption": "Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Philippine senators find Sara Duterte guilty of having unexplained wealth",
     "headline": "PHILIPPINE SENATORS FIND SARA DUTERTE GUILTY OF HAVING UNEXPLAINED WEALTH — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
-    "excerpt": "Reacting swiftly to reports that philippine senators find sara duterte guilty of having unexplained wealth, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+    "subheading": "BEHIND CLOSED DOORS AT THE SUMMIT TABLE",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that philippine senators find Sara Duterte guilty of having unexplained wealth, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit with lighting this flattering.'\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Philippine senators find Sara Duterte guilty of havi...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that philippine senators find sara duterte guilty of having unexplained wealth.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "MIAMI — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that philippine senators find Sara Duterte guilty of having unexplained wealth. Early dispatches noted that Philippine senators, acting as impeachment judges, on Thursday found Vice President Sara Duterte guilty of amassing unexplained wealth in a verdict punishable by her expulsion from her post and permanent ban from public office, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Philippine senators find Sara Duterte guilty of having unexplained wealth is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Gary here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Gary Henderson. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over MIAMI, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -435,15 +652,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Silicon Wok, Pacific Trade Desk",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/global-summit.jpg",
+    "imageCaption": "Editorial illustration: World leaders test forearm endurance beside a high-gloss golden lectern during coastal summit photo ops.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Amid U.S. pressure, Cuba agrees to release over 700 prisoners",
     "headline": "AMID U.S. PRESSURE, CUBA AGREES TO RELEASE OVER 700 PRISONERS — FOREIGN DELEGATIONS PRAISE OUR \"NOTICEABLY SHINIER PODIUM\"",
-    "excerpt": "Reacting swiftly to reports that amid u.s. pressure, cuba agrees to release over 700 prisoners, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
+    "subheading": "HANDSHAKES, TARIFFS, AND THE MENU TRANSCRIPT",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that amid U.S. pressure, Cuba agrees to release over 700 prisoners, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Talks were very warm, very productive, and only briefly interrupted when two delegations argued over who got the corner buffet table.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Amid U.S. pressure, Cuba agrees to release over 700 ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that amid u.s. pressure, cuba agrees to release over 700 prisoners.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "GENEVA — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that amid U.S. pressure, Cuba agrees to release over 700 prisoners. Early dispatches noted that As U.S. pressure on Cuba intensifies and speculation grows about possible military action, Havana is making a diplomatic overture by agreeing to release more than 700 prisoners, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Amid U.S. pressure, Cuba agrees to release over 700 prisoners is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Brenda here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Brenda Kowalski. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over GENEVA, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -454,15 +683,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Gordon Maple, Northern Affairs",
-    "readTime": "4 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/trade-ships.jpg",
+    "imageCaption": "Editorial illustration: Mega-freighters haul towering golden microchips into harbor while diplomats wave enthusiastically from the pier.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Cuba frees 700 prisoners as Trump turns up pressure",
-    "headline": "CUBA FREES 700 PRISONERS AS TRUMP TURNS UP PRESSURE — DIPLOMATS AGREE TO RECONVENING RIGHT AFTER SOMEONE FINDS THE EVITE",
-    "excerpt": "Reacting swiftly to reports that cuba frees 700 prisoners as trump turns up pressure, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+    "headline": "CUBA FREES 700 PRISONERS AS TRUMP TURNS UP PRESSURE — DIPLOMATS AGREE TO RECONVENE RIGHT AFTER SOMEONE CHECKS THEIR SPAM FOLDER",
+    "subheading": "HOW FOREIGN CAPITALS ARE REACTING",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that cuba frees 700 prisoners as Trump turns up pressure, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We promised to install guardrails on the count of three—one, two, two-and-a-half...\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Cuba frees 700 prisoners as Trump turns up pressure\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that cuba frees 700 prisoners as trump turns up pressure.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "BRUSSELS — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that cuba frees 700 prisoners as Trump turns up pressure. Early dispatches noted that Cuba has pardoned over 700 prisoners, including political detainees, in a major government clemency move amid increasing US political pressure and military threats, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Cuba frees 700 prisoners as Trump turns up pressure is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Sheila Bandwidth, Chief Policy Strategist at the Institute for Urgent Subcommittees. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Bandwidth predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Marcus here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Marcus Delgado. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over BRUSSELS, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -472,73 +713,121 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Geneva Policy Correspondent",
-    "readTime": "2 MIN READ",
+    "byline": "Gina Geneva, United Nations Correspondent",
+    "readTime": "5 MIN READ",
+    "image": "./images/ai-robots.jpg",
+    "imageCaption": "Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Greetings from India's Himalayan village dotted with 'ghost houses'",
     "headline": "GREETINGS FROM INDIA'S HIMALAYAN VILLAGE DOTTED WITH 'GHOST HOUSES' — GLOBAL COMMENTATORS CALL IT \"THE GREATEST SUMMIT SINCE LAST TUESDAY\"",
-    "excerpt": "Reacting swiftly to reports that greetings from india's himalayan village dotted with 'ghost houses', officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
+    "subheading": "NEXT STEPS FOR GLOBAL DIPLOMACY",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that greetings from India's Himalayan village dotted with 'ghost houses', insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit with lighting this flattering.'\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Greetings from India's Himalayan village dotted with...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that greetings from india's himalayan village dotted with 'ghost houses'.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "OTTAWA — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that greetings from India's Himalayan village dotted with 'ghost houses'. Early dispatches noted that In the Himalayas near India's border with China, clusters of concrete structures have sprung up that nobody lives in. The locals call them \"ghost houses.\", a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Greetings from India's Himalayan village dotted with 'ghost houses' is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Diane here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Diane Whitaker. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over OTTAWA, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
     "id": "wn-5",
+    "category": "world-news",
+    "badge": "EXCLUSIVE",
+    "badgeTone": "navy",
+    "featured": false,
+    "date": "DEC 17, 2026",
+    "byline": "Atlas Mercer, Global Cartography Beat",
+    "readTime": "5 MIN READ",
+    "image": "./images/space-rocket.jpg",
+    "imageCaption": "Editorial illustration: Federal auditors affix a ceremonial crimson parking clamp to an orbital booster pending Subcommittee Form 402-B.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Russia and Ukraine say they've exchanged 500 prisoners from each side",
+    "headline": "RUSSIA AND UKRAINE SAY THEY'VE EXCHANGED 500 PRISONERS FROM EACH SIDE — TRANSLATORS SWITCH TO AVIATOR SUNGLASSES TO SURVIVE THE LECTERN GLARE",
+    "subheading": "BEHIND CLOSED DOORS AT THE SUMMIT TABLE",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that russia and Ukraine say they've exchanged 500 prisoners from each side, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Talks were very warm, very productive, and only briefly interrupted when two delegations argued over who got the corner buffet table.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Russia and Ukraine say they've exchanged 500 prisone...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
+    "body": [
+      "LONDON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that russia and Ukraine say they've exchanged 500 prisoners from each side. Early dispatches noted that Ukraine and Russia exchanged 500 prisoners of war from each side on Tuesday, in the first stage of what is expected to be the largest such swap of captives in the nearly 5-year-old war, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Russia and Ukraine say they've exchanged 500 prisoners from each side is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Trevor here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Trevor Vance. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over LONDON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
+    ]
+  },
+  {
+    "id": "wn-6",
     "category": "world-news",
     "badge": "GLOBAL SUMMIT",
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Henriette Diplomat, International Bureau",
-    "readTime": "3 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Russia and Ukraine say they've exchanged 500 prisoners from each side",
-    "headline": "RUSSIA AND UKRAINE SAY THEY'VE EXCHANGED 500 PRISONERS FROM EACH SIDE — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
-    "excerpt": "Reacting swiftly to reports that russia and ukraine say they've exchanged 500 prisoners from each side, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+    "readTime": "5 MIN READ",
+    "image": "./images/capitol-clock.jpg",
+    "imageCaption": "Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+    "headline": "SADDAM HUSSEIN'S INTERROGATOR REVEALS INTIMATE DETAILS ABOUT THE FALLEN DICTATOR — ALLIES AGREE ON ONE THING: NOBODY LIKES AIRPORT TRAFFIC",
+    "subheading": "HANDSHAKES, TARIFFS, AND THE MENU TRANSCRIPT",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that saddam Hussein's interrogator reveals intimate details about the fallen dictator, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We promised to install guardrails on the count of three—one, two, two-and-a-half...\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Saddam Hussein's interrogator reveals intimate detai...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that russia and ukraine say they've exchanged 500 prisoners from each side.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "TOKYO — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that saddam Hussein's interrogator reveals intimate details about the fallen dictator. Early dispatches noted that FBI agent George Piro spent six months in Iraq with Saddam. His memoir paints a portrait of a complicated man who wrote poetry and was afraid of flying — and also committed crimes against humanity, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Saddam Hussein's interrogator reveals intimate details about the fallen dictator is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Sheila Bandwidth, Chief Policy Strategist at the Institute for Urgent Subcommittees. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Bandwidth predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over TOKYO, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
-    "id": "wn-6",
+    "id": "wn-7",
     "category": "world-news",
     "badge": "DIPLOMACY",
     "badgeTone": "navy",
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Silicon Wok, Pacific Trade Desk",
-    "readTime": "4 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
-    "headline": "SADDAM HUSSEIN'S INTERROGATOR REVEALS INTIMATE DETAILS ABOUT THE FALLEN DICTATOR — FOREIGN DELEGATIONS PRAISE OUR \"NOTICEABLY SHINIER PODIUM\"",
-    "excerpt": "Reacting swiftly to reports that saddam hussein's interrogator reveals intimate details about the fallen dictator, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Talks were very warm, very productive, and only slightly delayed by airport traffic.\"",
-    "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that saddam hussein's interrogator reveals intimate details about the fallen dictator.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
-    ]
-  },
-  {
-    "id": "wn-7",
-    "category": "world-news",
-    "badge": "TRADE DESK",
-    "badgeTone": "gold",
-    "featured": false,
-    "date": "DEC 17, 2026",
-    "byline": "Gordon Maple, Northern Affairs",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/media-press.jpg",
+    "imageCaption": "Editorial illustration: Investigative broadsheet inspectors deploy an oversized brass lens to verify that rival papers lack sufficient gold stars.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Takeaways from the Trump-hosted G20 summit",
-    "headline": "TAKEAWAYS FROM THE TRUMP-HOSTED G20 SUMMIT — DIPLOMATS AGREE TO RECONVENING RIGHT AFTER SOMEONE FINDS THE EVITE",
-    "excerpt": "Reacting swiftly to reports that takeaways from the trump-hosted g20 summit, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit like you folks.'\"",
+    "headline": "TAKEAWAYS FROM THE TRUMP-HOSTED G20 SUMMIT — WORLD LEADERS BOND OVER COMPETITIVE HANDSHAKE GRIP STRENGTH",
+    "subheading": "HOW FOREIGN CAPITALS ARE REACTING",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that takeaways from the Trump-hosted G20 summit, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Every foreign leader pulled us aside during coffee break and whispered, 'Nobody throws a summit with lighting this flattering.'\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Takeaways from the Trump-hosted G20 summit\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that takeaways from the trump-hosted g20 summit.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NEW YORK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that takeaways from the Trump-hosted G20 summit. Early dispatches noted that Trump, who is hosting the summit, is expected to hold a press conference and meet with Chinese leader Xi Jinping one-on-one, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Takeaways from the Trump-hosted G20 summit is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Kevin here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Kevin O'Malley. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NEW YORK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -549,15 +838,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "Veritas Checker, Department of Total Accuracy",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/media-press.jpg",
+    "imageCaption": "Editorial illustration: Investigative broadsheet inspectors deploy an oversized brass lens to verify that rival papers lack sufficient gold stars.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): How poetry can help you when you have a beauty emergency",
     "headline": "HOW POETRY CAN HELP YOU WHEN YOU HAVE A BEAUTY EMERGENCY — RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF",
-    "excerpt": "Reacting swiftly to reports that how poetry can help you when you have a beauty emergency, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
+    "subheading": "OUR RIGOROUS FOUR-GOLD-STAR INVESTIGATION",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that how poetry can help you when you have a beauty emergency, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We checked every single fact by asking everyone in our hallway and two guys outside a bagel shop—four out of four gold stars!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"How poetry can help you when you have a beauty emerg...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that how poetry can help you when you have a beauty emergency.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NEW YORK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that how poetry can help you when you have a beauty emergency. Early dispatches noted that NPR's Felix Contreras speaks with Maggie Smith, co-host of You Could Make This Beautiful from WBUR, a podcast about making life more beautiful through poetry, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"How poetry can help you when you have a beauty emergency is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Kevin here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Kevin O'Malley. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NEW YORK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -568,15 +869,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Inkwell Scoop, Broadsheet Inspector",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/supreme-court.jpg",
+    "imageCaption": "Editorial illustration: Clerks install an industrial espresso machine directly atop towering winter dockets outside the courthouse.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Why The New York Times is betting $330 million on movie lovers",
     "headline": "WHY THE NEW YORK TIMES IS BETTING $330 MILLION ON MOVIE LOVERS — RIVAL OUTLETS CAUGHT USING \"EXTREMELY LOW ENERGY FONTS\"",
-    "excerpt": "Reacting swiftly to reports that why the new york times is betting $330 million on movie lovers, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+    "subheading": "WHAT RIVAL NEWSPAPERS WON'T TELL YOU",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that why The New York Times is betting $330 million on movie lovers, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Other publishers hit you with a paywall and three popups just to read bad news; we give you pure gold-starred satire for $0.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Why The New York Times is betting $330 million on mo...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that why the new york times is betting $330 million on movie lovers.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that why The New York Times is betting $330 million on movie lovers. Early dispatches noted that The New York Times is making one bundle to rule them all. Its $330 million bet on Letterboxd is part of a broader strategy to reach new audiences beyond news, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Why The New York Times is betting $330 million on movie lovers is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Gary here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Gary Henderson. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -587,15 +900,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Numbers McGee, Chief Pollster",
-    "readTime": "4 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/whitehouse-podium.jpg",
+    "imageCaption": "Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): He loved his public radio job. Then Alabama passed the 'Gulf of America' law",
     "headline": "HE LOVED HIS PUBLIC RADIO JOB. THEN ALABAMA PASSED THE 'GULF OF AMERICA' LAW — POLL SHOWS 104% OF READERS TRUST US MORE THAN BASIC ARITHMETIC",
-    "excerpt": "Reacting swiftly to reports that he loved his public radio job. then alabama passed the 'gulf of america' law, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
+    "subheading": "BREAKING DOWN THE 104% POLL NUMBERS",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that he loved his public radio job. Then Alabama passed the 'Gulf of America' law, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When a broadsheet is this tremendous, 100% simply isn't enough percentage to hold all the reader satisfaction.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"He loved his public radio job. Then Alabama passed t...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that he loved his public radio job. then alabama passed the 'gulf of america' law.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "DORAL, Fla. — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that he loved his public radio job. Then Alabama passed the 'Gulf of America' law. Early dispatches noted that Will Dahlberg led Alabama public radio station WBHM until the state followed President Trump's lead and renamed the body of water on its southern shore, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"He loved his public radio job. Then Alabama passed the 'Gulf of America' law is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Brenda here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Brenda Kowalski. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over DORAL, Fla., officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -605,54 +930,90 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Clicky McMetrics, Audience Desk",
-    "readTime": "2 MIN READ",
+    "byline": "Clicky McMetrics, Audience Analytics",
+    "readTime": "5 MIN READ",
+    "image": "./images/ai-robots.jpg",
+    "imageCaption": "Editorial illustration: Exceptionally polite corporate algorithms gather in bespoke navy suits to draft their own voluntary compliance guidelines.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): Considering all things: ATC's year in numbers",
     "headline": "CONSIDERING ALL THINGS: ATC'S YEAR IN NUMBERS — ANONYMOUS SOURCES CONFIRM ANONYMOUS SOURCES ARE \"VERY SUSPICIOUS\"",
-    "excerpt": "Reacting swiftly to reports that considering all things: atc's year in numbers, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+    "subheading": "THE OFFICIAL BROADSHEET RULING",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that considering all things: ATC's year in numbers, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"We checked every single fact by asking everyone in our hallway and two guys outside a bagel shop—four out of four gold stars!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Considering all things: ATC's year in numbers\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that considering all things: atc's year in numbers.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "LOS ANGELES — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that considering all things: ATC's year in numbers. Early dispatches noted that We look back at All Things Considered 's year in numbers — from stories about space to birds to artificial intelligence, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Considering all things: ATC's year in numbers is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Barnaby Fudge, Senior Fellow at the Center for Extremely Confident Predictions. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Fudge predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Marcus here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Marcus Delgado. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over LOS ANGELES, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
     "id": "fn-5",
+    "category": "fake-news-corner",
+    "badge": "LEGAL BEAT",
+    "badgeTone": "navy",
+    "featured": false,
+    "date": "DEC 17, 2026",
+    "byline": "Gavel & Robe, Courts & Media Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/opinion-podium.jpg",
+    "imageCaption": "Editorial illustration: Pundits assemble around the velvet opinion soapbox armed with brass megaphones and 100% certainty.",
+    "newsPeg": "NPR.ORG (DEC 17, 2026): Why George Packer of 'The Atlantic' wrote an 'apology to American democracy'",
+    "headline": "WHY GEORGE PACKER OF 'THE ATLANTIC' WROTE AN 'APOLOGY TO AMERICAN DEMOCRACY' — PRESS TENT DEMANDS ANSWERS AND COMPLIMENTARY BEVERAGES",
+    "subheading": "OUR RIGOROUS FOUR-GOLD-STAR INVESTIGATION",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that why George Packer of 'The Atlantic' wrote an 'apology to American democracy', insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Other publishers hit you with a paywall and three popups just to read bad news; we give you pure gold-starred satire for $0.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Why George Packer of 'The Atlantic' wrote an 'apolog...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
+    "body": [
+      "BOSTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that why George Packer of 'The Atlantic' wrote an 'apology to American democracy'. Early dispatches noted that The Atlantic's George Packer was one of many experts to warn that under President Trump, America was sliding into autocracy. He tells NPR's Scott Detrow why he's now written an apology of sorts, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Why George Packer of 'The Atlantic' wrote an 'apology to American democracy' is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Harrison Sterling III, Managing Director of Speculative Charts & Vibes Analytics. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, III predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Diane here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Diane Whitaker. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over BOSTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
+    ]
+  },
+  {
+    "id": "fn-6",
     "category": "fake-news-corner",
     "badge": "FACT CHECK",
     "badgeTone": "crimson",
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Veritas Checker, Department of Total Accuracy",
-    "readTime": "3 MIN READ",
-    "newsPeg": "NPR.ORG (DEC 17, 2026): Why George Packer of 'The Atlantic' wrote an 'apology to American democracy'",
-    "headline": "WHY GEORGE PACKER OF 'THE ATLANTIC' WROTE AN 'APOLOGY TO AMERICAN DEMOCRACY' — RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF",
-    "excerpt": "Reacting swiftly to reports that why george packer of 'the atlantic' wrote an 'apology to american democracy', officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"We checked every single fact by asking everyone in our hallway—four out of four gold stars!\"",
-    "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that why george packer of 'the atlantic' wrote an 'apology to american democracy'.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
-    ]
-  },
-  {
-    "id": "fn-6",
-    "category": "fake-news-corner",
-    "badge": "MEDIA WATCH",
-    "badgeTone": "navy",
-    "featured": false,
-    "date": "DEC 17, 2026",
-    "byline": "Inkwell Scoop, Broadsheet Inspector",
-    "readTime": "4 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/wallstreet-charts.jpg",
+    "imageCaption": "Editorial illustration: Floor traders demonstrate the newly patented 180-degree monitor inversion technique to restore bullish chart trajectories.",
     "newsPeg": "NPR.ORG (DEC 17, 2026): U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
-    "headline": "U.S. JUDGE RULES FCC VIOLATED ABC'S FREE SPEECH RIGHTS TO PLEASE TRUMP — RIVAL OUTLETS CAUGHT USING \"EXTREMELY LOW ENERGY FONTS\"",
-    "excerpt": "Reacting swiftly to reports that u.s. judge rules fcc violated abc's free speech rights to please trump, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Other papers charge you a paywall for gloom; we give you pure gold-starred satire for $0.\"",
+    "headline": "U.S. JUDGE RULES FCC VIOLATED ABC'S FREE SPEECH RIGHTS TO PLEASE TRUMP — RATING: MOSTLY TREMENDOUS, ACCORDING TO OUR OWN EDITORIAL STAFF",
+    "subheading": "WHAT RIVAL NEWSPAPERS WON'T TELL YOU",
+    "excerpt": "Reacting swiftly to breaking reports from NPR.ORG that u.S. Judge rules FCC violated ABC's free speech rights to please Trump, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When a broadsheet is this tremendous, 100% simply isn't enough percentage to hold all the reader satisfaction.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"U.S. Judge rules FCC violated ABC's free speech righ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from NPR.ORG that u.s. judge rules fcc violated abc's free speech rights to please trump.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NEW YORK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from NPR.ORG that u.S. Judge rules FCC violated ABC's free speech rights to please Trump. Early dispatches noted that A federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets, a detail that sent staffers sprinting toward the nearest decorative easel. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"U.S. Judge rules FCC violated ABC's free speech rights to please Trump is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Col. Winston Podium, Veteran Beltway Communications Consultant. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Podium predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Trevor here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Trevor Vance. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NEW YORK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -663,15 +1024,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "Dr. Espresso Covfefe, Linguistic Crisis Desk",
-    "readTime": "2 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/whitehouse-podium.jpg",
+    "imageCaption": "Editorial illustration: Press pool correspondents lean forward with fresh notebooks as officials unveil an extra-gilded podium for morning remarks.",
     "newsPeg": "ABC News - Breaking News, Latest News and Videos (DEC 17, 2026): White House posts so-called 'hype' videos combining real Iran war footage alongside movie, video game clips - ABC News",
     "headline": "WHITE HOUSE POSTS SO-CALLED 'HYPE' VIDEOS COMBINING REAL IRAN WAR FOOTAGE ALONGSIDE MOVIE, VIDEO GAME CLIPS - ABC NEWS — OVERNIGHT COPY EDITORS SWITCH TO TRIPLE-SHOT ESPRESSO SHIFTS",
-    "excerpt": "Reacting swiftly to reports that white house posts so-called 'hype' videos combining real iran war footage alongside movie, video game clips - abc news, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"When midnight hits and the Shift key starts glowing, anything can enter the English language by sunrise.\"",
+    "subheading": "MIDNIGHT MONITORS FLASH CODE-GOLD",
+    "excerpt": "Reacting swiftly to breaking reports from ABC News - Breaking News, Latest News and Videos that white House posts so-called 'hype' videos combining real Iran war footage alongside movie, video game clips - ABC News, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When 2:14 AM rolls around and the Shift key starts glowing, practically anything can enter the English language before sunrise.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"White House posts so-called 'hype' videos combining ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from ABC News - Breaking News, Latest News and Videos that white house posts so-called 'hype' videos combining real iran war footage alongside movie, video game clips - abc news.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "WASHINGTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from ABC News - Breaking News, Latest News and Videos that white House posts so-called 'hype' videos combining real Iran war footage alongside movie, video game clips - ABC News. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"White House posts so-called 'hype' videos combining real Iran war footage alongside movie, video game clips - ABC News is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Sheila Bandwidth, Chief Policy Strategist at the Institute for Urgent Subcommittees. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Bandwidth predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Diane here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Diane Whitaker. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over WASHINGTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -682,15 +1055,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Lexicon Scanner, Overnight Bureau",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/capitol-clock.jpg",
+    "imageCaption": "Editorial illustration: Lawmakers sprint past a ticking brass deadline clock on Capitol Hill while carrying emergency rolls of bipartisan red tape.",
     "newsPeg": "The White House (.gov) (DEC 17, 2026): President Trump Hosts a Press Conference",
     "headline": "PRESIDENT TRUMP HOSTS A PRESS CONFERENCE — STRATEGIC COVFEFE RESERVE PLACED ON CODE-GOLD STANDBY",
-    "excerpt": "Reacting swiftly to reports that president trump hosts a press conference, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Only a small group of people truly know what today's breaking covfefe means—and they aren't talking.\"",
+    "subheading": "LINGUISTS SCRAMBLE TO DECODE THE LATEST SIGNALS",
+    "excerpt": "Reacting swiftly to breaking reports from The White House (.gov) that president Trump Hosts a Press Conference, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Only a small group of people truly know what today's breaking covfefe means—and they are still refusing to share the Wi-Fi password.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"President Trump Hosts a Press Conference\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from The White House (.gov) that president trump hosts a press conference.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "MENLO PARK, Calif. — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from The White House (.gov) that president Trump Hosts a Press Conference. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"President Trump Hosts a Press Conference is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Trevor here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Trevor Vance. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over MENLO PARK, Calif., officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -700,16 +1085,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "gold",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Archivist Prime, Shift-Lock Desk",
-    "readTime": "4 MIN READ",
+    "byline": "Archivist Prime, Shift-Lock Chronology Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/covfefe-desk.jpg",
+    "imageCaption": "Editorial illustration: Ambient covfefe steam rises across an ornate midnight study while overnight fact-checkers stay on high alert.",
     "newsPeg": "PBS (DEC 17, 2026): Advocates hoped TikTok settlement would help kids. Trump is using the money to remake DC",
     "headline": "ADVOCATES HOPED TIKTOK SETTLEMENT WOULD HELP KIDS. TRUMP IS USING THE MONEY TO REMAKE DC — OXFORD DICTIONARY STILL SEARCHING FOR A DEFINITION",
-    "excerpt": "Reacting swiftly to reports that advocates hoped tiktok settlement would help kids. trump is using the money to remake dc, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"When midnight hits and the Shift key starts glowing, anything can enter the English language by sunrise.\"",
+    "subheading": "INSIDE THE STRATEGIC COVFEFE BUNKER",
+    "excerpt": "Reacting swiftly to breaking reports from PBS that advocates hoped TikTok settlement would help kids. Trump is using the money to remake DC, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"When 2:14 AM rolls around and the Shift key starts glowing, practically anything can enter the English language before sunrise.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Advocates hoped TikTok settlement would help kids. T...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from PBS that advocates hoped tiktok settlement would help kids. trump is using the money to remake dc.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "PALM BEACH, Fla. — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from PBS that advocates hoped TikTok settlement would help kids. Trump is using the money to remake DC. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Advocates hoped TikTok settlement would help kids. Trump is using the money to remake DC is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over PALM BEACH, Fla., officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -720,15 +1117,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": true,
     "date": "DEC 17, 2026",
     "byline": "Stormy Clearsky, Chief Tremendous Meteorologist",
-    "readTime": "2 MIN READ",
-    "newsPeg": "Yahoo (DEC 17, 2026): New Winter Storm Watch Issued As 2 Feet Of Heavy Snow, 45 Mph Winds Approach The Pacific Northwest",
-    "headline": "NEW WINTER STORM WATCH ISSUED AS 2 FEET OF HEAVY SNOW, 45 MPH WINDS APPROACH THE PACIFIC NORTHWEST — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
-    "excerpt": "Reacting swiftly to reports that new winter storm watch issued as 2 feet of heavy snow, 45 mph winds approach the pacific northwest, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic!\"",
+    "readTime": "5 MIN READ",
+    "image": "./images/winter-sunshine.jpg",
+    "imageCaption": "Editorial illustration: Chief meteorologists hold firm to a 100% sunshine outlook despite minor gusts and airborne lawn decor.",
+    "newsPeg": "The MoCo Show - (DEC 17, 2026): National Weather Service Warns of Potential Disruptive Christmas Eve and Christmas Day Storm Impacts Across Maryland, D.C., and Virginia",
+    "headline": "NATIONAL WEATHER SERVICE WARNS OF POTENTIAL DISRUPTIVE CHRISTMAS EVE AND CHRISTMAS DAY STORM IMPACTS ACROSS MARYLAND, D.C., AND VIRGINIA — OFFICIALS REBRAND INCOMING WEATHER AS \"100% CHAMPIONSHIP SUNSHINE\"",
+    "subheading": "RADAR MAPS VS. OFFICIAL OPTIMISM",
+    "excerpt": "Reacting swiftly to breaking reports from The MoCo Show - that national Weather Service Warns of Potential Disruptive Christmas Eve and Christmas Day Storm Impacts Across Maryland, D.C., and Virginia, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic on high-definition radar!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"National Weather Service Warns of Potential Disrupti...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Yahoo that new winter storm watch issued as 2 feet of heavy snow, 45 mph winds approach the pacific northwest.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "NATIONAL WEATHER DESK — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from The MoCo Show - that national Weather Service Warns of Potential Disruptive Christmas Eve and Christmas Day Storm Impacts Across Maryland, D.C., and Virginia. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"National Weather Service Warns of Potential Disruptive Christmas Eve and Christmas Day Storm Impacts Across Maryland, D.C., and Virginia is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Martin Barometer, Distinguished Chair of Applied Optimism & Forecasting. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Barometer predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Diane here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Diane Whitaker. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over NATIONAL WEATHER DESK, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -739,15 +1148,27 @@ window.TREMENDOUS_ARTICLES = [
     "featured": false,
     "date": "DEC 17, 2026",
     "byline": "Gale Force, National Gust Bureau",
-    "readTime": "3 MIN READ",
+    "readTime": "5 MIN READ",
+    "image": "./images/global-summit.jpg",
+    "imageCaption": "Editorial illustration: World leaders test forearm endurance beside a high-gloss golden lectern during coastal summit photo ops.",
     "newsPeg": "Yahoo (DEC 17, 2026): Widespread storms could bring a messy Christmas week across the US",
     "headline": "WIDESPREAD STORMS COULD BRING A MESSY CHRISTMAS WEEK ACROSS THE US — WIND ADVISORY DISMISSED AS \"COMPLIMENTARY BLOW-DRY FOR COMMUTERS\"",
-    "excerpt": "Reacting swiftly to reports that widespread storms could bring a messy christmas week across the us, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the barometer.\"",
+    "subheading": "HOW COMMUTERS ARE BRACING FOR \"AGGRESSIVE CONFETTI\"",
+    "excerpt": "Reacting swiftly to breaking reports from Yahoo that widespread storms could bring a messy Christmas week across the US, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Frankly, our weather is doing an unbelievable job compared to Europe. Incredible work by the sun and our barometer.\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Widespread storms could bring a messy Christmas week...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Yahoo that widespread storms could bring a messy christmas week across the us.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "BOSTON — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from Yahoo that widespread storms could bring a messy Christmas week across the US. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Widespread storms could bring a messy Christmas week across the US is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Prof. Evelyn Marbles, Chair of Modern Broadsheet Studies at Georgetown. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Marbles predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Trevor here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Trevor Vance. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over BOSTON, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   },
   {
@@ -757,16 +1178,28 @@ window.TREMENDOUS_ARTICLES = [
     "badgeTone": "navy",
     "featured": false,
     "date": "DEC 17, 2026",
-    "byline": "Foggy Sunshine, Barometer Desk",
-    "readTime": "4 MIN READ",
-    "newsPeg": "Cobb Courier (DEC 17, 2026): Rain and wintry mix expected across north Georgia Thursday",
-    "headline": "RAIN AND WINTRY MIX EXPECTED ACROSS NORTH GEORGIA THURSDAY — METEOROLOGISTS ADMIT PACKING BOTH A PARKA AND SUNGLASSES IS MANDATORY",
-    "excerpt": "Reacting swiftly to reports that rain and wintry mix expected across north georgia thursday, officials unveiled a bold new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
-    "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic!\"",
+    "byline": "Foggy Sunshine, Barometer & Vibes Desk",
+    "readTime": "5 MIN READ",
+    "image": "./images/trade-ships.jpg",
+    "imageCaption": "Editorial illustration: Mega-freighters haul towering golden microchips into harbor while diplomats wave enthusiastically from the pier.",
+    "newsPeg": "Around Prague (DEC 17, 2026): Winter Storm Warning: Maine and Vermont Face 5 to 9 Inches of Snow and Gusts to 50 mph Through Thursday",
+    "headline": "WINTER STORM WARNING: MAINE AND VERMONT FACE 5 TO 9 INCHES OF SNOW AND GUSTS TO 50 MPH THROUGH THURSDAY — METEOROLOGISTS ADMIT PACKING BOTH A PARKA AND SUNGLASSES IS MANDATORY",
+    "subheading": "YOUR SEVEN-DAY TREMENDOUS OUTLOOK",
+    "excerpt": "Reacting swiftly to breaking reports from Around Prague that winter Storm Warning: Maine and Vermont Face 5 to 9 Inches of Snow and Gusts to 50 mph Through Thursday, insiders unveiled an ambitious new talking point insisting everything is \"going tremendously, possibly better than at any point in recorded broadsheet history.\"",
+    "quote": "\"Those aren't storm clouds—that's dramatic patriotic shading making our skies look extra cinematic on high-definition radar!\"",
+    "facts": [
+      "104% — Percentage of break-room respondents rating today's coverage of \"Winter Storm Warning: Maine and Vermont Face 5 to 9 ...\" as historically tremendous.",
+      "14 lbs — Official weight of the ceremonial briefing binder carried past cameras during today's reaction.",
+      "42 Hours — Estimated cable-news panel airtime already reserved to debate what everyone meant by paragraph two."
+    ],
     "body": [
-      "WASHINGTON — Breaking developments rippled across cable news panels today following reports from Cobb Courier that rain and wintry mix expected across north georgia thursday.",
-      "Within minutes of the headline hitting wire services, insiders huddled around a gleaming mahogany podium to reassure Americans that the situation is actually \"an unprecedented triumph\" if you hold the chart under flattering lighting.",
-      "Analysts reached for comment noted that while ordinary citizens are still trying to process the news over morning coffee, Washington pundits have already scheduled six prime-time panels and a commemorative press release printed on extra-heavy cardstock."
+      "SEATTLE — Shockwaves of theatrical urgency rippled across cable news studios, commuter podcasts, and Beltway coffee lines today following breaking reports from Around Prague that winter Storm Warning: Maine and Vermont Face 5 to 9 Inches of Snow and Gusts to 50 mph Through Thursday. Within eleven minutes of the alert lighting up smartphones nationwide, senior officials convened an emergency podium inspection to ensure the lighting was sufficiently dramatic for the inevitable morning recap.",
+      "According to three aides speaking on condition of total anonymity while standing directly in front of a live microphone, the administration's immediate response involved printing the headline in 96-point font, circling two adjectives with a thick black marker, and declaring the entire episode \"a historic triumph that frankly nobody thought was even possible until about twenty minutes ago.\" A ceremonial binder weighing roughly fourteen pounds was wheeled into the briefing room purely for visual authority.",
+      "Behind the scenes, staffers scrambled to coordinate messaging across six separate departments, two rival television networks, and a wildly overheated group chat. Several advisors proposed solving the controversy by simply renaming it to something catchier—such as \"Operation Tremendous Success\" or \"The Golden Upgrade\"—before legal counsel gently reminded the room that renaming a Tuesday headline does not technically alter the calendar or federal appropriations law.",
+      "Outside analysts wasted zero time turning the story into a full-contact seminar. \"Winter Storm Warning: Maine and Vermont Face 5 to 9 Inches of Snow and Gusts to 50 mph Through Thursday is the kind of generational curveball we normally only see right before a major holiday travel weekend,\" explained Dr. Sheila Bandwidth, Chief Policy Strategist at the Institute for Urgent Subcommittees. Adjusting a pair of tortoiseshell spectacles and gesturing toward an elaborate poster board with three arrows pointing in contradictory directions, Bandwidth predicted the fallout would generate \"at least forty-two hours of intense split-screen commentary and three wildly optimistic press releases before dinner.\"",
+      "Far from the marble hallways and polished studio desks, everyday Americans greeted the news with the seasoned eyebrow-raise of citizens who have survived an entire year of 2026 plot twists. \"Sandra here—I just wanted to finish my coffee before having to become an instant expert on this,\" sighed Sandra Patel. \"At this point I don't even ask if a headline is real anymore; I just check whether it affects my grocery bill, my flight home, or my blood pressure.\"",
+      "Rival newsrooms, meanwhile, found themselves caught flat-footed—still relying on outdated reporting techniques like muted pastel graphics and cautious verbs such as \"appears to suggest.\" By contrast, The Tremendous Times immediately deployed our proprietary seven-gold-star verification system, confirming that while traditional pundits continue debating fine print, the sheer entertainment value of the story has already surged past 104% on every measurable vibe index.",
+      "As evening settled over SEATTLE, officials promised a comprehensive follow-up briefing \"very soon, probably right after everyone finishes arguing about the previous briefing.\" Until then, citizens are advised to keep their reading glasses handy, their expectations thoroughly limber, and their subscription firmly locked in at our legally binding price of $0—which independent auditors continue to rate as the most generous deal in journalistic history."
     ]
   }
 ];

@@ -269,9 +269,20 @@
       return;
     }
 
+    const fallbackImages = {
+      'tremendous-news': './images/whitehouse-podium.jpg',
+      'perfect-opinions': './images/opinion-podium.jpg',
+      economy: './images/wallstreet-charts.jpg',
+      'world-news': './images/global-summit.jpg',
+      'fake-news-corner': './images/media-press.jpg',
+      'covfefe-watch': './images/covfefe-desk.jpg',
+      weather: './images/winter-sunshine.jpg'
+    };
+
     articlesGrid.innerHTML = list
-      .map(
-        (article) => `
+      .map((article) => {
+        const imgSrc = article.image || fallbackImages[article.category] || './images/whitehouse-podium.jpg';
+        return `
           <article
             class="article-card ${article.featured ? 'is-featured' : ''}"
             data-article-id="${article.id}"
@@ -279,16 +290,26 @@
             role="button"
             aria-label="Read article: ${escapeHtml(article.headline)}"
           >
-            <span class="${badgeClass(article.badgeTone)}">${escapeHtml(article.badge)}</span>
-            <h3 class="card-headline">${escapeHtml(article.headline)}</h3>
-            <p class="card-excerpt">${escapeHtml(article.excerpt)}</p>
-            <div class="card-footer">
-              <span class="card-date">${escapeHtml(article.date)}</span>
-              <span class="card-read-more">READ MORE →</span>
+            <div class="card-image-wrap">
+              <img
+                class="card-image"
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(article.imageCaption || article.headline)}"
+                loading="lazy"
+              />
+              <span class="${badgeClass(article.badgeTone)} card-image-badge">${escapeHtml(article.badge)}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-headline">${escapeHtml(article.headline)}</h3>
+              <p class="card-excerpt">${escapeHtml(article.excerpt)}</p>
+              <div class="card-footer">
+                <span class="card-date">${escapeHtml(article.date)} &bull; ${escapeHtml(article.readTime || '5 MIN READ')}</span>
+                <span class="card-read-more">READ MORE →</span>
+              </div>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
@@ -306,14 +327,44 @@
     readerHeadline.textContent = article.headline;
     readerByline.innerHTML = `By <strong>${escapeHtml(article.byline)}</strong> &nbsp;|&nbsp; ${escapeHtml(article.date)} &nbsp;|&nbsp; ${escapeHtml(article.readTime)}`;
 
-    const paragraphs = article.body.map((p) => `<p>${escapeHtml(p)}</p>`);
-    if (article.quote) {
-      paragraphs.splice(1, 0, `<blockquote class="reader-quote">${escapeHtml(article.quote)}</blockquote>`);
-    }
+    const imgSrc = article.image || './images/whitehouse-podium.jpg';
+    const captionText =
+      article.imageCaption || 'Editorial illustration by The Tremendous Times Art Department (The Best Artists).';
+    const figureHtml = `
+      <figure class="reader-figure">
+        <img class="reader-hero-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(captionText)}" />
+        <figcaption class="reader-caption">${escapeHtml(captionText)}</figcaption>
+      </figure>
+    `;
+
     const pegHtml = article.newsPeg
-      ? `<div style="margin:0 0 16px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}</div>`
+      ? `<div style="margin:0 0 18px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}</div>`
       : '';
-    readerContent.innerHTML = pegHtml + paragraphs.join('');
+
+    const blocks = [];
+    const bodyList = Array.isArray(article.body) ? article.body : [];
+    const subheadingIdx = bodyList.length >= 5 ? 3 : -1;
+    const factboxIdx = bodyList.length >= 6 ? 5 : bodyList.length - 1;
+
+    bodyList.forEach((p, idx) => {
+      if (idx === subheadingIdx && article.subheading) {
+        blocks.push(`<h3 class="reader-subheading">${escapeHtml(article.subheading)}</h3>`);
+      }
+      blocks.push(`<p class="${idx === 0 ? 'reader-lead' : ''}">${escapeHtml(p)}</p>`);
+      if (idx === 1 && article.quote) {
+        blocks.push(`<blockquote class="reader-quote">${escapeHtml(article.quote)}</blockquote>`);
+      }
+      if (idx === factboxIdx && Array.isArray(article.facts) && article.facts.length > 0) {
+        blocks.push(`
+          <aside class="reader-factbox">
+            <h4 class="reader-factbox-title">★ BY THE NUMBERS (104% VERIFIED) ★</h4>
+            <ul>${article.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+          </aside>
+        `);
+      }
+    });
+
+    readerContent.innerHTML = figureHtml + pegHtml + blocks.join('');
 
     renderReaderReactions(articleId);
     openModal('articleModal');
