@@ -164,20 +164,35 @@
     return articles.filter((a) => a.category === categoryId).length;
   }
 
+  function formatCategoryTabParts(rawLabel) {
+    const match = String(rawLabel || '').match(/^([^(]+?)\s*\(([^)]+)\)\s*$/);
+    if (!match) {
+      return { main: rawLabel, sub: '' };
+    }
+    return { main: match[1].trim(), sub: match[2].trim() };
+  }
+
   function renderCategoryTabs() {
     categoryTabs.innerHTML = categories
       .map((cat) => {
         const count = getCountForCategory(cat.id);
         const isActive = cat.id === state.activeCategory && !state.searchQuery;
+        const { main, sub } = formatCategoryTabParts(cat.label);
         return `
           <button
             type="button"
             class="category-tab ${isActive ? 'active' : ''}"
             data-category-id="${cat.id}"
             aria-pressed="${isActive}"
+            title="${escapeHtml(cat.label)}"
           >
-            <span class="category-tab-label">${escapeHtml(cat.label)}</span>
-            <span class="category-count">${count}</span>
+            <span class="category-tab-text">
+              <span class="category-tab-main">
+                <span class="category-tab-label">${escapeHtml(main)}</span>
+                <span class="category-count">${count}</span>
+              </span>
+              ${sub ? `<span class="category-tab-sub">${escapeHtml(sub)}</span>` : ''}
+            </span>
           </button>
         `;
       })
