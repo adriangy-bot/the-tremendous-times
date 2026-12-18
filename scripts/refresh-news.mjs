@@ -1236,7 +1236,7 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
 }`;
 }
 
-async function fetchWithRetry(fn, label, maxAttempts = 3) {
+async function fetchWithRetry(fn, label, maxAttempts = 2) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -1245,13 +1245,16 @@ async function fetchWithRetry(fn, label, maxAttempts = 3) {
       lastErr = err;
       const retryable = /HTTP (429|500|502|503|504)|timeout|fetch failed|JSON/i.test(err.message);
       if (!retryable || attempt === maxAttempts) break;
-      const delayMs = attempt * 4000;
+      const delayMs = attempt * 3000;
       console.warn(`  [retry] ${label} attempt ${attempt} failed (${err.message}); waiting ${delayMs}ms...`);
       await sleep(delayMs);
     }
   }
   throw lastErr;
 }
+
+let aiCircuitOpen = false;
+let consecutiveAiFailures = 0;
 
 async function callGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -1260,7 +1263,7 @@ async function callGemini(prompt) {
   const ordered = [...candidates.slice(startIdx), ...candidates.slice(0, startIdx)];
   let lastErr = new Error('No available Gemini generateContent model accepted the request');
 
-  for (const model of ordered.slice(0, 6)) {
+  for (const model of ordered.slice(0, 4)) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const makePayload = (withThinkingOff) => ({
       contents: [{ parts: [{ text: prompt }] }],
@@ -1276,7 +1279,7 @@ async function callGemini(prompt) {
       try {
         const res = await fetch(url, {
           method: 'POST',
-          signal: AbortSignal.timeout(45000),
+          signal: AbortSignal.timeout(25000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(makePayload(withThinkingOff))
         });
@@ -1362,7 +1365,7 @@ function resolveProvider() {
 }
 
 async function generateCategoryArticles(cat, items, todayShort, provider, globalOffset = 0, dateSalt = 0) {
-  if (provider === 'builtin') {
+  if (provider === 'builtin' || aiCircuitOpen) {
     return { articles: buildLongFormBuiltin(cat, items, todayShort, globalOffset, dateSalt), aiCount: 0 };
   }
 
@@ -1372,6 +1375,16 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
 
   for (let start = 0; start < items.length; start += AI_BATCH_SIZE) {
     const batch = items.slice(start, start + AI_BATCH_SIZE);
+    if (aiCircuitOpen) {
+      const fallbackBatch = buildLongFormBuiltin(cat, batch, todayShort, globalOffset + start, dateSalt).map((art, bIdx) => ({
+        ...art,
+        id: `${cat.prefix}-${start + bIdx + 1}`,
+        featured: start + bIdx === 0
+      }));
+      results.push(...fallbackBatch);
+      continue;
+    }
+
     const batchLabel = `${provider}:${cat.id}[${start + 1}-${start + batch.length}]`;
     try {
       const prompt = buildAiPrompt(cat, batch, todayShort);
@@ -1382,6 +1395,7 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
       if (!Array.isArray(aiRows) || aiRows.length !== batch.length) {
         throw new Error(`Expected ${batch.length} stories, received ${Array.isArray(aiRows) ? aiRows.length : 'non-array'}`);
       }
+      consecutiveAiFailures = 0;
 
       aiRows.forEach((row, batchIdx) => {
         const idx = start + batchIdx;
@@ -1426,7 +1440,12 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
       // Gentle pacing between AI batches to stay well within free-tier rate limits
       await sleep(1600);
     } catch (err) {
+      consecutiveAiFailures++;
       console.warn(`  [warn] ${batchLabel} failed (${err.message}); falling back to builtin engine for this batch.`);
+      if (consecutiveAiFailures >= 2) {
+        aiCircuitOpen = true;
+        console.warn(`  [circuit-breaker] ${provider} failed ${consecutiveAiFailures} consecutive batches; finishing remaining stories with built-in satire engine so today's edition publishes on time.`);
+      }
       const fallbackBatch = buildLongFormBuiltin(cat, batch, todayShort, globalOffset + start, dateSalt).map((art, bIdx) => ({
         ...art,
         id: `${cat.prefix}-${start + bIdx + 1}`,
