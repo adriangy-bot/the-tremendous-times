@@ -1481,14 +1481,29 @@ window.TREMENDOUS_GENERATOR_PARTS = ${JSON.stringify(payload.generatorParts, nul
 
 async function main() {
   const now = new Date();
-  const todayShort = formatDateShort(now);
+  const EDITION_TZ = 'America/New_York';
+  const tzParts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: EDITION_TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    })
+      .formatToParts(now)
+      .filter((p) => p.type !== 'literal')
+      .map((p) => [p.type, p.value])
+  );
+  const dateKey = `${tzParts.year}-${tzParts.month}-${tzParts.day}`;
+  const todayShort = now
+    .toLocaleDateString('en-US', { timeZone: EDITION_TZ, month: 'short', day: 'numeric', year: 'numeric' })
+    .toUpperCase();
   const dateLabel = now
-    .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+    .toLocaleDateString('en-US', { timeZone: EDITION_TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
     .toUpperCase();
   const provider = resolveProvider();
 
   console.log(`★ THE TREMENDOUS TIMES — Daily News Refresh (Long-Form Illustrated Edition)`);
-  console.log(`  Date:     ${dateLabel}`);
+  console.log(`  Date:     ${dateLabel} (${dateKey} ${EDITION_TZ})`);
   console.log(`  Provider: ${provider} ${OFFLINE ? '(offline seeds)' : '(live U.S. RSS feeds)'}`);
   console.log(`  Mode:     ${DRY_RUN ? 'DRY RUN (no files written)' : 'WRITE'}`);
 
@@ -1496,7 +1511,7 @@ async function main() {
   const { byCategory, liveFetchedCount } = await collectHeadlinesByCategory();
   console.log(`  Headlines collected: ${targetTotal} (${liveFetchedCount} live RSS, ${Math.max(0, targetTotal - liveFetchedCount)} fallback seeds)`);
 
-  const dateSalt = now.getDate() + now.getMonth() * 31;
+  const dateSalt = Number(tzParts.day) + Number(tzParts.month) * 31;
   const allArticles = [];
   let globalOffset = 0;
   let totalAiArticles = 0;
@@ -1540,8 +1555,6 @@ async function main() {
   const avgWords = Math.round(
     allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
   );
-
-  const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   const payload = {
     edition: {
@@ -1618,6 +1631,42 @@ async function main() {
 
   await fs.mkdir(editionsDir, { recursive: true });
 
+  // Load existing archive manifest first
+  let existingIndex = [];
+  try {
+    const rawIdx = await fs.readFile(indexPath, 'utf8');
+    const parsed = JSON.parse(rawIdx);
+    if (Array.isArray(parsed)) existingIndex = parsed;
+  } catch (_) {
+    existingIndex = [];
+  }
+
+  // Safeguard: guarantee yesterday's live edition is archived before overwriting articles.json
+  try {
+    const prevRaw = await fs.readFile(jsonPath, 'utf8');
+    const prevPayload = JSON.parse(prevRaw);
+    const prevKey = prevPayload?.edition?.dateKey;
+    if (prevKey && prevKey !== dateKey && Array.isArray(prevPayload.articles) && prevPayload.articles.length > 0) {
+      const prevArchivePath = path.join(editionsDir, `${prevKey}.json`);
+      await fs.writeFile(`${prevArchivePath}.tmp`, JSON.stringify(prevPayload, null, 2) + '\n', 'utf8');
+      await fs.rename(`${prevArchivePath}.tmp`, prevArchivePath);
+      if (!existingIndex.some((e) => e && e.dateKey === prevKey)) {
+        existingIndex.push({
+          dateKey: prevKey,
+          dateLabel: prevPayload.edition.dateLabel || prevKey,
+          dateShort: prevPayload.edition.dateShort || prevKey,
+          generatedAt: prevPayload.edition.generatedAt || new Date().toISOString(),
+          totalArticles: prevPayload.articles.length,
+          leadHeadline: prevPayload.articles[0]?.headline || '',
+          file: `./editions/${prevKey}.json`
+        });
+      }
+      console.log(`✓ Verified previous edition archived -> ${prevArchivePath}`);
+    }
+  } catch (_) {
+    // No previous articles.json yet
+  }
+
   await fs.writeFile(jsTmp, buildArticlesJsContent(payload), 'utf8');
   await fs.rename(jsTmp, jsPath);
 
@@ -1628,15 +1677,6 @@ async function main() {
   await fs.rename(editionTmp, editionPath);
 
   // Update editions/index.json manifest (newest first, up to 60 days retained)
-  let existingIndex = [];
-  try {
-    const rawIdx = await fs.readFile(indexPath, 'utf8');
-    const parsed = JSON.parse(rawIdx);
-    if (Array.isArray(parsed)) existingIndex = parsed;
-  } catch (_) {
-    existingIndex = [];
-  }
-
   const entry = {
     dateKey,
     dateLabel,
