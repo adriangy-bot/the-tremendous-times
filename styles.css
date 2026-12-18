@@ -821,11 +821,6 @@ a {
   transform: translateY(-2px);
 }
 
-.article-card.is-featured {
-  border: 2px solid var(--crimson);
-  box-shadow: 0 3px 12px rgba(181, 26, 43, 0.09);
-}
-
 .card-image-wrap {
   position: relative;
   width: 100%;
