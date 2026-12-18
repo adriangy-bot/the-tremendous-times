@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import {
   UNIQUE_BYLINES,
   UNIQUE_PUNCHES,
+  UNIQUE_HEADLINE_WRAPPERS,
   UNIQUE_SUBHEADINGS,
   UNIQUE_QUOTES,
   UNIQUE_DESC_TAGS,
@@ -622,7 +623,7 @@ async function fetchFeed(feedEntry) {
 }
 
 const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
+  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|funeral|memorial service|mourners|cemetery|measles outbreak|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
 
 function isSuitableForSatire(title) {
   return !SENSITIVE_OR_PROMO_REGEX.test(title);
@@ -1074,7 +1075,7 @@ function buildLongFormBuiltin(cat, items, todayShort, globalOffset = 0, dateSalt
     const dateline = profile.datelines[idx % profile.datelines.length];
 
     const byline = pickSlot(UNIQUE_BYLINES, idx, 0);
-    const punch = pickSlot(UNIQUE_PUNCHES, idx, 1);
+    const headlineWrap = pickSlot(UNIQUE_HEADLINE_WRAPPERS, idx, 1);
     const quote = pickSlot(UNIQUE_QUOTES, idx, 2);
     const subheading = pickSlot(UNIQUE_SUBHEADINGS, idx, 3);
     const descTag = pickSlot(UNIQUE_DESC_TAGS, idx, 4);
@@ -1092,7 +1093,11 @@ function buildLongFormBuiltin(cat, items, todayShort, globalOffset = 0, dateSalt
     const photo = buildPhotoAttribution(item, aiImg);
     const cleanTitle = cleanWireTitle(item.title);
     const inlineTopic = formatInlineTopic(cleanTitle);
-    const headline = `${cleanTitle.toUpperCase()} — ${punch}`;
+    const compactTopic =
+      cleanTitle.length > 68
+        ? cleanTitle.slice(0, 68).replace(/\s+\S*$/, '').trim()
+        : cleanTitle;
+    const headline = headlineWrap(compactTopic.toUpperCase());
 
     const excerpt = excerptFn(item.source, inlineTopic);
 
@@ -1201,7 +1206,7 @@ async function discoverGeminiModels() {
     console.warn(`  [warn] Gemini model discovery failed (${err.message}); using fallback list.`);
   }
 
-  for (const fallback of ['gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']) {
+  for (const fallback of ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']) {
     if (!preferred.includes(fallback)) preferred.push(fallback);
   }
   geminiCandidateModels = preferred;
@@ -1230,15 +1235,19 @@ function buildAiPrompt(cat, items, todayShort) {
     })
     .join('\n');
 
-  return `You are the head comedy writer for "The Tremendous Times", a razor-sharp, deadpan, bitingly sarcastic U.S. satire broadsheet newspaper (like The Onion meets Jon Stewart with exaggerated patriotic tabloid headlines).
+  return `You are the Head Comedy Writer for "The Tremendous Times" — a laugh-out-loud, razor-sharp, deadpan American satire newspaper (think The Onion meets SNL Weekend Update meets absurd golden-era broadsheet ego).
 
-Rewrite the following ${items.length} real U.S. news stories from ${todayShort} for the section "${cat.label}" into FULL-LENGTH, fiercely sarcastic, laugh-out-loud satirical feature articles.
+Rewrite the following ${items.length} real news stories from ${todayShort} for the section "${cat.label}" into genuinely HILARIOUS, punchy, specific satirical articles.
 
-CRITICAL WRITING RULES:
-- Use the SPECIFIC people, companies, cities, agencies, and absurd details from each real headline and context above—never write generic filler!
-- Every single story must have completely original jokes, original fake expert names/think tanks, original everyday American quotes, and zero repeated phrases across stories.
-- Roast institutional spin, corporate jargon, political hypocrisy, and cable-news theatrics relentlessly while keeping it clever comedy (no hate speech, cruelty toward victims, or defamation).
-- Each article MUST have 6 to 7 punchy paragraphs (~420-520 words total), an ALL-CAPS sarcastic headline, an ALL-CAPS subheading, a 2-sentence card excerpt, a hilarious pull quote, and 3 biting "By The Numbers" stats.
+COMEDY & HEADLINE RULES (FOLLOW STRICTLY):
+1. NEVER copy the real news headline verbatim with "— [CANNED TAG]". Instead, REWRITE every headline from scratch into an unforgettable, laugh-out-loud Onion-style punchline that twists the SPECIFIC people, companies, cities, or numbers from the story!
+   - BAD (boring): "SENATE QUESTIONS COMMERCE SECRETARY ON AI CHIPS — CONGRESS VOWS TO DO NOTHING"
+   - GOOD (hilarious): "SENATORS FURIOUSLY DEMAND TO KNOW HOW 40,000 SUPERCOMPUTERS SNUCK PAST BORDER IN TRENCH COAT AND FAKE MUSTACHE"
+   - GOOD (hilarious): "WALL STREET ANALYSTS SOLVE MARKET CRASH BY BOLTING TRADING MONITORS UPSIDE DOWN"
+2. DEADPAN VOICE: Treat completely absurd excuses, fake initiatives, and petty bureaucratic disasters with straight-faced, pompous journalistic gravitas.
+3. ABSURDLY SPECIFIC DETAILS: Invent funny fake statistics ("4.7 seconds of intense eyebrow-furrowing", "$19.4 million spent on a 3-word slide deck"), ridiculous fictional experts & think tanks ("Dr. Barnaby Fudge of the Institute for Confident Guessing", "Chip Upsidedown", "Brenda from Compliance"), and relatable, dryly hilarious quotes from ordinary Americans in real U.S. cities.
+4. EVERY PARAGRAPH MUST LAND A JOKE: Zero generic filler, zero repeated clichés across stories. Keep it clever, biting satire (roast powerful institutions, spin doctors, corporate jargon, politicians, and media hype — never punch down at ordinary victims).
+5. Each article MUST have 6 punchy paragraphs (~380-460 words total), an ALL-CAPS laugh-out-loud headline, a funny ALL-CAPS subheading, a snappy 2-sentence card excerpt, a hilariously oblivious pull quote, and 3 punchy "By The Numbers" stats.
 
 Real news stories to satirize:
 ${numbered}
@@ -1247,29 +1256,28 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
 {
   "articles": [
     {
-      "badge": "SHORT ALL-CAPS TAG (max 18 chars, e.g. BREAKING, TOTAL VICTORY, MARKET SPIN, MEDIA CIRCUS)",
+      "badge": "SHORT FUNNY ALL-CAPS TAG (max 18 chars, e.g. TOTAL VICTORY, SPIN ALERT, MARKET MAGIC, MEDIA CIRCUS, 104% VERIFIED)",
       "badgeTone": "crimson" | "navy" | "gold",
-      "byline": "Funny satirical reporter name and beat specific to the story",
-      "headline": "PUNCHY, BITINGLY SARCASTIC ALL-CAPS HEADLINE",
-      "subheading": "SARCASTIC ALL-CAPS MID-ARTICLE SUBHEADING",
-      "excerpt": "2-sentence deadpan sarcastic summary excerpt for the front-page card",
-      "quote": "\"Hilariously oblivious or bitingly sarcastic pull quote in double quotes\"",
-      "facts": ["Sarcastic stat #1 tied to story", "Sarcastic stat #2 tied to story", "Sarcastic stat #3 tied to story"],
+      "byline": "Hilarious fake reporter name & absurd beat (NO leading 'By ')",
+      "headline": "ORIGINAL, LAUGH-OUT-LOUD ONION-STYLE ALL-CAPS HEADLINE",
+      "subheading": "FUNNY SARCASTIC ALL-CAPS MID-ARTICLE SUBHEADING",
+      "excerpt": "2-sentence deadpan hilarious teaser for the front-page card",
+      "quote": "\"Ridiculously oblivious or bitingly funny pull quote in double quotes\"",
+      "facts": ["Funny hyper-specific stat #1", "Funny hyper-specific stat #2", "Funny hyper-specific stat #3"],
       "body": [
-        "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — biting sarcastic lead referencing the real story details, 65-85 words)",
-        "Paragraph 2 (absurd official or executive spin quote, 65-85 words)",
-        "Paragraph 3 (topic-specific satirical escalation & hypocrisy, 65-85 words)",
-        "Paragraph 4 (ridiculous fictional think-tank expert quote & chart mockery, 65-85 words)",
-        "Paragraph 5 (weary, funny everyday American reaction from a real U.S. city, 60-80 words)",
-        "Paragraph 6 (cable news / rival media roast or closing kicker, 60-80 words)",
-        "Paragraph 7 (razor-sharp deadpan final punchline, 55-75 words)"
+        "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — hilarious deadpan lead twisting the real story, 60-80 words)",
+        "Paragraph 2 (absurdly shameless official or executive quote with a specific comical prop/detail, 60-80 words)",
+        "Paragraph 3 (comic escalation of the premise to ridiculous extremes, 60-80 words)",
+        "Paragraph 4 (absurd fictional think-tank expert quote with goofy credentials, 60-80 words)",
+        "Paragraph 5 (dry, funny reaction from an ordinary American in a real U.S. city, 55-75 words)",
+        "Paragraph 6 (punchy final joke / kicker leaving the reader laughing, 55-75 words)"
       ]
     }
   ]
 }`;
 }
 
-async function fetchWithRetry(fn, label, maxAttempts = 2) {
+async function fetchWithRetry(fn, label, maxAttempts = 1) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -1296,13 +1304,13 @@ async function callGemini(prompt) {
   const ordered = [...candidates.slice(startIdx), ...candidates.slice(0, startIdx)];
   let lastErr = new Error('No available Gemini generateContent model accepted the request');
 
-  for (const model of ordered.slice(0, 4)) {
+  for (const model of ordered.slice(0, 8)) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const makePayload = (withThinkingOff) => ({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         responseMimeType: 'application/json',
-        temperature: 0.92,
+        temperature: 1.0,
         maxOutputTokens: 8192,
         ...(withThinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {})
       }
@@ -1312,7 +1320,7 @@ async function callGemini(prompt) {
       try {
         const res = await fetch(url, {
           method: 'POST',
-          signal: AbortSignal.timeout(25000),
+          signal: AbortSignal.timeout(22000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(makePayload(withThinkingOff))
         });
