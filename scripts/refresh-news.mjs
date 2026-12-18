@@ -304,7 +304,8 @@ function pickAiIllustration(catId, headlineTitle, usedInCategory) {
 }
 
 // ============================================================================
-// Category Schema & Photo-Rich Public U.S. News RSS Feeds
+// Category Schema & Multi-Outlet Public U.S. & World News RSS Feeds
+// (Photos come from Wikimedia Commons open-license engine, so any clean RSS works)
 // ============================================================================
 
 const CATEGORIES = [
@@ -316,10 +317,15 @@ const CATEGORIES = [
     navLabel: 'TREMENDOUS NEWS',
     description: "Today's biggest U.S. headlines—reimagined with maximum superlatives.",
     feeds: [
-      { url: 'https://www.pbs.org/newshour/feeds/rss/politics', label: 'PBS NewsHour' },
-      { url: 'https://www.theguardian.com/us-news/us-politics/rss', label: 'The Guardian US' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' },
-      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
+      { url: 'https://feeds.npr.org/1014/rss.xml', label: 'NPR Politics' },
+      { url: 'https://www.cbsnews.com/latest/rss/politics', label: 'CBS News' },
+      { url: 'https://abcnews.go.com/abcnews/politicsheadlines', label: 'ABC News' },
+      { url: 'https://rss.politico.com/politics-news.xml', label: 'Politico' },
+      { url: 'https://thehill.com/feed/', label: 'The Hill' },
+      { url: 'https://feeds.nbcnews.com/nbcnews/public/news', label: 'NBC News' },
+      { url: 'https://moxie.foxnews.com/google-publisher/us.xml', label: 'Fox News' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml', label: 'The New York Times' },
+      { url: 'https://www.pbs.org/newshour/feeds/rss/politics', label: 'PBS NewsHour' }
     ]
   },
   {
@@ -330,9 +336,12 @@ const CATEGORIES = [
     navLabel: 'PERFECT OPINIONS',
     description: "100% correct viewpoints on today's biggest American debates.",
     feeds: [
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml', label: 'The New York Times Opinion' },
       { url: 'https://www.theguardian.com/us/commentisfree/rss', label: 'The Guardian Opinion' },
-      { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
+      { url: 'https://thehill.com/feed/', label: 'The Hill' },
+      { url: 'https://rss.politico.com/politics-news.xml', label: 'Politico' },
+      { url: 'https://feeds.npr.org/1001/rss.xml', label: 'NPR' },
+      { url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html', label: 'CNBC' }
     ]
   },
   {
@@ -343,9 +352,12 @@ const CATEGORIES = [
     navLabel: 'ECONOMY (DOING GREAT, BELIEVE ME)',
     description: "Today's Wall Street swings, Fed signals, and inflation—viewed upside down.",
     feeds: [
-      { url: 'https://www.pbs.org/newshour/feeds/rss/economy', label: 'PBS Economy' },
+      { url: 'https://www.cnbc.com/id/20910258/device/rss/rss.html', label: 'CNBC Economy' },
+      { url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', label: 'MarketWatch' },
+      { url: 'https://feeds.npr.org/1006/rss.xml', label: 'NPR Economy' },
       { url: 'https://www.theguardian.com/us/business/rss', label: 'The Guardian Business' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' }
+      { url: 'https://www.pbs.org/newshour/feeds/rss/economy', label: 'PBS Economy' },
+      { url: 'https://www.cbsnews.com/latest/rss/main', label: 'CBS News' }
     ]
   },
   {
@@ -356,9 +368,13 @@ const CATEGORIES = [
     navLabel: 'WORLD NEWS (THEY LOVE US)',
     description: 'Global summits, trade diplomacy, and international reactions.',
     feeds: [
-      { url: 'https://www.pbs.org/newshour/feeds/rss/world', label: 'PBS World' },
+      { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', label: 'BBC News' },
+      { url: 'https://feeds.npr.org/1004/rss.xml', label: 'NPR World' },
       { url: 'https://www.theguardian.com/world/rss', label: 'The Guardian World' },
-      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
+      { url: 'https://www.pbs.org/newshour/feeds/rss/world', label: 'PBS World' },
+      { url: 'https://abcnews.go.com/abcnews/usheadlines', label: 'ABC News' },
+      { url: 'https://www.cbsnews.com/latest/rss/main', label: 'CBS News' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml', label: 'The New York Times' }
     ]
   },
   {
@@ -369,9 +385,12 @@ const CATEGORIES = [
     navLabel: "FAKE NEWS CORNER (THAT'S THEM, NOT US)",
     description: "Fact checks, polls, media drama, and today's political spin.",
     feeds: [
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/MediaandAdvertising.xml', label: 'The New York Times Media' },
       { url: 'https://www.theguardian.com/media/rss', label: 'The Guardian Media' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' },
-      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
+      { url: 'https://rss.politico.com/politics-news.xml', label: 'Politico' },
+      { url: 'https://thehill.com/feed/', label: 'The Hill' },
+      { url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html', label: 'CNBC' },
+      { url: 'https://feeds.npr.org/1001/rss.xml', label: 'NPR' }
     ]
   },
   {
@@ -382,9 +401,10 @@ const CATEGORIES = [
     navLabel: 'COVFEFE WATCH',
     description: 'Round-the-clock monitoring of late-night dispatches and viral buzz.',
     feeds: [
+      { url: 'https://techcrunch.com/feed/', label: 'TechCrunch' },
+      { url: 'https://feeds.arstechnica.com/arstechnica/index', label: 'Ars Technica' },
       { url: 'https://www.theguardian.com/us/technology/rss', label: 'The Guardian Tech' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/headlines', label: 'PBS NewsHour' },
-      { url: 'https://www.theguardian.com/us-news/rss', label: 'The Guardian US' }
+      { url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html', label: 'CNBC' }
     ]
   },
   {
@@ -395,9 +415,10 @@ const CATEGORIES = [
     navLabel: 'WEATHER (BEAUTIFUL)',
     description: "Today's U.S. weather alerts—rebranded as tremendous sunshine.",
     feeds: [
-      { url: 'https://www.theguardian.com/us/environment/rss', label: 'The Guardian Weather & Climate' },
+      { url: 'https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml', label: 'The New York Times Climate' },
+      { url: 'https://www.theguardian.com/us/environment/rss', label: 'The Guardian Climate' },
       { url: 'https://www.pbs.org/newshour/feeds/rss/science', label: 'PBS Science' },
-      { url: 'https://www.pbs.org/newshour/feeds/rss/nation', label: 'PBS NewsHour' }
+      { url: 'https://feeds.npr.org/1001/rss.xml', label: 'NPR' }
     ]
   }
 ];
@@ -609,42 +630,54 @@ function isSuitableForSatire(title) {
 
 async function collectHeadlinesByCategory() {
   const usedTitles = new Set();
-  const usedPhotoUrls = new Set();
+  const feedCache = new Map();
   const result = {};
   let liveFetchedCount = 0;
 
+  async function getCachedFeed(feedEntry) {
+    const url = typeof feedEntry === 'string' ? feedEntry : feedEntry.url;
+    if (feedCache.has(url)) return feedCache.get(url);
+    try {
+      const items = await fetchFeed(feedEntry);
+      feedCache.set(url, items);
+      return items;
+    } catch (err) {
+      console.warn(`  [warn] Feed failed (${url}): ${err.message}`);
+      feedCache.set(url, []);
+      return [];
+    }
+  }
+
   for (const cat of CATEGORIES) {
-    let pool = [];
+    const feedBuckets = [];
 
     if (!OFFLINE) {
-      for (const feedEntry of cat.feeds) {
-        try {
-          const items = await fetchFeed(feedEntry);
-          pool.push(...items);
-          const ready = IMAGE_MODE === 'real' ? pool.filter((i) => i.imageUrl).length : pool.length;
-          if (ready >= cat.count * 3) break;
-        } catch (err) {
-          console.warn(`  [warn] Feed failed (${feedEntry.url || feedEntry}): ${err.message}`);
-        }
+      const settled = await Promise.all(cat.feeds.map((entry) => getCachedFeed(entry)));
+      for (const items of settled) {
+        const clean = items.filter((item) => isSuitableForSatire(item.title));
+        if (clean.length > 0) feedBuckets.push(clean);
       }
     }
 
-    if (IMAGE_MODE === 'real') {
-      pool.sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl)));
-    }
-
+    // Round-robin across all outlets in this beat so no single publisher dominates
     const chosen = [];
-    for (const item of pool) {
-      if (!isSuitableForSatire(item.title)) continue;
-      if (IMAGE_MODE === 'real' && /^(Illustration|Computer-generated|Composite|Graphic)\s*:/i.test(item.imageCredit || '')) continue;
-      const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-      if (!key || usedTitles.has(key)) continue;
-      if (IMAGE_MODE === 'real' && item.imageUrl && usedPhotoUrls.has(item.imageUrl)) continue;
-      usedTitles.add(key);
-      if (item.imageUrl) usedPhotoUrls.add(item.imageUrl);
-      chosen.push(item);
-      liveFetchedCount++;
-      if (chosen.length >= cat.count) break;
+    const pointers = feedBuckets.map(() => 0);
+    let progressed = true;
+    while (chosen.length < cat.count && progressed) {
+      progressed = false;
+      for (let b = 0; b < feedBuckets.length && chosen.length < cat.count; b++) {
+        const bucket = feedBuckets[b];
+        while (pointers[b] < bucket.length) {
+          const item = bucket[pointers[b]++];
+          const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          if (!key || usedTitles.has(key)) continue;
+          usedTitles.add(key);
+          chosen.push(item);
+          liveFetchedCount++;
+          progressed = true;
+          break;
+        }
+      }
     }
 
     if (chosen.length < cat.count) {
