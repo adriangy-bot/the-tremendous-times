@@ -2,10 +2,12 @@ name: Daily News Refresh
 
 on:
   schedule:
-    # Primary off-peak morning run: 10:13 UTC (5:13 AM EST / 2:13 AM PST)
-    - cron: '13 10 * * *'
-    # Self-healing backup run: 12:27 UTC (7:27 AM EST / 4:27 AM PST) — skips automatically if today is already published
-    - cron: '27 12 * * *'
+    # GitHub Actions free cron can lag 2-5+ hours, so start right after US Eastern midnight.
+    # Each run checks today's America/New_York date and exits in ~2s once today's AI edition is live.
+    - cron: '17 5 * * *'   # 12:17 AM EST (publishes by ~5:15 AM EST even with 5h GitHub lag)
+    - cron: '43 7 * * *'   # 2:43 AM EST backup
+    - cron: '19 10 * * *'  # 5:19 AM EST backup
+    - cron: '37 14 * * *'  # 9:37 AM EST safety net / AI retry
   workflow_dispatch:
     inputs:
       provider:
@@ -21,6 +23,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-news-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh-daily-satire:
