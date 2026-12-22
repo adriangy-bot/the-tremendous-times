@@ -48,7 +48,7 @@ export async function generateRssAndSitemap(rootDir, payload, mergedIndex = null
     <title>The Tremendous Times — Daily U.S. News Satire</title>
     <link>${SITE_BASE}/</link>
     <atom:link href="${SITE_BASE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>100% satirical parody broadsheet refreshed daily with 42 custom stories, editorial cartoons, fake classifieds, horoscopes, and open-licensed photography.</description>
+    <description>100% satirical parody broadsheet refreshed daily with 42 custom stories, fake classifieds, horoscopes, and open-licensed photography.</description>
     <language>en-us</language>
     <lastBuildDate>${escapeXml(pubDate)}</lastBuildDate>
     <image>

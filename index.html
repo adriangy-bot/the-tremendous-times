@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Tremendous Times — The Best Newspaper. Everyone Says So.</title>
-  <meta name="description" content="The Tremendous Times — 100% satirical U.S. broadsheet refreshed daily with 42 custom AI satire stories, editorial cartoons, fake classifieds, horoscopes, and open-licensed photos." />
+  <meta name="description" content="The Tremendous Times — 100% satirical U.S. broadsheet refreshed daily with 42 custom AI satire stories, fake classifieds, horoscopes, and open-licensed photos." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://adriangy-bot.github.io/the-tremendous-times/" />
   <link rel="alternate" type="application/rss+xml" title="The Tremendous Times — Daily Satire RSS" href="./rss.xml" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Tremendous Times" />
   <meta property="og:title" content="The Tremendous Times — The Best Newspaper. Everyone Says So." />
-  <meta property="og:description" content="Daily 100% satirical U.S. broadsheet featuring 42 fresh stories, editorial cartoon caption contest, fake classifieds, horoscopes, and 147 fake trophies." />
+  <meta property="og:description" content="Daily 100% satirical U.S. broadsheet featuring 42 fresh stories, fake classifieds, horoscopes, and 147 fake trophies." />
   <meta property="og:url" content="https://adriangy-bot.github.io/the-tremendous-times/" />
   <meta property="og:image" content="https://adriangy-bot.github.io/the-tremendous-times/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="The Tremendous Times — 100% Satire Daily U.S. News Parody" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Tremendous Times — Daily U.S. News Satire" />
-  <meta name="twitter:description" content="42 fresh satirical U.S. news stories daily, editorial cartoon caption contest, fake ads, horoscopes, and 147 fake trophies." />
+  <meta name="twitter:description" content="42 fresh satirical U.S. news stories daily, fake ads, horoscopes, and 147 fake trophies." />
   <meta name="twitter:image" content="https://adriangy-bot.github.io/the-tremendous-times/images/og-cover.jpg" />
   <script type="application/ld+json">
     {
@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261218a" />
+  <link rel="stylesheet" href="./styles.css?v=20261222a" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -147,75 +147,6 @@
     <div id="specialBannerHost"></div>
 
     <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
-
-    <!-- ==================== DAILY EDITORIAL CARTOON & CAPTION CONTEST ==================== -->
-    <section class="broadsheet-feature" id="cartoonSection" aria-labelledby="cartoonHeading">
-      <div class="feature-bar">
-        <div class="feature-bar-left">
-          <span class="feature-kicker">★ THE EDITORIAL FUNNIES DESK ★</span>
-          <h2 class="feature-heading" id="cartoonHeading">🎨 DAILY EDITORIAL CARTOON &amp; CAPTION CONTEST</h2>
-        </div>
-        <div class="cartoon-nav-controls">
-          <button type="button" class="btn-secondary feature-action-btn" id="prevCartoonBtn">← PREVIOUS</button>
-          <span class="cartoon-counter-pill" id="cartoonCounterPill">CARTOON 1 OF 4</span>
-          <button type="button" class="btn-primary feature-action-btn" id="nextCartoonBtn">NEXT CARTOON →</button>
-        </div>
-      </div>
-
-      <div class="cartoon-layout">
-        <figure class="cartoon-frame">
-          <div class="cartoon-art-wrap">
-            <img
-              id="cartoonImage"
-              class="cartoon-image"
-              src="./images/cartoons/emergency-podium.jpg"
-              alt="Editorial cartoon"
-              loading="lazy"
-            />
-          </div>
-          <div class="cartoon-caption-plaque">
-            <span class="cartoon-caption-badge" id="cartoonCaptionBadge">OFFICIAL CARTOONIST CAPTION</span>
-            <figcaption class="cartoon-displayed-caption" id="cartoonDisplayedCaption"></figcaption>
-          </div>
-          <div class="cartoon-credit-bar">
-            <span>🎨 AI-ILLUSTRATED EDITORIAL CARTOON &bull; INK &amp; WATERCOLOR DESK</span>
-            <span id="cartoonEditionTag">EDITION #104</span>
-          </div>
-        </figure>
-
-        <aside class="cartoon-sidebar">
-          <div class="cartoon-info-box">
-            <h3 class="cartoon-title" id="cartoonTitle"></h3>
-            <p class="cartoon-note" id="cartoonNote"></p>
-            <div class="cartoon-reactions" id="cartoonReactions"></div>
-          </div>
-
-          <div class="caption-contest-box">
-            <span class="extra-box-kicker">✍️ READER CAPTION CONTEST</span>
-            <h4 class="caption-contest-heading">SUBMIT YOUR OWN CAPTION</h4>
-            <p class="caption-contest-sub">Type a punchline below to print it live beneath today's cartoon.</p>
-            <form id="captionContestForm" class="caption-form">
-              <input
-                type="text"
-                id="captionInput"
-                class="caption-input"
-                maxlength="160"
-                placeholder='e.g., "Great news, folks—the fire is trending upward!"'
-                aria-label="Enter your satirical cartoon caption"
-                required
-              />
-              <div class="caption-form-actions">
-                <button type="submit" class="btn-primary" id="submitCaptionBtn">★ PRINT MY CAPTION</button>
-                <button type="button" class="btn-secondary" id="resetCaptionBtn">RESTORE OFFICIAL</button>
-              </div>
-            </form>
-            <div class="caption-finalists" id="captionFinalists"></div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="cartoon-thumbs" id="cartoonThumbs" role="tablist" aria-label="Select an editorial cartoon"></div>
-    </section>
 
     <!-- ==================== FAKE BROADSHEET ADS & CLASSIFIEDS ==================== -->
     <section class="broadsheet-feature" id="classifiedsSection" aria-labelledby="classifiedsHeading">
@@ -347,7 +278,7 @@
         <p>Welcome to the Legal Compliance &amp; Parody Certification Department of <strong>The Tremendous Times</strong>. Our attorneys (the finest, sharpest legal minds in satire) have reviewed every pixel of this newspaper and ruled it both <em>very legal</em> and <em>very cool</em>.</p>
         <ul class="legal-list">
           <li><strong>100% Protected Parody:</strong> Every headline, quote, and "breaking alert" on this website is completely fictional comedy. Any resemblance to real press briefings is strictly because reality refuses to stop competing with satire.</li>
-          <li><strong>100% Copyright-Safe Open-Licensed Photos:</strong> All news photographs are real camera photos sourced exclusively from <strong>Wikimedia Commons</strong> under verified <em>Public Domain</em>, <em>CC0</em>, <em>CC BY</em>, or <em>CC BY-SA</em> licenses—never hotlinked copyrighted wire photos—with photographer credits and one-click license verification links on every story. Editorial cartoons and trophy illustrations are original artwork.</li>
+          <li><strong>100% Copyright-Safe Open-Licensed Photos:</strong> All news photographs are real camera photos sourced exclusively from <strong>Wikimedia Commons</strong> under verified <em>Public Domain</em>, <em>CC0</em>, <em>CC BY</em>, or <em>CC BY-SA</em> licenses—never hotlinked copyrighted wire photos—with photographer credits and one-click license verification links on every story. Trophy and medal illustrations on our Awards page are original artwork.</li>
           <li><strong>Price Guarantee:</strong> Our subscription price of <em>FREE (VERY GENEROUS)</em> is legally binding. We promise never to charge you, bill your yacht, or put tariffs on your browser cookies.</li>
           <li><strong>Covfefe Compliance:</strong> No actual strategic covfefe reserves were harmed in the production of this edition.</li>
           <li><strong>Paperweight Standards:</strong> All legal notices are certified to meet our strict 110-pound imaginary gold-embossed stationery threshold.</li>
@@ -529,6 +460,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./articles.js?v=20261217q"></script>
-  <script src="./app.js?v=20261217r"></script>
+  <script src="./app.js?v=20261222a"></script>
 </body>
 </html>
