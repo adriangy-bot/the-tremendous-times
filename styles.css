@@ -1420,6 +1420,13 @@ a {
   margin-top: 40px;
   padding-top: 28px;
   border-top: 3px double var(--navy);
+  scroll-margin-top: 88px;
+}
+
+.section-header-row,
+#horoscopesSection,
+#classifiedsSection {
+  scroll-margin-top: 88px;
 }
 
 .feature-bar {
@@ -2765,6 +2772,9 @@ a {
   .reader-nav #prevArticleBtn,
   .reader-nav #nextArticleBtn {
     width: 100%;
+    min-height: 42px;
+    border-width: 2px;
+    box-sizing: border-box;
     padding: 10px 8px;
     font-size: 12px;
     text-align: center;

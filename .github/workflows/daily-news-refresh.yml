@@ -54,7 +54,7 @@ jobs:
           CURRENT_KEY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('articles.json','utf8')).edition?.dateKey || '')")
           AI_COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('articles.json','utf8')).edition?.aiArticlesGenerated || 0)")
           echo "Today (America/New_York): $TODAY_ET | Published edition: $CURRENT_KEY | AI stories: $AI_COUNT"
-          if [ "$CURRENT_KEY" = "$TODAY_ET" ] && { [ "$AI_COUNT" -gt 0 ] || [ "$HAS_AI_KEY" != "true" ]; }; then
+          if [ "$CURRENT_KEY" = "$TODAY_ET" ] && { [ "$AI_COUNT" -ge 36 ] || [ "$HAS_AI_KEY" != "true" ]; }; then
             echo "Today's edition ($TODAY_ET) is already published with $AI_COUNT AI stories; skipping backup cron run."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           else
@@ -102,7 +102,7 @@ jobs:
         run: |
           git config user.name "tremendous-times-bot"
           git config user.email "bot@tremendoustimes.local"
-          git add -A articles.js articles.json editions/ images/photos/ rss.xml sitemap.xml
+          git add -A articles.js articles.json editions/ images/photos/ rss.xml sitemap.xml index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

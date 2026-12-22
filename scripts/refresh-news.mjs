@@ -623,7 +623,7 @@ async function fetchFeed(feedEntry) {
 }
 
 const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|funeral|memorial service|mourners|cemetery|measles outbreak|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
+  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|funeral|memorial service|mourners|cemetery|measles outbreak|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|refugees? fleeing|fleeing fighting|traumatis\w*|traumatiz\w*|tortur\w*|terminally ill|hospice|airstrike|civilian casualties|school shelter|bombing victims|mass grave|child soldier|war crime|beheading|kidnapp\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
 
 function isSuitableForSatire(title) {
   return !SENSITIVE_OR_PROMO_REGEX.test(title);
@@ -1180,17 +1180,30 @@ async function discoverGeminiModels() {
       const models = (data.models || [])
         .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
         .map((m) => String(m.name || '').replace(/^models\//, ''))
-        .filter((name) => /^gemini-/i.test(name) && !/(tts|image|audio|embedding|vision|robotics|computer-use|aqa|bisheng|veo|lyria|gemma)/i.test(name));
+        .filter((name) => {
+          if (!/^gemini-/i.test(name)) return false;
+          if (name === CONFIGURED_GEMINI_MODEL) return true;
+          if (/(tts|image|audio|embedding|vision|robotics|computer-use|aqa|bisheng|veo|lyria|gemma)/i.test(name)) return false;
+          if (/(-pro|-omni|-carbon|-neon|-customtools|-thinking|\bexp\b)/i.test(name)) return false;
+          return true;
+        });
 
       const scoreModel = (name) => {
+        const scores = {
+          'gemini-2.5-flash': 240,
+          'gemini-flash-latest': 230,
+          'gemini-2.5-flash-lite': 220,
+          'gemini-flash-lite-latest': 210,
+          'gemini-2.0-flash': 200,
+          'gemini-2.0-flash-lite': 190,
+        };
+        if (scores[name]) return scores[name];
         let s = 0;
-        if (/flash-latest$/i.test(name)) s += 120;
         const ver = name.match(/^gemini-(\d+(?:\.\d+)?)/i);
         if (ver) s += parseFloat(ver[1]) * 30;
-        if (/flash/i.test(name)) s += 40;
-        if (/lite/i.test(name)) s -= 15;
-        if (/preview|exp/i.test(name)) s -= 5;
-        if (/pro/i.test(name)) s += 10;
+        if (/flash/i.test(name)) s += 60;
+        if (/lite/i.test(name)) s += 10;
+        if (/preview/i.test(name)) s -= 20;
         return s;
       };
 
@@ -1199,14 +1212,14 @@ async function discoverGeminiModels() {
         if (!preferred.includes(m)) preferred.push(m);
       }
       if (models.length > 0) {
-        console.log(`  [gemini] Discovered available models: ${models.slice(0, 6).join(', ')}`);
+        console.log(`  [gemini] Discovered high-quota Flash models: ${models.slice(0, 6).join(', ')}`);
       }
     }
   } catch (err) {
     console.warn(`  [warn] Gemini model discovery failed (${err.message}); using fallback list.`);
   }
 
-  for (const fallback of ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']) {
+  for (const fallback of ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']) {
     if (!preferred.includes(fallback)) preferred.push(fallback);
   }
   geminiCandidateModels = preferred;
@@ -1277,17 +1290,18 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
 }`;
 }
 
-async function fetchWithRetry(fn, label, maxAttempts = 1) {
+async function fetchWithRetry(fn, label, maxAttempts = 3) {
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn();
     } catch (err) {
       lastErr = err;
-      const retryable = /HTTP (429|500|502|503|504)|timeout|fetch failed|JSON/i.test(err.message);
+      const isQuota = /HTTP 429|quota|rate limit/i.test(err.message);
+      const retryable = isQuota || /HTTP (500|502|503|504)|timeout|fetch failed|JSON/i.test(err.message);
       if (!retryable || attempt === maxAttempts) break;
-      const delayMs = attempt * 3000;
-      console.warn(`  [retry] ${label} attempt ${attempt} failed (${err.message}); waiting ${delayMs}ms...`);
+      const delayMs = isQuota ? attempt * 15000 : attempt * 4000;
+      console.warn(`  [retry] ${label} attempt ${attempt} failed (${err.message.slice(0, 120)}); waiting ${delayMs}ms...`);
       await sleep(delayMs);
     }
   }
@@ -1333,6 +1347,7 @@ async function callGemini(prompt) {
           const errBody = await res.text().catch(() => '');
           lastErr = new Error(`Gemini HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`);
           console.warn(`  [gemini] ${model} returned HTTP ${res.status}; switching to next available Flash model...`);
+          if (res.status === 429) await sleep(1200);
           break;
         }
         if (!res.ok) {
@@ -1478,12 +1493,12 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
         aiCount++;
       });
 
-      // Gentle pacing between AI batches to stay well within free-tier rate limits
-      await sleep(1600);
+      // Pacing between AI batches to stay cleanly inside free-tier per-minute rate limits (42/42 AI)
+      await sleep(4200);
     } catch (err) {
       consecutiveAiFailures++;
       console.warn(`  [warn] ${batchLabel} failed (${err.message}); falling back to builtin engine for this batch.`);
-      if (consecutiveAiFailures >= 2) {
+      if (consecutiveAiFailures >= 3) {
         aiCircuitOpen = true;
         console.warn(`  [circuit-breaker] ${provider} failed ${consecutiveAiFailures} consecutive batches; finishing remaining stories with built-in satire engine so today's edition publishes on time.`);
       }
@@ -1643,11 +1658,11 @@ async function main() {
       subjects: [
         'WHITE HOUSE PRESS OFFICE',
         'CONGRESS',
-        'SILICON VALLEY AI LABS',
+        'SILICON VALLEY AI CONSORTIUM',
         'THE FEDERAL RESERVE',
-        'WALL STREET TRADERS',
+        'WALL STREET TRADING DESK',
         'NATIONAL WEATHER DESK',
-        'GLOBAL SUMMIT ORGANIZERS'
+        'GLOBAL SUMMIT COMMITTEE'
       ],
       actions: [
         'DECLARES TODAY\'S TOP HEADLINE "THE MOST HISTORIC IN RECORDED HISTORY"',
@@ -1736,7 +1751,8 @@ async function main() {
   await fs.writeFile(editionTmp, serializedJson, 'utf8');
   await fs.rename(editionTmp, editionPath);
 
-  // Update editions/index.json manifest (newest first, up to 60 days retained)
+  // Update editions/index.json manifest (newest first, rolling 30-day retention)
+  const MAX_ARCHIVED_EDITIONS = 30;
   const entry = {
     dateKey,
     dateLabel,
@@ -1749,10 +1765,42 @@ async function main() {
 
   const mergedIndex = [entry, ...existingIndex.filter((e) => e && e.dateKey !== dateKey)]
     .sort((a, b) => String(b.dateKey).localeCompare(String(a.dateKey)))
-    .slice(0, 60);
+    .slice(0, MAX_ARCHIVED_EDITIONS);
 
   await fs.writeFile(indexTmp, JSON.stringify(mergedIndex, null, 2) + '\n', 'utf8');
   await fs.rename(indexTmp, indexPath);
+
+  // Delete expired edition JSON files beyond the 30-day rolling window before pruning photos
+  const keptFiles = new Set(mergedIndex.map((e) => `${e.dateKey}.json`));
+  let expiredEditions = 0;
+  try {
+    const editionFiles = await fs.readdir(editionsDir);
+    for (const f of editionFiles) {
+      if (/^\d{4}-\d{2}-\d{2}\.json$/.test(f) && !keptFiles.has(f)) {
+        await fs.unlink(path.join(editionsDir, f)).catch(() => {});
+        expiredEditions++;
+      }
+    }
+    if (expiredEditions > 0) {
+      console.log(`✓ Deleted ${expiredEditions} expired archived edition(s) beyond ${MAX_ARCHIVED_EDITIONS}-day window`);
+    }
+  } catch (_) {
+    // Ignore editions dir read errors
+  }
+
+  // Auto-bump articles.js?v=YYYYMMDD in index.html so returning visitors never flash stale cached stories
+  try {
+    const htmlPath = path.join(ROOT_DIR, 'index.html');
+    const html = await fs.readFile(htmlPath, 'utf8');
+    const stamp = dateKey.replace(/-/g, '');
+    const updatedHtml = html.replace(/(\.\/articles\.js)(?:\?v=[^"']*)?/, `$1?v=${stamp}`);
+    if (updatedHtml !== html) {
+      await fs.writeFile(htmlPath, updatedHtml, 'utf8');
+      console.log(`✓ Bumped articles.js cache-buster in index.html -> ?v=${stamp}`);
+    }
+  } catch (_) {
+    // Ignore missing index.html
+  }
 
   const feeds = await generateRssAndSitemap(ROOT_DIR, payload, mergedIndex);
   console.log(`✓ Updated RSS & Sitemap  -> ${feeds.rssPath} (${feeds.itemCount} items)`);

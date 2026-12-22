@@ -525,6 +525,10 @@
     }
   }
 
+  function getPollTotal() {
+    return pollChoices.reduce((sum, c) => sum + (Number(c.pct) || 0), 0);
+  }
+
   function renderPoll() {
     pollBox.classList.toggle('poll-voted', state.pollVoted);
     pollOptionsEl.innerHTML = pollChoices
@@ -544,13 +548,28 @@
       .join('');
 
     if (state.pollVoted) {
-      pollFootnote.textContent = 'TOTAL APPROVAL: 104% — Thank you for participating in democracy (the best democracy).';
+      pollFootnote.textContent = `TOTAL APPROVAL: ${getPollTotal()}% — Thank you for participating in democracy (the best democracy).`;
     }
+  }
+
+  function conjugateActionForSubject(subject, action) {
+    const isPlural = /\b(LABS|TRADERS|ORGANIZERS|OFFICIALS|ANALYSTS|SENATORS|LAWMAKERS|EXPERTS)\b$/i.test(String(subject || '').trim());
+    if (!isPlural) return action;
+    return String(action || '')
+      .replace(/^DECLARES\b/i, 'DECLARE')
+      .replace(/^FORMS\b/i, 'FORM')
+      .replace(/^ASKS\b/i, 'ASK')
+      .replace(/^FLIPS\b/i, 'FLIP')
+      .replace(/^REBRANDS\b/i, 'REBRAND')
+      .replace(/^REPLACES\b/i, 'REPLACE')
+      .replace(/^([A-Z]{3,})S\b/, '$1');
   }
 
   function generateHeadline() {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const headline = `${pick(generatorParts.subjects)} ${pick(generatorParts.actions)} ${pick(generatorParts.tags)}`;
+    const subject = pick(generatorParts.subjects);
+    const action = conjugateActionForSubject(subject, pick(generatorParts.actions));
+    const headline = `${subject} ${action} ${pick(generatorParts.tags)}`;
     generatedHeadlineEl.textContent = headline;
   }
 
@@ -688,7 +707,7 @@
       if (target) target.pct += 1;
       state.pollVoted = true;
       renderPoll();
-      showToast('VOTE COUNTED! TOTAL APPROVAL NOW 105%!');
+      showToast(`VOTE COUNTED! TOTAL APPROVAL NOW ${getPollTotal()}%!`);
     } else {
       showToast('YOU ALREADY VOTED TREMENDOUSLY!');
     }
