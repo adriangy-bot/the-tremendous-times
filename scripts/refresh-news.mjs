@@ -1189,15 +1189,8 @@ async function discoverGeminiModels() {
         });
 
       const scoreModel = (name) => {
-        const scores = {
-          'gemini-2.5-flash': 240,
-          'gemini-flash-latest': 230,
-          'gemini-2.5-flash-lite': 220,
-          'gemini-flash-lite-latest': 210,
-          'gemini-2.0-flash': 200,
-          'gemini-2.0-flash-lite': 190,
-        };
-        if (scores[name]) return scores[name];
+        if (/flash-latest$/i.test(name)) return 230;
+        if (/flash-lite-latest$/i.test(name)) return 220;
         let s = 0;
         const ver = name.match(/^gemini-(\d+(?:\.\d+)?)/i);
         if (ver) s += parseFloat(ver[1]) * 30;
@@ -1219,7 +1212,7 @@ async function discoverGeminiModels() {
     console.warn(`  [warn] Gemini model discovery failed (${err.message}); using fallback list.`);
   }
 
-  for (const fallback of ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-2.0-flash-lite']) {
+  for (const fallback of ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3-flash-preview']) {
     if (!preferred.includes(fallback)) preferred.push(fallback);
   }
   geminiCandidateModels = preferred;
@@ -1347,6 +1340,10 @@ async function callGemini(prompt) {
           const errBody = await res.text().catch(() => '');
           lastErr = new Error(`Gemini HTTP ${res.status} (${model}): ${errBody.slice(0, 120)}`);
           console.warn(`  [gemini] ${model} returned HTTP ${res.status}; switching to next available Flash model...`);
+          if (res.status === 404 && Array.isArray(geminiCandidateModels)) {
+            const deadIdx = geminiCandidateModels.indexOf(model);
+            if (deadIdx !== -1) geminiCandidateModels.splice(deadIdx, 1);
+          }
           if (res.status === 429) await sleep(1200);
           break;
         }

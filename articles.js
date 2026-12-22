@@ -14,7 +14,7 @@ window.TREMENDOUS_EDITION = {
   "totalArticles": 42,
   "avgWordsPerArticle": 430,
   "photoLicenseMode": "wikimedia-open-license",
-  "copyrightSafePhotos": 30
+  "copyrightSafePhotos": 42
 };
 
 window.TREMENDOUS_CATEGORIES = [
@@ -395,10 +395,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Sally Filibuster, Bureaucratic Snafu Reporter",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/us-supreme-court-0698123638b8.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: PBS NewsHour",
-    "imageCaption": "(Photo: PBS NewsHour)",
+    "imageSource": "Photo: Mr. Kjetil Ree . · CC BY-SA 3.0 (Wikimedia Commons)",
+    "imageCaption": "The Supreme Court of the United States . Washington, D.C. — Photo by Mr. Kjetil Ree . (CC BY-SA 3.0, via Wikimedia Commons).",
     "sourceName": "PBS NewsHour",
     "sourceUrl": "https://www.pbs.org/newshour/politics/ohio-legislative-seat-flips-after-recounts-of-overlooked-ballots",
     "newsPeg": "PBS NewsHour (DEC 22, 2026): Ohio legislative seat flips after recounts of overlooked ballots",
@@ -418,7 +418,10 @@ window.TREMENDOUS_ARTICLES = [
       "“This is the hallmark of Midwestern governance at its finest,” observed Dr. Barnaby Fudge, while eating a lukewarm bagel in a windowless office. “When you have institutions that rely on manual tallying and a complete lack of basic organizational skills, you don't get a democratic process — you get a treasure hunt where the prize is a legislative seat that no one actually remembers was missing in the first place.”",
       "“I voted three weeks ago and I had no idea my opinion was currently being used to prop up a wobbly table in the basement,” said local resident Dave Higgins. “It’s nice to know my vote eventually counted, but I’m mostly impressed that the board managed to keep those ballots safe from anything other than a very slow, dusty death by neglect. That’s probably the most care they’ve ever shown a document.”",
       "As the new legislator prepares to take their seat, the Board of Elections has pledged to 'do better' by purchasing a second filing cabinet, though they noted they have no idea where they’ll put it. The state house remains in a state of confused celebration, as politicians continue to argue over whether the votes were 'freshly discovered' or merely 'marinating in the dark' until the right moment."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:US_Supreme_Court.JPG"
   },
   {
     "id": "po-1",
@@ -1021,10 +1024,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Patty Poll-Watcher, Senior Bureaucracy Beat",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/secretary-kerry-delivers-remarks-at--754443cc64f3.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: ABC News",
-    "imageCaption": "(Photo: ABC News)",
+    "imageSource": "Photo: U.S. Department of State · Public Domain (Wikimedia Commons)",
+    "imageCaption": "U.S. Secretary of State John Kerry delivers remarks at the \"Artisan Enterprise: The New Startup Economy,\" at the U.S. Department of State in… — Photo by U.S. Department of State (Public Domain, via Wikimedia Commons).",
     "sourceName": "ABC News",
     "sourceUrl": "https://abcnews.com/US/wireStory/ohio-legislative-seat-flips-democrat-after-recounts-overlooked-139120623",
     "newsPeg": "ABC News (DEC 22, 2026): Ohio legislative seat flips to a Democrat after recounts of overlooked ballots",
@@ -1044,7 +1047,10 @@ window.TREMENDOUS_ARTICLES = [
       "Dr. Aris Stotz of the Institute for Mathematical Gymnastics claims this is a classic case of 'Locker-Induced Democracy.' \"Our models show that paper ballots have an 88 percent survival rate when left in the vicinity of salt-heavy snack foods,\" Stotz remarked while doodling a bell curve on his napkin. \"The fact that they were found near a bag of spicy chips suggests they were likely influenced by the seasoning, possibly leading to a more pungent political orientation.\"",
       "In Cincinnati, voter Brenda Pringle expressed little shock at the news, citing her own experience with city bureaucracy. \"I went to get my driver’s license renewed once and they told me my file was being used as a coaster for the coffee machine,\" Pringle said, shaking her head. \"Finding 2,500 votes in a snack bin sounds like the most organized thing to ever happen in this state. At least they were found.\"",
       "With the seat flipped, the legislature is now preparing for a chaotic transition that will surely involve more searching through lost-and-found bins. Experts predict that if the current rate of 'accidental ballot recovery' continues, the state could technically flip its leadership status every time the office cleaning crew decides to rotate the furniture. The next recount is scheduled to take place inside the breakroom refrigerator, starting at the deli drawer."
-    ]
+    ],
+    "imageLicense": "Public Domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Delivers_Remarks_at_the_Artisan_Enterprise_Event_at_the_U.S._Department_of_State_in_Washington,_D.C.,_on_September_10,_2015.jpg"
   },
   {
     "id": "wn-6",
@@ -1092,10 +1098,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Skip 'The Fact-Checker' Scoggins, Senior Defense Correspondent",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/senate-chamber-design-warsaw-louis-e84d905fb138.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Alex Kent/The New York Times",
-    "imageCaption": "An appearance before the Senate Armed Services Committee in January would be the first time since July that Defense Secretary Pete Hegseth has appeared before Congress. (Photo: Alex Kent/The New York Times)",
+    "imageSource": "Photo: Victor Louis · Public Domain (Wikimedia Commons)",
+    "imageCaption": "Senate Chamber at Royal Castle in Warsaw design. — Photo by Victor Louis (Public Domain, via Wikimedia Commons).",
     "sourceName": "The New York Times",
     "sourceUrl": "https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html",
     "newsPeg": "The New York Times (DEC 22, 2026): Hegseth Summoned to Testify Before Senate Panel in January",
@@ -1115,7 +1121,10 @@ window.TREMENDOUS_ARTICLES = [
       "Dr. Sterling Pringle, director of the Institute for Applied Aggression, warned that the hearing could spiral into chaos. “When you combine the Senate’s deep love of hearing their own voices with a nominee who thinks a tank is just a fancy golf cart, you aren’t going to get a policy discussion. You’re going to get a very loud, very confused attempt to colonize a whiteboard with markers that don’t actually work.”",
       "In Topeka, Kansas, local accountant Gary Pringle watched the news with mounting dread. “I just want the internet to work for my fantasy football league,” Pringle remarked while eating a bagel. “But now I’m hearing that the guys in charge of the nukes might be choosing our battle tactics based on who has the best lighting and the most patriotic Twitter banner. It feels like a bad reboot of a nineties action movie.”",
       "The hearing concludes with an anticipated vote on whether the military should transition to a 'vibes-based' defense protocol. If successful, the Pentagon plans to liquidate all aircraft carriers to fund an ambitious new initiative that replaces naval intelligence with a single, highly motivated golden retriever wearing a camouflage neckerchief."
-    ]
+    ],
+    "imageLicense": "Public Domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Senate_Chamber_design_Warsaw_Louis.JPG"
   },
   {
     "id": "wn-8",
@@ -1126,10 +1135,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Brenda 'Scalpel' Vance, Medical Ethics and Blame-Shifting Desk",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/warendorf-josephs-hospital-2014-8585-a413960ddabb.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: BBC News",
-    "imageCaption": "(Photo: BBC News)",
+    "imageSource": "Photo: Dietmar Rabich · CC BY-SA 4.0 (Wikimedia Commons)",
+    "imageCaption": "Josephs-Hospital, Warendorf , North Rhine-Westphalia , Germany — Photo by Dietmar Rabich (CC BY-SA 4.0, via Wikimedia Commons).",
     "sourceName": "BBC News",
     "sourceUrl": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss",
     "newsPeg": "BBC News (DEC 22, 2026): Six members of Maradona's medical team guilty of contributing to his death",
@@ -1149,7 +1158,10 @@ window.TREMENDOUS_ARTICLES = [
       "Professor Hattie McSteth, chair of the Society for Actually Doing Your Job, called the situation a wake-up call for the medical community. “It turns out that when someone has recently had brain surgery, you cannot simply leave them in a room with a bag of ice and a box of autographed balls. It is a fundamental law of biology that patients eventually require, you know, actual doctors doing actual medicine to avoid the whole ‘dying’ thing.”",
       "In Des Moines, Iowa, nurse practitioner Sarah Jenkins looked on in disbelief. “I once had a patient try to pay me with a coupon for a local car wash, and I still did a better job than these guys. If my standard of care included ignoring a guy after a brain operation, I’d be in jail before lunch. You don’t need a fancy degree to know that ‘don’t let the patient expire’ is item number one on the checklist.”",
       "The court's ruling suggests that in the future, medical teams might be required to possess actual medical licenses, a regulation that industry lobbyists are calling ‘excessive red tape.’ The six professionals were sentenced to a lifetime of community service, primarily cleaning up stadiums, where they will surely demonstrate the same level of care they applied to their world-famous patient."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Warendorf,_Josephs-Hospital_--_2014_--_8585.jpg"
   },
   {
     "id": "wn-9",
@@ -1160,10 +1172,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Kim Jong-Un's Personal Hype Man (via intercepted telegram)",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/nato-ministers-of-defense-and-of-for-26b4fd0822a2.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: NPR World",
-    "imageCaption": "(Photo: NPR World)",
+    "imageSource": "Photo: DOD photo by U.S. Air Force Master Sgt. Jerry Mor… · Public Domain (Wikimedia Commons)",
+    "imageCaption": "U.S. Defense Secretary Robert M. Gates and other members of NATO Ministers of Defense and of Foreign Affairs meet at NATO headquarters in Brussels,… — Photo by DOD photo by U.S. Air Force Master Sgt. Jerry Mor… (Public Domain, via Wikimedia Commons).",
     "sourceName": "NPR World",
     "sourceUrl": "https://www.npr.org/2026/12/22/g-s1-160808/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027",
     "newsPeg": "NPR World (DEC 22, 2026): North Korean leader Kim calls for further expansion of nuclear forces in 2027",
@@ -1183,7 +1195,10 @@ window.TREMENDOUS_ARTICLES = [
       "Dr. Ivan Blowhard, a fellow at the Center for Predicting Doom and Making Money, noted that this is a classic move for the regime. “They love to do these year-end announcements because it distracts the people from the fact that they haven't had a reliable electricity supply since the invention of the steam engine. If you make enough noise, the citizens will be too busy covering their ears to notice they’re eating turnip porridge for the fifth straight year.”",
       "In Boise, Idaho, high school teacher Mark Henderson adjusted his glasses while checking the news feed. “I’m trying to teach history, but it’s hard to get these kids to care about the fall of Rome when the news cycle is just a guy in a fancy suit shouting into the void about his new collection of explosive toys. I hope he realizes that nobody is actually worried about the nukes, we’re just worried about the sheer volume of his ego.”",
       "As 2027 approaches, the world braces for another year of high-stakes missile launches that will inevitably result in a very wet, very expensive splash in international waters. North Korea has already announced that its next phase of military development will involve equipping missiles with high-speed fireworks to ensure that their eventual failure looks as festive as possible for the international community."
-    ]
+    ],
+    "imageLicense": "Public Domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:NATO_Ministers_of_Defense_and_of_Foreign_Affairs_meet_at_NATO_headquarters_in_Brussels_2010.jpg"
   },
   {
     "id": "fn-1",
@@ -1194,10 +1209,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Chad Corporate-Slayer, Senior Liquidation Correspondent",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/2010-newspaper-press-bulawayo-zimbab-20d596f6b2ab.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Matt Rourke/Associated Press · The New York Times Media",
-    "imageCaption": "Brian Roberts, the Comcast chairman, has reordered his media empire in recent years as the fortunes of cable TV waned. (Photo: Matt Rourke/Associated Press · The New York Times Media)",
+    "imageSource": "Photo: David Brewer from Brookmans Park, England · CC BY-SA 2.0 (Wikimedia Commons)",
+    "imageCaption": "Visit to The Chronicle & The Sunday News office in Bulawayo, Zimbabwe. — Photo by David Brewer from Brookmans Park, England (CC BY-SA 2.0, via Wikimedia Commons).",
     "sourceName": "The New York Times Media",
     "sourceUrl": "https://www.nytimes.com/2026/12/22/business/media/brian-roberts-versant-stake-len-blavatnik.html",
     "newsPeg": "The New York Times Media (DEC 22, 2026): Brian Roberts Is Selling His Stake in Owner of CNBC and MS NOW",
@@ -1217,7 +1232,10 @@ window.TREMENDOUS_ARTICLES = [
       "“When you look at the synergy of dumping an aging media monolith onto a billionaire who thinks a ‘modem’ is a French condiment, you’re looking at pure genius,” noted Dr. Barnaby Fudge, lead strategist at the Institute for Confident Guessing. “Roberts has successfully exited the stage just as the last remaining cable subscriber prepares to migrate to a carrier pigeon-based streaming service. It’s a masterclass in strategic cowardice.”",
       "“I don’t care who owns the company, I just want to know why my bill is $800 because I looked at a documentary about the Roman Empire,” said Gary Pringle, a retired sheet metal worker from Toledo, Ohio. “If they think selling to a guy named Len is going to stop me from calling customer support every day at 3 a.m. to complain about the weather channel, they’ve got another thing coming.”",
       "As the dust settles on the transaction, analysts suggest that the next phase of the industry will involve a complete return to telegraph machines and carrier pigeons. Roberts, meanwhile, is reportedly already in talks to sell his remaining shares of sanity to a mid-sized hedge fund, provided they don’t ask for a password reset."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:2010_newspaper_press_Bulawayo_Zimbabwe_6423798769.jpg"
   },
   {
     "id": "fn-2",
@@ -1265,10 +1283,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Skip 'The Shiv' McAllister, Political Absurdity Reporter",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/radio-mart-broadcast-studio-49be8c18c0e6.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Politico",
-    "imageCaption": "(Photo: Politico)",
+    "imageSource": "Photo: Broadcasting Board of Governors · Public Domain (Wikimedia Commons)",
+    "imageCaption": "Radio Martí broadcast studio. — Photo by Broadcasting Board of Governors (Public Domain, via Wikimedia Commons).",
     "sourceName": "Politico",
     "sourceUrl": "https://www.politico.com/video/2026/12/22/john-mcentee-enters-the-chat-2260217",
     "newsPeg": "Politico (DEC 22, 2026): John McEntee enters the chat",
@@ -1288,7 +1306,10 @@ window.TREMENDOUS_ARTICLES = [
       "“It’s a brilliant tactical distraction,” says Dr. Barnaby Fudge, lead analyst at the Institute for Confident Guessing. “By shifting the focus from legislative gridlock to the microscopic health of suburbia's front yards, McEntee has essentially immunized himself against any actual scrutiny. You can’t impeach someone for being a political troll when he’s busy convincing you that your Bermuda grass is actually a secret communist plot to stifle root growth.”",
       "“I was hoping for some insight into the upcoming election cycle, but instead I got a three-paragraph lecture on why my sprinkler heads are improperly angled for maximum water retention,” said Dave Miller, an accountant from Arlington, Virginia. “He even sent me a PDF document titled ‘Your Yard is a Moral Failure.’ I haven't been this intimidated by a landscaping critique since my homeowner's association went rogue in 2012.”",
       "As McEntee continues to dominate the conversation with his lawn-centric manifesto, the rest of Washington is left to wonder if the next step in his political evolution involves a run for national office or merely a position as the supreme overlord of a local gardening club. Either way, the political class is officially on notice: keep your edges trimmed, or face the consequences."
-    ]
+    ],
+    "imageLicense": "Public Domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Radio_Mart%C3%AD_broadcast_studio.jpg"
   },
   {
     "id": "fn-4",
@@ -1299,10 +1320,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Chip Chiselman, Senior Domestic Policy Excavator",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/white-house-press-corp-outside-ee3238cee418.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: The Hill",
-    "imageCaption": "(Photo: The Hill)",
+    "imageSource": "Photo: RadioFan ( talk ) · CC BY-SA 3.0 (Wikimedia Commons)",
+    "imageCaption": "press setup on the west side of the north lawn of the White House. Live and other reports with the White House in the background are done from this… — Photo by RadioFan ( talk ) (CC BY-SA 3.0, via Wikimedia Commons).",
     "sourceName": "The Hill",
     "sourceUrl": "https://thehill.com/policy/healthcare/6297824-elizabeth-warren-donald-trump-childcare-proposal-stay-at-home-families-criticism/",
     "newsPeg": "The Hill (DEC 22, 2026): Warren: Trump childcare proposal ‘pits families against each other’",
@@ -1322,7 +1343,10 @@ window.TREMENDOUS_ARTICLES = [
       "“This is a revolutionary pivot toward Victorian-era neglect disguised as proactive fiscal conservatism,” noted Dr. Barnaby Fudge, lead analyst at the Institute for Confident Guessing. “By framing the total absence of structural support as a 'voluntary communal choice,' they’ve managed to turn the looming collapse of the American childcare sector into a spectator sport that can be easily solved with nothing more than a shared, deep-seated resentment of the Jones family across the street.”",
       "“I haven't slept in three years because I’m too busy guarding my fence line from the stay-at-home moms who want to drop their toddlers off in my petunia patch,” said Gary Miller, a confused resident of Des Moines, Iowa. “The government told me this is actually a flourishing local economy, but my lawn is covered in sticky juice boxes and I’ve been served three eviction notices by my own children.”",
       "As the program rolls out, the White House confirmed that the next phase involves replacing all licensed nannies with cardboard cutouts of historical figures to provide 'non-taxable emotional guidance.' The plan is expected to remain in full effect until the first major neighborhood feud results in a blockade of the local elementary school, at which point the administration plans to blame the entire crisis on a faulty microwave in the Senate breakroom."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:White_House_Press_Corp_outside.jpg"
   },
   {
     "id": "fn-5",
@@ -1333,10 +1357,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Sally Data-Cruncher, Chief Narrative Spinner",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/wikimedia-2008-press-conference-02-0cb1ee45bb18.jpg",
     "fallbackImage": "",
-    "imageSource": "AI Editorial Illustration · The Tremendous Times",
-    "imageCaption": "AI editorial illustration: Broadsheet inspectors deploy a giant brass magnifying glass across a swirling newsroom.",
+    "imageSource": "Photo: Cary Bass · CC BY-SA 3.0 (Wikimedia Commons)",
+    "imageCaption": "Press Conference, day one of Wikimania 2008 . — Photo by Cary Bass (CC BY-SA 3.0, via Wikimedia Commons).",
     "sourceName": "CNBC",
     "sourceUrl": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
     "newsPeg": "CNBC (DEC 22, 2026): What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
@@ -1356,7 +1380,10 @@ window.TREMENDOUS_ARTICLES = [
       "“Our research confirms that the average American’s perception of the economy is heavily influenced by annoying things like reality,” noted Dr. Penelope Pundit of the Center for Theoretical Wealth. “The data clearly shows that if citizens would just stop buying coffee and start investing in speculative crypto-assets tied to the value of rare artisanal sand, they would find that the 20-year trend line is actually a very polite, upward-sloping hill of moderate achievement.”",
       "“I don’t know about all those charts, but my bank account is basically an empty shoebox with a tax bill inside,” said Janet Henderson, a bewildered resident of Scranton, Pennsylvania. “The reporter on TV told me I should be feeling 'cautiously exuberant' because of the manufacturing index, but I’m mostly just feeling like I need to sell my kidney to afford a dozen eggs and a gallon of 2% milk.”",
       "As the study concludes, CNBC executives have vowed to conduct another 20 years of polling to determine why nobody thanked them for the charts. The final report will be printed on high-gloss cardstock and mailed to struggling households, serving as a sturdy, high-quality coaster for the single, budget-friendly beverage they are still allowed to purchase under current market conditions."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Wikimedia_2008_press_conference_-_02.jpg"
   },
   {
     "id": "fn-6",
@@ -1404,10 +1431,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Chip Collision, Transit Doom & Obstacle Correspondent",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/sata-express-connectors-on-a-compute-9f374dafc30e.jpg",
     "fallbackImage": "",
-    "imageSource": "AI Editorial Illustration · The Tremendous Times",
-    "imageCaption": "AI editorial illustration: Mysterious covfefe steam rises across a moonlit mahogany study as overnight editors stay alert.",
+    "imageSource": "Photo: Dsimic · CC BY-SA 4.0 (Wikimedia Commons)",
+    "imageCaption": "Two SATA Express connectors (light gray) on a computer motherboard (Asus X99-E WS); to the right of them are common SATA connectors (dark gray) — Photo by Dsimic (CC BY-SA 4.0, via Wikimedia Commons).",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/",
     "newsPeg": "TechCrunch (DEC 22, 2026): Uber and WeRide expand self-driving vehicle partnership to London",
@@ -1427,7 +1454,10 @@ window.TREMENDOUS_ARTICLES = [
       "“It’s a technological marvel of inefficiency,” says Dr. Penelope Wrench of the Institute for Robotic Regret. “By embedding the vehicle’s operating system with the exact level of cynicism found in a disgruntled London taxi driver, we’ve ensured that the machine will refuse to take you to your destination if it deems your postcode ‘a bit of a hike.’ It’s the first autonomous platform that genuinely hates its own passengers.”",
       "For ordinary citizens like Gary Miller, a plumber from Slough, the news is met with a weary shrug. “I saw one of them things yesterday just spinning in a circle on a zebra crossing. I asked it for a lift to the station and it just projected a QR code that led to a Wikipedia article about the history of the steam engine. I’d rather take the bus, even if it is on fire.”",
       "As the fleet prepares to hit the streets, Uber has confirmed that all vehicles will come pre-equipped with an 'I'm Not A Robot' captcha that passengers must solve before the doors will unlock. Should a passenger fail to identify all the traffic lights in a grid of photos, the car is legally obligated to eject them into the nearest pile of autumn leaves at a safe, low-velocity speed."
-    ]
+    ],
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:SATA_Express_connectors_on_a_computer_motherboard.jpg"
   },
   {
     "id": "cw-2",
@@ -1438,10 +1468,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Ganon McSpendy, Fantasy Economics Beat",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/silicon-valley-c6276ef7bd93.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Sony Pictures · Ars Technica",
-    "imageCaption": "(Photo: Sony Pictures · Ars Technica)",
+    "imageSource": "Photo: Wikimedia Commons Contributor · Public Domain (Wikimedia Commons)",
+    "imageCaption": "Silicon Valley — Photo by Wikimedia Commons Contributor (Public Domain, via Wikimedia Commons).",
     "sourceName": "Ars Technica",
     "sourceUrl": "https://arstechnica.com/culture/2026/12/live-action-legend-of-zelda-gets-first-trailer/",
     "newsPeg": "Ars Technica (DEC 22, 2026): Live-action Legend of Zelda gets first trailer",
@@ -1461,7 +1491,10 @@ window.TREMENDOUS_ARTICLES = [
       "“This is a masterclass in modern franchise cannibalization,” claims Dr. Barnaby Fudge, lead theorist at the Center for Confident Guessing. “By stripping the soul out of the source material and replacing it with industry-standard 'gritty' color grading, the studio has effectively neutralized any joy a fan might experience. It’s the ultimate victory of brand awareness over artistic integrity, and I expect it to win three Oscars for 'Best Use of Smoke Machine'.”",
       "For Sarah Jenkins, a high school teacher in Des Moines, the trailer feels strangely familiar. “I’ve spent the last six years watching movies that look like they were filmed in a damp basement. Seeing Link look this sad makes me feel like I’m watching my own son try to fix the Wi-Fi. It’s just not the same without the catchy music, though I suppose the $14 for a movie ticket will be worth it just to see if he ever actually talks.”",
       "The studio has already announced a nine-film cinematic universe, which will include spin-offs exploring the background stories of the Cuccos and the internal bureaucratic struggles of the Goron Mining Corporation. Each film is expected to feature at least one scene where a villain monologues for twenty minutes about the 'price of destiny' while Link stares at a jar, wondering if he can smash it to find a single golden rupee."
-    ]
+    ],
+    "imageLicense": "Public Domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Silicon_Valley.jpg"
   },
   {
     "id": "cw-3",
@@ -1583,10 +1616,10 @@ window.TREMENDOUS_ARTICLES = [
     "date": "DEC 22, 2026",
     "byline": "Solstice Stan, Investigative Reporter for Stonehenge Watch",
     "readTime": "4 MIN READ",
-    "image": "",
+    "image": "./images/photos/snow-in-january-2016-in-new-york-cit-10772e6d3988.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: PBS Science",
-    "imageCaption": "(Photo: PBS Science)",
+    "imageSource": "Photo: jseliger2 from New York · CC BY 2.0 (Wikimedia Commons)",
+    "imageCaption": "The great blizzard of 2016. — Photo by jseliger2 from New York (CC BY 2.0, via Wikimedia Commons).",
     "sourceName": "PBS Science",
     "sourceUrl": "https://www.pbs.org/newshour/world/photos-crowds-cheer-sunrise-at-stonehenge-marking-return-of-longer-daylight-hours",
     "newsPeg": "PBS Science (DEC 22, 2026): PHOTOS: Crowds cheer sunrise at Stonehenge, marking return of longer daylight hours",
@@ -1606,7 +1639,10 @@ window.TREMENDOUS_ARTICLES = [
       "“The physics of this are actually quite simple,” noted Dr. Barnaby Fudge of the Institute for Confident Guessing. “By standing in a circle and pointing at rocks while the Earth tilts on its axis, humans have successfully tricked themselves into thinking they are responsible for the seasons. It’s a very cost-effective way to feel like you have control over a dying planet that is definitely not listening to you.”",
       "Local Wiltshire resident Toby Mudge, who has attended the solstice for twenty years, expressed his delight as the sun climbed higher. “Last year, the sun rose, and it was great. This year, the sun rose, and it was also great. It’s the only thing that hasn't changed, mostly because the rocks aren't trying to sell me a crypto-wallet or a premium version of sunshine.”",
       "As the sun finally retreated behind a thick layer of grey English clouds, the crowd dispersed, satisfied that the universe had fulfilled its contract for another year. Stonehenge, meanwhile, remained completely unmoved, seemingly unimpressed by the fact that it is currently being used as a backdrop for people trying to manifest better luck in the upcoming fiscal quarter."
-    ]
+    ],
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Snow_in_january_2016_in_New_York_City.jpg"
   }
 ];
 

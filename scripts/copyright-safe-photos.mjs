@@ -48,6 +48,9 @@ const STOP_TOKENS = new Set([
   'under', 'near', 'view', 'photo', 'image', 'picture', 'building', 'city', 'street',
   'usa', 'united', 'states', 'new', 'york', 'washington', 'london', 'california',
   'national', 'center', 'centre', 'house', 'hall', 'office', 'room', 'day', 'night',
+  'skyline', 'harbor', 'bridge', 'tower', 'park', 'road', 'highway', 'sunset', 'morning',
+  'aerial', 'panorama', 'west', 'east', 'north', 'south', 'downtown', 'district',
+  'international', 'american', 'federal', 'state',
   'in', 'on', 'at', 'of', 'to', 'by', 'as', 'an', 'or', 'de', 'la', 'el', 'al'
 ]);
 
@@ -136,6 +139,9 @@ const CATEGORY_FALLBACK_QUERIES = {
     'NATO headquarters Brussels',
     'Tokyo skyline',
     'Ottawa Parliament Hill',
+    'Brandenburg Gate Berlin',
+    'Sydney Opera House',
+    'Colosseum Rome',
   ],
   'fake-news-corner': [
     'newspaper printing press',
@@ -144,6 +150,9 @@ const CATEGORY_FALLBACK_QUERIES = {
     'press conference microphones',
     'Times Square Manhattan',
     'newsstand newspapers',
+    'broadcasting microphone',
+    'journalist camera',
+    'magazine newsstand',
   ],
   'covfefe-watch': [
     'server rack',
@@ -151,6 +160,9 @@ const CATEGORY_FALLBACK_QUERIES = {
     'Silicon Valley',
     'fiber optic cables',
     'laptop coffee desk',
+    'circuit board closeup',
+    'keyboard monitor desk',
+    'satellite dish antenna',
   ],
   weather: [
     'winter snow city street',
@@ -159,6 +171,9 @@ const CATEGORY_FALLBACK_QUERIES = {
     'wind turbines landscape',
     'solar panels array',
     'rainy city street',
+    'rainbow storm sky',
+    'autumn forest landscape',
+    'coastal lighthouse waves',
   ],
 };
 
@@ -246,13 +261,15 @@ function analyzeFileIdentity(fileTitle) {
   return { canonicalStem, tokens };
 }
 
-function isSeriesDuplicate(candidate, state, category) {
+function isSeriesDuplicate(candidate, state, category, relaxed = false) {
   if (state.files.has(candidate.fileTitle)) return true;
 
   const { canonicalStem, tokens } = analyzeFileIdentity(candidate.fileTitle);
   if (canonicalStem && state.stems.has(canonicalStem)) return true;
 
-  // Check if candidate shares >= 2 significant words or identical first-2 words with any used file
+  if (relaxed) return false;
+
+  // Check if candidate shares >= 2 significant words with any used file
   for (const prevTokens of state.tokenSets) {
     if (tokens.length >= 2 && prevTokens.size >= 2) {
       let overlap = 0;
@@ -362,7 +379,7 @@ async function searchWikimediaPhotos(query) {
     generator: 'search',
     gsrnamespace: '6',
     gsrsearch: `${query} filetype:bitmap`,
-    gsrlimit: '22',
+    gsrlimit: '40',
     prop: 'imageinfo',
     iiprop: 'url|size|mime|extmetadata',
     iiurlwidth: '800',
@@ -511,7 +528,7 @@ async function downloadPhotoLocally(candidate, photosDir) {
   return null;
 }
 
-export { buildQueriesForArticle, isSeriesDuplicate };
+export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity };
 
 /**
  * Finds and downloads a unique, visually distinct, topic-matched, copyright-safe
@@ -521,9 +538,10 @@ export { buildQueriesForArticle, isSeriesDuplicate };
  * topic-matched or category-matched photos:
  *   1. topicQueries (strict: max 1/cat, max 2/edition)
  *   2. categoryQueries (strict: max 1/cat, max 2/edition)
- *   3. topicQueries (reuse allowed, still blocks exact/series duplicates)
- *   4. categoryQueries (reuse allowed, still blocks exact/series duplicates)
+ *   3. topicQueries (reuse allowed, strict dedup)
+ *   4. categoryQueries (reuse allowed, strict dedup)
  *   5. backupQueries (strictly capped at max 2 uses per backup query per edition)
+ *   6. relaxed safety net (exact file & stem dedup only, backup max 3/edition)
  */
 export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFiles, dedupState }) {
   const state = dedupState || (usedFiles && usedFiles.files ? usedFiles : createPhotoDedupState());
@@ -544,21 +562,34 @@ export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFil
     });
 
   const passes = [
-    { queries: sortByFreshness(topicQueries), maxPerCat: 1, maxPerEdition: 2 },
-    { queries: sortByFreshness(categoryQueries), maxPerCat: 1, maxPerEdition: 2 },
-    { queries: sortByFreshness(topicQueries), maxPerCat: Infinity, maxPerEdition: Infinity },
-    { queries: sortByFreshness(categoryQueries), maxPerCat: Infinity, maxPerEdition: Infinity },
-    { queries: sortByFreshness(backupQueries), maxPerCat: 1, maxPerEdition: 2 },
+    { queries: sortByFreshness(topicQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
+    { queries: sortByFreshness(categoryQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
+    { queries: sortByFreshness(topicQueries), maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
+    { queries: sortByFreshness(categoryQueries), maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
+    { queries: sortByFreshness(backupQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
+    {
+      queries: [
+        ...sortByFreshness(topicQueries),
+        ...sortByFreshness(categoryQueries),
+        ...sortByFreshness(backupQueries),
+      ],
+      maxPerCat: Infinity,
+      maxPerEdition: Infinity,
+      backupCap: 3,
+      relaxed: true,
+    },
   ];
+  const backupSet = new Set(backupQueries);
 
   for (const pass of passes) {
     for (const query of pass.queries) {
       if (pass.maxPerCat <= 1 && catUsedQueries.has(query)) continue;
-      if ((state.queryCounts.get(query) || 0) >= pass.maxPerEdition) continue;
+      const limit = pass.backupCap && backupSet.has(query) ? pass.backupCap : pass.maxPerEdition;
+      if ((state.queryCounts.get(query) || 0) >= limit) continue;
 
       const candidates = await searchWikimediaPhotos(query);
       for (const candidate of candidates) {
-        if (isSeriesDuplicate(candidate, state, category)) continue;
+        if (isSeriesDuplicate(candidate, state, category, pass.relaxed)) continue;
         const localPath = await downloadPhotoLocally(candidate, photosDir);
         if (!localPath) continue;
 
