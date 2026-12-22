@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261222b" />
+  <link rel="stylesheet" href="./styles.css?v=20261222c" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -148,6 +148,29 @@
 
     <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
 
+    <!-- ==================== DAILY REAL OR SATIRE QUIZ ==================== -->
+    <section class="broadsheet-feature" id="quizSection" aria-labelledby="quizHeading">
+      <div class="feature-bar">
+        <div class="feature-bar-left">
+          <span class="feature-kicker">★ DAILY NEWSROOM CHALLENGE ★</span>
+          <h2 class="feature-heading" id="quizHeading">🧠 REAL NEWS OR TREMENDOUS SATIRE?</h2>
+        </div>
+        <div class="quiz-header-controls">
+          <span class="quiz-score-pill" id="quizScorePill">0 / 5 ANSWERED</span>
+          <button type="button" class="btn-secondary feature-action-btn" id="quizResetBtn">🔄 REPLAY QUIZ</button>
+        </div>
+      </div>
+
+      <div class="quiz-shell" id="quizShell">
+        <div class="quiz-progress-row">
+          <span class="quiz-progress-label" id="quizProgressLabel">QUESTION 1 OF 5</span>
+          <div class="quiz-progress-dots" id="quizProgressDots" aria-label="Quiz progress"></div>
+        </div>
+        <div id="quizStage" aria-live="polite"></div>
+        <div id="quizSummary" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- ==================== FAKE BROADSHEET ADS & CLASSIFIEDS ==================== -->
     <section class="broadsheet-feature" id="classifiedsSection" aria-labelledby="classifiedsHeading">
       <div class="feature-bar">
@@ -247,6 +270,7 @@
         <div class="reader-share-bar" id="readerShareBar" aria-label="Share this satirical article">
           <span class="reader-share-label">📣 SHARE THIS STORY:</span>
           <div class="reader-share-buttons">
+            <button type="button" class="share-pill-btn share-pill-btn--clipping" id="downloadClippingBtn">📸 SAVE CLIPPING</button>
             <button type="button" class="share-pill-btn share-pill-btn--copy" id="shareArticleBtn">🔗 COPY DIRECT LINK</button>
             <a class="share-pill-btn share-pill-btn--x" id="shareXBtn" href="#" target="_blank" rel="noopener noreferrer">𝕏 POST ON X</a>
             <a class="share-pill-btn share-pill-btn--wa" id="shareWaBtn" href="#" target="_blank" rel="noopener noreferrer">💬 WHATSAPP</a>
@@ -460,6 +484,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./articles.js?v=20261222"></script>
-  <script src="./app.js?v=20261222b"></script>
+  <script src="./app.js?v=20261222c"></script>
 </body>
 </html>

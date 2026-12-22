@@ -1424,6 +1424,7 @@ a {
 }
 
 .section-header-row,
+#quizSection,
 #horoscopesSection,
 #classifiedsSection {
   scroll-margin-top: 88px;
@@ -2007,6 +2008,321 @@ a {
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.share-pill-btn--clipping {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 1px 0 rgba(8, 36, 92, 0.25);
+}
+
+.share-pill-btn--clipping:hover {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.share-pill-btn--clipping:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   Daily "Real News or Tremendous Satire?" Quiz
+   ========================================================================== */
+
+.quiz-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.quiz-shell {
+  background: #fffdf7;
+  border: 3px solid var(--navy);
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 8px 22px rgba(8, 36, 92, 0.08);
+  padding: 22px 24px;
+}
+
+.quiz-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #c8b992;
+}
+
+.quiz-progress-label {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.quiz-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #cbd5eb;
+  background: #f5f7fc;
+  color: var(--navy);
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quiz-dot.is-current {
+  border-color: var(--navy);
+  background: var(--gold);
+  color: var(--navy);
+  transform: scale(1.08);
+}
+
+.quiz-dot.is-correct {
+  border-color: #166534;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.quiz-dot.is-wrong {
+  border-color: var(--crimson);
+  background: #fee2e2;
+  color: var(--crimson);
+}
+
+.quiz-headline-card {
+  background: #ffffff;
+  border: 2px solid var(--navy);
+  border-left: 6px solid var(--crimson);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.quiz-headline-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-condensed);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quiz-headline-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.quiz-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quiz-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-choice-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(8, 36, 92, 0.18);
+}
+
+.quiz-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.quiz-choice-btn.is-picked {
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.quiz-choice-btn--real {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.quiz-choice-btn--satire {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: var(--crimson);
+}
+
+.quiz-reveal-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 2px solid var(--navy);
+  background: #f4f6fb;
+}
+
+.quiz-reveal-box.is-correct {
+  border-color: #166534;
+  background: #f0fdf4;
+}
+
+.quiz-reveal-box.is-wrong {
+  border-color: var(--crimson);
+  background: #fef2f2;
+}
+
+.quiz-reveal-title {
+  margin: 0 0 4px;
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quiz-reveal-box.is-correct .quiz-reveal-title {
+  color: #166534;
+}
+
+.quiz-reveal-box.is-wrong .quiz-reveal-title {
+  color: var(--crimson);
+}
+
+.quiz-reveal-copy {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.quiz-reveal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quiz-summary-card {
+  text-align: center;
+  padding: 12px 10px 4px;
+}
+
+.quiz-rank-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--gold);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.quiz-final-score {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.quiz-summary-note {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink-body);
+}
+
+.quiz-emoji-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border: 2px dashed var(--navy);
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.quiz-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .quiz-shell {
+    padding: 16px 14px;
+  }
+
+  .quiz-headline-card {
+    padding: 16px 14px;
+  }
+
+  .quiz-choice-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .quiz-choice-btn {
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
 }
 
 .share-pill-btn:hover {

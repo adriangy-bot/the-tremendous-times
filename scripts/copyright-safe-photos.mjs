@@ -335,12 +335,38 @@ const UNIVERSAL_BACKUPS = [
   'Seattle skyline',
 ];
 
-function buildQueriesForArticle(text, category) {
+function cleanAiPhotoQuery(raw) {
+  const cleaned = String(raw || '')
+    .replace(/["'“”‘’`]+/g, ' ')
+    .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned || cleaned.length < 4) return '';
+  const words = cleaned.split(' ').slice(0, 5);
+  return words.join(' ').slice(0, 55).trim();
+}
+
+function buildQueriesForArticle(text, category, aiPhotoQuery = '') {
   const hay = String(text || '').replace(/^[^:]{3,45}\([^)]+\):\s*/i, '');
+  const aiQueries = [];
   const topicQueries = [];
   const categoryQueries = [];
   const backupQueries = [];
   const seen = new Set();
+
+  const cleanedAi = cleanAiPhotoQuery(aiPhotoQuery);
+  if (cleanedAi) {
+    seen.add(cleanedAi);
+    aiQueries.push(cleanedAi);
+    const aiWords = cleanedAi.split(' ');
+    if (aiWords.length >= 4) {
+      const shorter = aiWords.slice(0, 3).join(' ');
+      if (shorter.length >= 4 && !seen.has(shorter)) {
+        seen.add(shorter);
+        aiQueries.push(shorter);
+      }
+    }
+  }
 
   for (const rule of TOPIC_QUERIES) {
     if (rule.re.test(hay)) {
@@ -365,7 +391,7 @@ function buildQueriesForArticle(text, category) {
       backupQueries.push(backup);
     }
   }
-  return { topicQueries, categoryQueries, backupQueries };
+  return { aiQueries, topicQueries, categoryQueries, backupQueries };
 }
 
 // Cache successful search results in memory during a single run (never cache transient errors!)
@@ -534,23 +560,24 @@ export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity };
  * Finds and downloads a unique, visually distinct, topic-matched, copyright-safe
  * Wikimedia Commons photograph for a given article.
  *
- * Strictly processes tiers in order so universal city backups can never outrank
- * topic-matched or category-matched photos:
- *   1. topicQueries (strict: max 1/cat, max 2/edition)
- *   2. categoryQueries (strict: max 1/cat, max 2/edition)
- *   3. topicQueries (reuse allowed, strict dedup)
- *   4. categoryQueries (reuse allowed, strict dedup)
- *   5. backupQueries (strictly capped at max 2 uses per backup query per edition)
- *   6. relaxed safety net (exact file & stem dedup only, backup max 3/edition)
+ * Strictly processes tiers in order so AI-chosen and topic-matched photos always
+ * win over generic fallbacks:
+ *   1. aiQueries (strict: max 1/cat, max 2/edition)
+ *   2. topicQueries (strict: max 1/cat, max 2/edition)
+ *   3. categoryQueries (strict: max 1/cat, max 2/edition)
+ *   4. aiQueries + topicQueries (reuse allowed, strict dedup)
+ *   5. categoryQueries (reuse allowed, strict dedup)
+ *   6. backupQueries (strictly capped at max 2 uses per backup query per edition)
+ *   7. relaxed safety net (exact file & stem dedup only, backup max 3/edition)
  */
-export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFiles, dedupState }) {
+export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '', rootDir, usedFiles, dedupState }) {
   const state = dedupState || (usedFiles && usedFiles.files ? usedFiles : createPhotoDedupState());
   if (usedFiles instanceof Set) {
     for (const f of usedFiles) state.files.add(f);
   }
 
   const photosDir = path.join(rootDir, 'images', 'photos');
-  const { topicQueries, categoryQueries, backupQueries } = buildQueriesForArticle(text, category);
+  const { aiQueries, topicQueries, categoryQueries, backupQueries } = buildQueriesForArticle(text, category, aiPhotoQuery);
   const catUsedQueries = state.queriesByCategory.get(category) || new Set();
 
   const sortByFreshness = (arr) =>
@@ -562,13 +589,15 @@ export async function fetchCopyrightSafePhoto({ text, category, rootDir, usedFil
     });
 
   const passes = [
+    { queries: sortByFreshness(aiQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     { queries: sortByFreshness(topicQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     { queries: sortByFreshness(categoryQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
-    { queries: sortByFreshness(topicQueries), maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
+    { queries: [...sortByFreshness(aiQueries), ...sortByFreshness(topicQueries)], maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
     { queries: sortByFreshness(categoryQueries), maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
     { queries: sortByFreshness(backupQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     {
       queries: [
+        ...sortByFreshness(aiQueries),
         ...sortByFreshness(topicQueries),
         ...sortByFreshness(categoryQueries),
         ...sortByFreshness(backupQueries),

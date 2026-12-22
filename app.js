@@ -6,6 +6,7 @@
   let categories = window.TREMENDOUS_CATEGORIES || [];
   let articles = window.TREMENDOUS_ARTICLES || [];
   let tickerItems = window.TREMENDOUS_TICKER || [];
+  let dailyQuiz = Array.isArray(window.TREMENDOUS_QUIZ) ? window.TREMENDOUS_QUIZ : [];
   let generatorParts = window.TREMENDOUS_GENERATOR_PARTS;
   let edition = window.TREMENDOUS_EDITION || null;
   let archiveEditions = [];
@@ -819,6 +820,7 @@
     if (Array.isArray(payload.categories) && payload.categories.length) categories = payload.categories;
     if (Array.isArray(payload.ticker) && payload.ticker.length) tickerItems = payload.ticker;
     articles = payload.articles;
+    dailyQuiz = Array.isArray(payload.dailyQuiz) ? payload.dailyQuiz : [];
     if (payload.generatorParts) generatorParts = payload.generatorParts;
 
     state.activeDateKey = dateKeyOverride || (edition && edition.dateKey) || state.activeDateKey;
@@ -831,6 +833,7 @@
     renderCategoryTabs();
     renderArticles();
     renderArchiveControls();
+    if (typeof renderQuiz === 'function') renderQuiz();
     generateHeadline();
   }
 
@@ -1338,6 +1341,584 @@
     });
   }
 
+  /* ==================== DAILY "REAL OR SATIRE?" QUIZ ==================== */
+  const quizScorePill = document.getElementById('quizScorePill');
+  const quizResetBtn = document.getElementById('quizResetBtn');
+  const quizProgressLabel = document.getElementById('quizProgressLabel');
+  const quizProgressDots = document.getElementById('quizProgressDots');
+  const quizStage = document.getElementById('quizStage');
+  const quizSummary = document.getElementById('quizSummary');
+
+  const QUIZ_STORAGE_KEY = 'ttt_quiz_v1';
+  let quizStore = {};
+  try {
+    quizStore = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '{}') || {};
+  } catch (_) {
+    quizStore = {};
+  }
+
+  function saveQuizStore() {
+    try {
+      localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(quizStore));
+    } catch (_) {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  function buildFallbackQuizFromArticles(arts, dateKey) {
+    if (!Array.isArray(arts) || arts.length < 5) return [];
+    let seed = 0;
+    for (const ch of String(dateKey || '2026-12-22')) {
+      seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    }
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 0x100000000;
+    };
+    const shuffle = (arr) => {
+      const out = [...arr];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    };
+    const catMap = new Map(categories.map((c) => [c.id, c.label]));
+    const decodeEntities = (s) =>
+      String(s || '')
+        .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+        .replace(/&#([0-9]+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+        .replace(/&amp;/gi, '&')
+        .replace(/&quot;/gi, '"')
+        .replace(/&apos;|&#0*39;/gi, "'")
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const realCandidates = [];
+    for (const art of arts) {
+      const cleaned = decodeEntities(String(art.newsPeg || '').replace(/^[^:]{2,55}\([^)]+\):\s*/i, '').trim());
+      if (cleaned.length >= 35 && cleaned.length <= 135 && !/tremendous times/i.test(cleaned)) {
+        realCandidates.push({ art, headline: cleaned });
+      }
+    }
+    const realCount = seed % 2 === 0 ? 3 : 2;
+    const satireCount = 5 - realCount;
+    const pickedReal = [];
+    const usedIds = new Set();
+    const usedCats = new Set();
+    for (const item of shuffle(realCandidates)) {
+      if (pickedReal.length >= realCount) break;
+      if (usedCats.has(item.art.category) && realCandidates.length > 6) continue;
+      usedIds.add(item.art.id);
+      usedCats.add(item.art.category);
+      pickedReal.push({
+        headline: item.headline.toUpperCase(),
+        isSatire: false,
+        articleId: item.art.id,
+        sourceName: item.art.sourceName || 'Major News Wire',
+        sourceUrl: item.art.sourceUrl || '',
+        reveal: `100% REAL NEWS — Actually reported by ${item.art.sourceName || 'a major U.S. news outlet'}!`
+      });
+    }
+    const satPool = shuffle(arts.filter((a) => !usedIds.has(a.id) && a.headline && a.headline.length >= 35 && a.headline.length <= 145));
+    const pickedSatire = [];
+    const usedSatCats = new Set();
+    for (const art of satPool) {
+      if (pickedSatire.length >= satireCount) break;
+      if (usedSatCats.has(art.category) && satPool.length > 6) continue;
+      usedIds.add(art.id);
+      usedSatCats.add(art.category);
+      pickedSatire.push({
+        headline: String(art.headline).toUpperCase(),
+        isSatire: true,
+        articleId: art.id,
+        sourceName: 'The Tremendous Times',
+        sourceUrl: '',
+        reveal: `100% SATIRE — Written by our ${catMap.get(art.category) || 'Satire'} desk!`
+      });
+    }
+    return shuffle([...pickedReal, ...pickedSatire]).map((q, idx) => ({ id: `q-${idx + 1}`, ...q }));
+  }
+
+  function getActiveQuizQuestions() {
+    if (Array.isArray(dailyQuiz) && dailyQuiz.length >= 5) return dailyQuiz.slice(0, 5);
+    const dk = state.activeDateKey || (edition && edition.dateKey) || '2026-12-22';
+    dailyQuiz = buildFallbackQuizFromArticles(articles, dk);
+    return dailyQuiz;
+  }
+
+  function getQuizProgressKey() {
+    return state.activeDateKey || (edition && edition.dateKey) || 'latest';
+  }
+
+  function getQuizState(key) {
+    const existing = quizStore[key];
+    if (existing && Array.isArray(existing.answers)) return existing;
+    return { answers: [], currentIdx: 0, completed: false };
+  }
+
+  function getQuizRank(score, total) {
+    if (score === total) return { badge: '🏆 PULITZER COMMITTEE CHAIR (SELF-APPOINTED)', note: 'Unbelievable! Not even the finest spin doctors could fool you today.' };
+    if (score === total - 1) return { badge: '🎖️ SENIOR SATIRE CORRESPONDENT', note: 'Tremendous instincts—reality barely snuck past you once.' };
+    if (score >= 3) return { badge: '📰 CREDENTIALED BRIEFING ROOM REGULAR', note: 'Solid score! To be fair, 2026 reality is fighting dirty.' };
+    if (score >= 1) return { badge: '☕ NEEDS MORE MORNING COVFEFE', note: 'Don’t feel bad—even our fact-checkers guessed wrong on two of these.' };
+    return { badge: '🚨 OFFICIALLY FOOLED AT 104%', note: 'Zero out of five! Our satire desk proudly awards you a tiny brass medal.' };
+  }
+
+  function renderQuiz() {
+    if (!quizStage || !quizSummary || !quizProgressDots) return;
+    const questions = getActiveQuizQuestions();
+    if (!questions.length) {
+      quizStage.innerHTML = '<p style="text-align:center;color:var(--ink-muted);">Today’s quiz is warming up on the printing press.</p>';
+      quizSummary.innerHTML = '';
+      return;
+    }
+
+    const pKey = getQuizProgressKey();
+    const qs = getQuizState(pKey);
+    const answeredCount = qs.answers.length;
+    const correctCount = qs.answers.filter((a) => a.correct).length;
+
+    if (quizScorePill) {
+      quizScorePill.textContent = qs.completed
+        ? `FINAL SCORE: ${correctCount} / ${questions.length}`
+        : `${answeredCount} / ${questions.length} ANSWERED`;
+    }
+
+    const activeIdx = Math.min(qs.currentIdx || 0, questions.length - 1);
+
+    quizProgressDots.innerHTML = questions
+      .map((q, idx) => {
+        const ans = qs.answers.find((a) => a.id === q.id);
+        let cls = 'quiz-dot';
+        let label = String(idx + 1);
+        if (ans) {
+          cls += ans.correct ? ' is-correct' : ' is-wrong';
+          label = ans.correct ? '✓' : '✕';
+        } else if (!qs.completed && idx === activeIdx) {
+          cls += ' is-current';
+        }
+        return `<span class="${cls}" aria-label="Question ${idx + 1}">${label}</span>`;
+      })
+      .join('');
+
+    if (qs.completed) {
+      if (quizProgressLabel) quizProgressLabel.textContent = `COMPLETED • ${(edition && edition.dateShort) || pKey}`;
+      quizStage.innerHTML = '';
+      const emojiStrip = questions
+        .map((q) => {
+          const ans = qs.answers.find((a) => a.id === q.id);
+          return ans && ans.correct ? '✅' : '❌';
+        })
+        .join('');
+      const rank = getQuizRank(correctCount, questions.length);
+      quizSummary.innerHTML = `
+        <div class="quiz-summary-card">
+          <span class="quiz-rank-badge">${escapeHtml(rank.badge)}</span>
+          <h3 class="quiz-final-score">${correctCount} / ${questions.length}</h3>
+          <p class="quiz-summary-note">${escapeHtml(rank.note)}</p>
+          <div class="quiz-emoji-strip" aria-label="Scorecard">${emojiStrip}</div>
+          <div class="quiz-summary-actions">
+            <button type="button" class="btn-primary" id="quizShareScoreBtn">📋 SHARE SCORECARD</button>
+            <button type="button" class="btn-secondary" id="quizPlayAgainBtn">🔄 PLAY AGAIN</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const q = questions[activeIdx];
+    const currentAns = qs.answers.find((a) => a.id === q.id);
+    if (quizProgressLabel) {
+      quizProgressLabel.textContent = `QUESTION ${activeIdx + 1} OF ${questions.length}`;
+    }
+    quizSummary.innerHTML = '';
+
+    let revealHtml = '';
+    if (currentAns) {
+      const actionLinkHtml = q.isSatire
+        ? `<button type="button" class="btn-secondary" data-quiz-open-article="${escapeHtml(q.articleId)}">📖 READ SATIRE STORY</button>`
+        : q.sourceUrl
+          ? `<a class="btn-secondary" href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">VERIFY REAL REPORT ↗</a>`
+          : '';
+      const isLast = activeIdx >= questions.length - 1;
+      revealHtml = `
+        <div class="quiz-reveal-box ${currentAns.correct ? 'is-correct' : 'is-wrong'}">
+          <p class="quiz-reveal-title">${currentAns.correct ? '✅ NAILED IT!' : '❌ FOOLED BY 2026!'}</p>
+          <p class="quiz-reveal-copy">${escapeHtml(q.reveal)}</p>
+          <div class="quiz-reveal-actions">
+            <div>${actionLinkHtml}</div>
+            <button type="button" class="btn-primary" id="quizNextBtn">${isLast ? 'SEE FINAL SCORE 🏆' : 'NEXT HEADLINE →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    quizStage.innerHTML = `
+      <div class="quiz-headline-card">
+        <span class="quiz-headline-kicker">★ HEADLINE #${activeIdx + 1} — REAL OR SATIRE? ★</span>
+        <p class="quiz-headline-text">${escapeHtml(q.headline)}</p>
+      </div>
+      <div class="quiz-choice-row">
+        <button
+          type="button"
+          class="quiz-choice-btn quiz-choice-btn--real ${currentAns && !currentAns.chosenSatire ? 'is-picked' : ''}"
+          data-quiz-choice="real"
+          ${currentAns ? 'disabled' : ''}
+        >📰 100% REAL NEWS</button>
+        <button
+          type="button"
+          class="quiz-choice-btn quiz-choice-btn--satire ${currentAns && currentAns.chosenSatire ? 'is-picked' : ''}"
+          data-quiz-choice="satire"
+          ${currentAns ? 'disabled' : ''}
+        >🤡 TREMENDOUS SATIRE</button>
+      </div>
+      ${revealHtml}
+    `;
+  }
+
+  function resetQuiz() {
+    const pKey = getQuizProgressKey();
+    quizStore[pKey] = { answers: [], currentIdx: 0, completed: false };
+    saveQuizStore();
+    renderQuiz();
+  }
+
+  if (quizStage) {
+    quizStage.addEventListener('click', (e) => {
+      const choiceBtn = e.target.closest('[data-quiz-choice]');
+      if (choiceBtn) {
+        const questions = getActiveQuizQuestions();
+        const pKey = getQuizProgressKey();
+        const qs = getQuizState(pKey);
+        const activeIdx = Math.min(qs.currentIdx || 0, questions.length - 1);
+        const q = questions[activeIdx];
+        if (!q || qs.answers.some((a) => a.id === q.id)) return;
+        const chosenSatire = choiceBtn.getAttribute('data-quiz-choice') === 'satire';
+        const correct = chosenSatire === Boolean(q.isSatire);
+        qs.answers.push({ id: q.id, chosenSatire, correct });
+        quizStore[pKey] = qs;
+        saveQuizStore();
+        renderQuiz();
+        return;
+      }
+
+      const openArtBtn = e.target.closest('[data-quiz-open-article]');
+      if (openArtBtn) {
+        openArticleModal(openArtBtn.getAttribute('data-quiz-open-article'));
+        return;
+      }
+
+      if (e.target.closest('#quizNextBtn')) {
+        const questions = getActiveQuizQuestions();
+        const pKey = getQuizProgressKey();
+        const qs = getQuizState(pKey);
+        if (qs.currentIdx + 1 >= questions.length) {
+          qs.completed = true;
+        } else {
+          qs.currentIdx += 1;
+        }
+        quizStore[pKey] = qs;
+        saveQuizStore();
+        renderQuiz();
+      }
+    });
+  }
+
+  if (quizSummary) {
+    quizSummary.addEventListener('click', (e) => {
+      if (e.target.closest('#quizPlayAgainBtn')) {
+        resetQuiz();
+        return;
+      }
+      if (e.target.closest('#quizShareScoreBtn')) {
+        const questions = getActiveQuizQuestions();
+        const pKey = getQuizProgressKey();
+        const qs = getQuizState(pKey);
+        const correctCount = qs.answers.filter((a) => a.correct).length;
+        const emojiStrip = questions
+          .map((q) => {
+            const ans = qs.answers.find((a) => a.id === q.id);
+            return ans && ans.correct ? '✅' : '❌';
+          })
+          .join('');
+        const dateText = (edition && edition.dateShort) || pKey;
+        const shareText = `The Tremendous Times — Real or Satire? (${dateText})\n${emojiStrip} ${correctCount}/${questions.length}\nPlay today: https://adriangy-bot.github.io/the-tremendous-times/#quizSection`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(
+            () => showToast('📋 QUIZ SCORECARD COPIED — CHALLENGE YOUR FRIENDS!'),
+            () => showToast(`📋 SCORECARD: ${emojiStrip} ${correctCount}/${questions.length}`)
+          );
+        } else {
+          showToast(`📋 SCORECARD: ${emojiStrip} ${correctCount}/${questions.length}`);
+        }
+      }
+    });
+  }
+
+  if (quizResetBtn) {
+    quizResetBtn.addEventListener('click', () => {
+      resetQuiz();
+      showToast('🧠 FRESH QUIZ LOADED — GOOD LUCK!');
+    });
+  }
+
+  /* ==================== SHAREABLE NEWSPAPER CLIPPING PNG GENERATOR ==================== */
+  const downloadClippingBtn = document.getElementById('downloadClippingBtn');
+
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (let i = 0; i < words.length; i++) {
+      const test = current ? `${current} ${words[i]}` : words[i];
+      if (ctx.measureText(test).width <= maxWidth) {
+        current = test;
+      } else {
+        if (current) lines.push(current);
+        current = words[i];
+        if (lines.length === maxLines - 1) {
+          let rem = [current, ...words.slice(i + 1)].join(' ');
+          while (rem.length > 3 && ctx.measureText(rem + '…').width > maxWidth) {
+            rem = rem.slice(0, -1).trim();
+          }
+          lines.push(i + 1 < words.length ? `${rem}…` : rem);
+          return lines;
+        }
+      }
+    }
+    if (current) lines.push(current);
+    return lines.slice(0, maxLines);
+  }
+
+  function loadImageForCanvas(src) {
+    return new Promise((resolve) => {
+      if (!src) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const timer = setTimeout(() => resolve(null), 6000);
+      img.onload = () => {
+        clearTimeout(timer);
+        resolve(img);
+      };
+      img.onerror = () => {
+        clearTimeout(timer);
+        resolve(null);
+      };
+      img.src = src;
+    });
+  }
+
+  async function generateArticleClipping(article) {
+    const W = 1080;
+    const H = 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+    }
+
+    const catObj = categories.find((c) => c.id === article.category);
+    const catLabel = catObj ? catObj.label : 'TREMENDOUS NEWS';
+
+    // Warm newsprint background & double broadsheet border
+    ctx.fillStyle = '#fbf7ee';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#08245c';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(34, 34, W - 68, H - 68);
+
+    // Top stars
+    ctx.fillStyle = '#eab308';
+    ctx.font = 'bold 26px "Oswald", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('★   ★   ★   ★   ★   ★   ★', W / 2, 70);
+
+    // Masthead title
+    ctx.fillStyle = '#08245c';
+    ctx.font = 'bold 74px "Anton", Impact, "Arial Black", sans-serif';
+    ctx.fillText('THE TREMENDOUS TIMES', W / 2, 126);
+
+    // Tilted gold SATIRE stamp (top right)
+    ctx.save();
+    ctx.translate(936, 86);
+    ctx.rotate(0.11);
+    ctx.fillStyle = '#eab308';
+    ctx.strokeStyle = '#08245c';
+    ctx.lineWidth = 3;
+    ctx.fillRect(-74, -22, 148, 44);
+    ctx.strokeRect(-74, -22, 148, 44);
+    ctx.fillStyle = '#08245c';
+    ctx.font = 'bold 22px "Oswald", sans-serif';
+    ctx.fillText('★ SATIRE ★', 0, 1);
+    ctx.restore();
+
+    // Dateline / category divider bar
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(58, 174, W - 116, 40);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px "Oswald", Arial, sans-serif';
+    ctx.fillText(`${article.date || 'DAILY EDITION'}   •   ${catLabel.toUpperCase()}   •   ${article.badge || 'BREAKING'}`, W / 2, 195);
+
+    // Framed photo area (956 x 420)
+    const px = 62;
+    const py = 236;
+    const pw = W - 124;
+    const ph = 420;
+    ctx.fillStyle = '#e8e0cf';
+    ctx.fillRect(px, py, pw, ph);
+
+    const heroImg = await loadImageForCanvas(article.image);
+    if (heroImg && heroImg.naturalWidth > 0 && heroImg.naturalHeight > 0) {
+      const imgRatio = heroImg.naturalWidth / heroImg.naturalHeight;
+      const boxRatio = pw / ph;
+      let sx = 0, sy = 0, sw = heroImg.naturalWidth, sh = heroImg.naturalHeight;
+      if (imgRatio > boxRatio) {
+        sw = heroImg.naturalHeight * boxRatio;
+        sx = (heroImg.naturalWidth - sw) / 2;
+      } else {
+        sh = heroImg.naturalWidth / boxRatio;
+        sy = (heroImg.naturalHeight - sh) / 2;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(px, py, pw, ph);
+      ctx.clip();
+      ctx.drawImage(heroImg, sx, sy, sw, sh, px, py, pw, ph);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#08245c';
+      ctx.fillRect(px, py, pw, ph);
+      ctx.fillStyle = '#eab308';
+      ctx.font = 'bold 42px "Anton", Impact, sans-serif';
+      ctx.fillText('★ BREAKING SATIRE REPORT ★', W / 2, py + ph / 2);
+    }
+    ctx.strokeStyle = '#08245c';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(px, py, pw, ph);
+
+    // Photo credit bar
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#475569';
+    ctx.font = '15px Georgia, serif';
+    const creditLine = (article.imageSource || 'Wikimedia Commons open-licensed photograph').slice(0, 92);
+    ctx.fillText(`📷 ${creditLine}`, px, py + ph + 20);
+
+    // Headline (auto-shrinking to fit cleanly in 2–3 lines)
+    ctx.fillStyle = '#0f172a';
+    ctx.textAlign = 'center';
+    let hlSize = 44;
+    let hlLines = [];
+    while (hlSize >= 28) {
+      ctx.font = `bold ${hlSize}px "Anton", Impact, "Arial Black", sans-serif`;
+      hlLines = wrapCanvasText(ctx, article.headline, W - 136, 4);
+      if (hlLines.length <= 3 || hlSize === 28) break;
+      hlSize -= 2;
+    }
+    const hlLineHeight = Math.round(hlSize * 1.14);
+    let curY = py + ph + 62;
+    for (const line of hlLines) {
+      ctx.fillText(line, W / 2, curY);
+      curY += hlLineHeight;
+    }
+
+    // Crimson pull-quote / excerpt snippet
+    const rawSnippet = article.quote || article.excerpt || '';
+    if (rawSnippet) {
+      const quoteTop = Math.max(curY + 8, 862);
+      const quoteMaxH = 1002 - quoteTop;
+      if (quoteMaxH >= 48) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(72, quoteTop, W - 144, quoteMaxH);
+        ctx.fillStyle = '#b91c1c';
+        ctx.fillRect(72, quoteTop, 7, quoteMaxH);
+        ctx.strokeStyle = '#d5c79e';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(72, quoteTop, W - 144, quoteMaxH);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'italic 22px "Libre Baskerville", Georgia, serif';
+        ctx.textAlign = 'left';
+        const maxQLines = quoteMaxH >= 96 ? 3 : 2;
+        const qLines = wrapCanvasText(ctx, rawSnippet, W - 190, maxQLines);
+        const qStartY = quoteTop + (quoteMaxH - (qLines.length - 1) * 30) / 2;
+        qLines.forEach((ql, idx) => {
+          ctx.fillText(ql, 98, qStartY + idx * 30);
+        });
+      }
+    }
+
+    // Bottom navy footer banner
+    ctx.fillStyle = '#08245c';
+    ctx.fillRect(36, 1012, W - 72, 46);
+    ctx.fillStyle = '#eab308';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 20px "Oswald", Arial, sans-serif';
+    ctx.fillText('★ 100% SATIRE   •   ADRIANGY-BOT.GITHUB.IO/THE-TREMENDOUS-TIMES ★', W / 2, 1036);
+
+    const dateSlug = (state.activeDateKey || (edition && edition.dateKey) || 'edition').replace(/[^0-9-]/g, '');
+    const fileName = `tremendous-times-${dateSlug}-${article.id || 'story'}.png`;
+
+    await new Promise((resolve) => {
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            window.__lastClippingInfo = { width: W, height: H, articleId: article.id, sizeBytes: blob.size, fileName };
+            resolve();
+            return;
+          }
+          resolve();
+        }, 'image/png');
+      } else {
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.__lastClippingInfo = { width: W, height: H, articleId: article.id, dataUrlLength: dataUrl.length, fileName };
+        resolve();
+      }
+    });
+  }
+
+  if (downloadClippingBtn) {
+    downloadClippingBtn.addEventListener('click', async () => {
+      const article = articles.find((a) => a.id === state.currentArticleId);
+      if (!article) return;
+      const origLabel = downloadClippingBtn.textContent;
+      downloadClippingBtn.disabled = true;
+      downloadClippingBtn.textContent = '⏳ PRINTING...';
+      try {
+        await generateArticleClipping(article);
+        showToast('📸 NEWSPAPER CLIPPING SAVED — READY TO SHARE!');
+      } catch (_) {
+        showToast('⚠️ COULD NOT CREATE CLIPPING — TRY AGAIN.');
+      } finally {
+        downloadClippingBtn.disabled = false;
+        downloadClippingBtn.textContent = origLabel;
+      }
+    });
+  }
+
   // Support deep-linking to a section (?category=...) or modal (?modal=...) from awards.html
   try {
     const params = new URLSearchParams(window.location.search);
@@ -1358,6 +1939,7 @@
   renderTicker();
   renderCategoryTabs();
   renderArticles();
+  renderQuiz();
   renderClassifieds();
   renderHoroscopes();
   renderPoll();

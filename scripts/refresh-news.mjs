@@ -1270,6 +1270,7 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
       "excerpt": "2-sentence deadpan hilarious teaser for the front-page card",
       "quote": "\"Ridiculously oblivious or bitingly funny pull quote in double quotes\"",
       "facts": ["Funny hyper-specific stat #1", "Funny hyper-specific stat #2", "Funny hyper-specific stat #3"],
+      "photoQuery": "2-4 word concrete Wikimedia Commons photograph search query matching the REAL story's main visual subject (e.g. 'Dallas Cowboys stadium', 'Red Cross headquarters Washington', 'semiconductor wafer cleanroom', 'Wall Street trading floor', 'US Supreme Court building'). Concrete real-world places, buildings, or objects only — NO jokes, NO quotes, NO abstract concepts.",
       "body": [
         "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — hilarious deadpan lead twisting the real story, 60-80 words)",
         "Paragraph 2 (absurdly shameless official or executive quote with a specific comical prop/detail, 60-80 words)",
@@ -1464,6 +1465,16 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
         const safeByline = String(row.byline || 'John Barron, Staff Correspondent')
           .replace(/^By\s+/i, '')
           .trim();
+        const safePhotoQuery = String(row.photoQuery || '')
+          .replace(/["'“”‘’`]+/g, ' ')
+          .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .split(' ')
+          .slice(0, 5)
+          .join(' ')
+          .slice(0, 55)
+          .trim();
         results.push({
           id: `${cat.prefix}-${idx + 1}`,
           category: cat.id,
@@ -1473,6 +1484,7 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
           date: todayShort,
           byline: safeByline,
           readTime: estimateReadTime(body),
+          photoQuery: safePhotoQuery.length >= 4 ? safePhotoQuery : '',
           image: photo.image,
           fallbackImage: photo.fallbackImage,
           imageSource: photo.imageSource,
@@ -1529,6 +1541,102 @@ function buildTickerFromArticles(articles) {
   return picks.map((a) => ({ text: a.headline, articleId: a.id }));
 }
 
+function buildDailyQuiz(allArticles, dateKey) {
+  if (!Array.isArray(allArticles) || allArticles.length < 5) return [];
+
+  // Deterministic seeded PRNG from dateKey so the daily quiz stays consistent all day
+  let seed = 0;
+  for (const ch of String(dateKey || '2026-12-22')) {
+    seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  }
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  const shuffle = (arr) => {
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+
+  const catLabelMap = new Map(CATEGORIES.map((c) => [c.id, c.label]));
+
+  const decodeEntities = (s) =>
+    String(s || '')
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+      .replace(/&#([0-9]+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+      .replace(/&amp;/gi, '&')
+      .replace(/&quot;/gi, '"')
+      .replace(/&apos;|&#0*39;/gi, "'")
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  // Clean real headlines extracted from newsPeg
+  const realCandidates = [];
+  for (const art of allArticles) {
+    const rawPeg = String(art.newsPeg || '').trim();
+    const cleaned = decodeEntities(rawPeg.replace(/^[^:]{2,55}\([^)]+\):\s*/i, '').trim());
+    if (cleaned.length >= 35 && cleaned.length <= 135 && !/tremendous times/i.test(cleaned)) {
+      realCandidates.push({ art, headline: cleaned });
+    }
+  }
+
+  // Pick 2 or 3 real headlines from distinct categories
+  const realCount = seed % 2 === 0 ? 3 : 2;
+  const satireCount = 5 - realCount;
+
+  const pickedReal = [];
+  const usedArticleIds = new Set();
+  const usedRealCats = new Set();
+  for (const item of shuffle(realCandidates)) {
+    if (pickedReal.length >= realCount) break;
+    if (usedRealCats.has(item.art.category) && realCandidates.length > 6) continue;
+    usedArticleIds.add(item.art.id);
+    usedRealCats.add(item.art.category);
+    pickedReal.push({
+      headline: item.headline.toUpperCase(),
+      isSatire: false,
+      articleId: item.art.id,
+      sourceName: item.art.sourceName || 'Major News Wire',
+      sourceUrl: item.art.sourceUrl || '',
+      reveal: `100% REAL NEWS — Actually reported by ${item.art.sourceName || 'a major U.S. news outlet'}!`
+    });
+  }
+
+  // Pick remaining satire headlines from DIFFERENT articles (zero spoilers)
+  const satireCandidates = shuffle(
+    allArticles.filter((a) => !usedArticleIds.has(a.id) && a.headline && a.headline.length >= 35 && a.headline.length <= 145)
+  );
+  const pickedSatire = [];
+  const usedSatCats = new Set();
+  for (const art of satireCandidates) {
+    if (pickedSatire.length >= satireCount) break;
+    if (usedSatCats.has(art.category) && satireCandidates.length > 6) continue;
+    usedArticleIds.add(art.id);
+    usedSatCats.add(art.category);
+    const catLabel = catLabelMap.get(art.category) || 'Satire';
+    pickedSatire.push({
+      headline: String(art.headline).toUpperCase(),
+      isSatire: true,
+      articleId: art.id,
+      sourceName: 'The Tremendous Times',
+      sourceUrl: '',
+      reveal: `100% SATIRE — Written by our ${catLabel} desk!`
+    });
+  }
+
+  return shuffle([...pickedReal, ...pickedSatire]).map((q, idx) => ({
+    id: `q-${idx + 1}`,
+    ...q
+  }));
+}
+
 function buildArticlesJsContent(payload) {
   return `// ============================================================================
 // THE TREMENDOUS TIMES — Auto-Generated Daily Edition (${payload.edition.dateLabel})
@@ -1542,6 +1650,8 @@ window.TREMENDOUS_CATEGORIES = ${JSON.stringify(payload.categories, null, 2)};
 window.TREMENDOUS_TICKER = ${JSON.stringify(payload.ticker, null, 2)};
 
 window.TREMENDOUS_ARTICLES = ${JSON.stringify(payload.articles, null, 2)};
+
+window.TREMENDOUS_QUIZ = ${JSON.stringify(payload.dailyQuiz || [], null, 2)};
 
 window.TREMENDOUS_GENERATOR_PARTS = ${JSON.stringify(payload.generatorParts, null, 2)};
 `;
@@ -1597,12 +1707,13 @@ async function main() {
 
   let copyrightSafePhotos = 0;
   if (IMAGE_MODE === 'real' && !OFFLINE && !DRY_RUN) {
-    console.log(`  Fetching copyright-safe Wikimedia Commons photographs (Public Domain / CC BY / CC BY-SA)...`);
+    console.log(`  Fetching copyright-safe Wikimedia Commons photographs (AI query + open-license)...`);
     const dedupState = createPhotoDedupState();
     for (const art of allArticles) {
       const safe = await fetchCopyrightSafePhoto({
         text: `${art.newsPeg || ''} ${art.headline || ''}`,
         category: art.category,
+        aiPhotoQuery: art.photoQuery || '',
         rootDir: ROOT_DIR,
         dedupState
       });
@@ -1627,6 +1738,7 @@ async function main() {
   const avgWords = Math.round(
     allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
   );
+  const dailyQuiz = buildDailyQuiz(allArticles, dateKey);
 
   const payload = {
     edition: {
@@ -1650,6 +1762,7 @@ async function main() {
     })),
     ticker: buildTickerFromArticles(allArticles),
     articles: allArticles,
+    dailyQuiz,
     generatorParts: {
       badges: ['BREAKING', 'EXCLUSIVE', 'URGENT', 'FACT CHECK', 'SPECIAL REPORT'],
       subjects: [
