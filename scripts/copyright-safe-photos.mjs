@@ -43,6 +43,9 @@ const NON_PHOTO_RE =
 const DERIVATIVE_RE =
   /\b(derivative work|cropped|retouched|colorized|edited version|adjusted|re-?upload|copy of)\b/i;
 
+const UNSUITABLE_PHOTO_RE =
+  /\b(gunfire|terrorist|terrorism|terror attack|shooting|shot dead|fleeing|casualties|victims?|funeral|pay tribute|memorial service|killed|dead body|corpse|shellfire|nanking|massacre|bombing|explosion|wounded|bloodshed|cemetery|grave|coffin|mourn(?:ers|ing)|hostage|riot(?:s|ing)?)\b/i;
+
 const STOP_TOKENS = new Set([
   'file', 'jpg', 'jpeg', 'png', 'the', 'and', 'for', 'with', 'from', 'into', 'over',
   'under', 'near', 'view', 'photo', 'image', 'picture', 'building', 'city', 'street',
@@ -454,6 +457,7 @@ async function searchWikimediaPhotos(query) {
         const checkHay = `${title} ${rawDesc} ${categories}`;
         if (NON_PHOTO_RE.test(checkHay)) continue;
         if (DERIVATIVE_RE.test(`${title} ${rawDesc} ${rawArtist}`)) continue;
+        if (UNSUITABLE_PHOTO_RE.test(checkHay)) continue;
 
         const thumbUrl = ii.thumburl || ii.url;
         if (!thumbUrl) continue;

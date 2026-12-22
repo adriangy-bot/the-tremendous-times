@@ -366,10 +366,10 @@ window.TREMENDOUS_ARTICLES = [
     "byline": "Miles O’Strategy, Pentagon Bureau of Imaginary Threats",
     "readTime": "4 MIN READ",
     "photoQuery": "pentagon building washington",
-    "image": "./images/photos/arlington-house-9e7f3623e1b4.jpg",
+    "image": "./images/photos/the-pentagon-us-department-of-defens-480938702c39.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Protoant · Public Domain (Wikimedia Commons)",
-    "imageCaption": "Arlington House also known as the Robert E. Lee Memorial in Arlington National Cemetery . Section 32 of the cemetery is in the foreground. — Photo by Protoant (Public Domain, via Wikimedia Commons).",
+    "imageSource": "Photo: \"DoD photo by Master Sgt. Ken Hammond, U.S. Air F… · Public Domain (Wikimedia Commons)",
+    "imageCaption": "The Pentagon , looking northeast with the Potomac River and Washington Monument in the distance. The Tidal Basin is seen just below the Washington… — Photo by \"DoD photo by Master Sgt. Ken Hammond, U.S. Air F… (Public Domain, via Wikimedia Commons).",
     "sourceName": "The New York Times",
     "sourceUrl": "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
     "newsPeg": "The New York Times (DEC 22, 2026): U.S. Ramps Up Planning for Possible Strikes on Cuba",
@@ -392,7 +392,7 @@ window.TREMENDOUS_ARTICLES = [
     ],
     "imageLicense": "Public Domain",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Arlington_House.jpg"
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:The_Pentagon_US_Department_of_Defense_building.jpg"
   },
   {
     "id": "tn-9",
@@ -822,10 +822,10 @@ window.TREMENDOUS_ARTICLES = [
     "byline": "Brenda Spendthrift, Senior Correspondent of Plastic Debt",
     "readTime": "4 MIN READ",
     "photoQuery": "shopping mall crowd",
-    "image": "./images/photos/crowd-fleeing-sounds-of-gunfire-near-36786d5a44af.jpg",
+    "image": "./images/photos/kallentori-shopping-mall-faf4bcb7cb12.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Anne Knight · CC BY-SA 3.0 (Wikimedia Commons)",
-    "imageCaption": "Taken of and around the 2013 Westgate shopping mall terrorist incident in Nairobi, Kenya. — Photo by Anne Knight (CC BY-SA 3.0, via Wikimedia Commons).",
+    "imageSource": "Photo: Jukka Kolppanen · CC BY-SA 3.0 (Wikimedia Commons)",
+    "imageCaption": "Kallentori Shopping Mall in Kokkola, Finland. — Photo by Jukka Kolppanen (CC BY-SA 3.0, via Wikimedia Commons).",
     "sourceName": "PBS Economy",
     "sourceUrl": "https://www.pbs.org/newshour/economy/holiday-spending-is-up-at-a-surprising-pace-despite-economic-pressures",
     "newsPeg": "PBS Economy (DEC 22, 2026): Holiday spending is up at a surprising pace despite economic pressures",
@@ -848,7 +848,7 @@ window.TREMENDOUS_ARTICLES = [
     ],
     "imageLicense": "CC BY-SA 3.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Crowd_fleeing_sounds_of_gunfire_near_Westgate.jpg"
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Kallentori_shopping_mall.jpg"
   },
   {
     "id": "ec-6",
@@ -1050,10 +1050,10 @@ window.TREMENDOUS_ARTICLES = [
     "byline": "Chip Counterman, Bureaucracy Beat",
     "readTime": "4 MIN READ",
     "photoQuery": "Ohio Statehouse interior",
-    "image": "./images/photos/friends-and-family-of-anne-smedingho-b8d46daa3076.jpg",
+    "image": "./images/photos/election-night-rally-at-the-edwards--8b72af784441.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: U.S. Department of State · Public Domain (Wikimedia Commons)",
-    "imageCaption": "The friends and family of Anne Smedinghoff gather to pay tribute to her service at the U.S. Department of State in Washington, D.C., on April 4, 2014.… — Photo by U.S. Department of State (Public Domain, via Wikimedia Commons).",
+    "imageSource": "Photo: John Edwards · CC BY-SA 2.0 (Wikimedia Commons)",
+    "imageCaption": "Manchester, NH, January 8, 2008: John Edwards greets supporters. Photo by Peter Smith — Photo by John Edwards (CC BY-SA 2.0, via Wikimedia Commons).",
     "sourceName": "ABC News",
     "sourceUrl": "https://abcnews.com/US/wireStory/ohio-legislative-seat-flips-democrat-after-recounts-overlooked-139120623",
     "newsPeg": "ABC News (DEC 22, 2026): Ohio legislative seat flips to a Democrat after recounts of overlooked ballots",
@@ -1074,9 +1074,9 @@ window.TREMENDOUS_ARTICLES = [
       "Residents of Dayton were largely indifferent, as most assumed the government was just performing an interpretive dance. 'I figured they were waiting for the votes to mature like a fine cheese,' said local resident Gary Vane, while waiting for the bus. 'It’s nice to know that my voice is being held in a cardboard box until the legislative schedule allows for a surprise twist.'",
       "As the new legislator prepares to take office, officials are already hard at work scanning the breakroom for any other 'forgotten' mandates. Experts suggest that if they look hard enough behind the microwave, they might find enough votes to pass a bill renaming the entire state to 'Oops, We Forgot' to better reflect current operational standards."
     ],
-    "imageLicense": "Public Domain",
-    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Friends_and_Family_of_Anne_Smedinghoff_Pay_Tribute_to_her_Service_at_the_U.S._Department_of_State_in_Washington,_D.C.,_on_April_4,_2014.jpg"
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Election_Night_Rally_at_the_Edwards_Campaign_(2179813809).jpg"
   },
   {
     "id": "wn-6",
@@ -1164,10 +1164,10 @@ window.TREMENDOUS_ARTICLES = [
     "byline": "Brenda Bridge-Inspector, Chaos Beat",
     "readTime": "4 MIN READ",
     "photoQuery": "destroyed bridge",
-    "image": "./images/photos/destroyed-bridge-of-nanking01-124dd7c0742a.jpg",
+    "image": "./images/photos/old-kiev-postcard-podol-and-the-dnie-108a7e3cd0a8.jpg",
     "fallbackImage": "",
-    "imageSource": "Photo: Sweeper tamonten ( talk ) · Public Domain (Wikimedia Commons)",
-    "imageCaption": "The bridge in front of the Gate of China was destroyed by Japanese shellfire.(December 13, 1937) — Photo by Sweeper tamonten ( talk ) (Public Domain, via Wikimedia Commons).",
+    "imageSource": "Photo: неизвестны · Public Domain (Wikimedia Commons)",
+    "imageCaption": "Старинная почтовая открытка с видом Киева. Вид на Подол и Днепр. Справа - фуникулер (Михайловский механический подъем) — Photo by неизвестны (Public Domain, via Wikimedia Commons).",
     "sourceName": "BBC News",
     "sourceUrl": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
     "newsPeg": "BBC News (DEC 22, 2026): Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
@@ -1190,7 +1190,7 @@ window.TREMENDOUS_ARTICLES = [
     ],
     "imageLicense": "Public Domain",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Destroyed_bridge_of_Nanking01.jpg"
+    "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Old_Kiev_postcard._Podol_and_the_Dnieper.jpg"
   },
   {
     "id": "wn-9",
