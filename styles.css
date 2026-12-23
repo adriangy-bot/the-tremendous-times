@@ -319,8 +319,10 @@ a {
   animation: ticker-scroll 48s linear infinite;
 }
 
-.ticker-bar:hover .ticker-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .ticker-bar:hover .ticker-track {
+    animation-play-state: paused;
+  }
 }
 
 .ticker-item {

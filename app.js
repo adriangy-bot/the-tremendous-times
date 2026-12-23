@@ -563,6 +563,16 @@
     });
     document.body.style.overflow = '';
 
+    if (tickerTrack) {
+      tickerTrack.style.animationPlayState = 'running';
+      setTimeout(() => {
+        tickerTrack.style.animationPlayState = '';
+      }, 60);
+    }
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.ticker-bar')) {
+      document.activeElement.blur();
+    }
+
     if (!keepArticleUrl) {
       document.title = 'The Tremendous Times — The Best Newspaper. Everyone Says So.';
       if (fromPopstate) {
