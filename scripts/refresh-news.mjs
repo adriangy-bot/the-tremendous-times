@@ -1841,6 +1841,59 @@ When match is false, provide a sharp 2-4 word Wikimedia Commons "betterQuery" (u
       }
     }
 
+    // Round 2: If Gemini is active and we swapped any photos, re-verify the replacements once
+    const swappedArts = verifyQueue.map((q) => q.art).filter((a) => a && a.image);
+    if (swappedArts.length > 0 && process.env.GEMINI_API_KEY && !aiCircuitOpen) {
+      try {
+        const reRows = swappedArts
+          .slice(0, 14)
+          .map((a) => `- id: "${a.id}" | story: ${String(a.newsPeg || a.headline).slice(0, 140)} | photoCaption: ${String(a.imageCaption || 'NONE').slice(0, 160)}`)
+          .join('\n');
+        const reCheckPrompt = `Second-pass strict photo editor check on replacement photos.
+Mark "match": false if the replacement photo STILL shows the wrong person/celebrity/politician, wrong country/city/brand, a parking lot, an elevation map, or an unrelated protest/rally.
+
+Items:
+${reRows}
+
+Return ONLY valid JSON:
+{"results":[{"id":"...","match":true,"reason":"","betterQuery":""}]}`;
+        const reVerdict = await callGemini(reCheckPrompt);
+        const reList = Array.isArray(reVerdict?.results) ? reVerdict.results : [];
+        for (const v of reList) {
+          if (v && v.match === false && v.id) {
+            const art = allArticles.find((a) => a.id === v.id);
+            if (!art) continue;
+            const excl = rejectedByArticle.get(art.id) || new Set();
+            if (art.image) excl.add(path.basename(art.image));
+            rejectedByArticle.set(art.id, excl);
+            const retryQuery = String(v.betterQuery || art.photoFallbackQuery || art.photoQuery || '').trim();
+            console.warn(`  [photo-verify-r2] Re-fetching [${art.id}] (${String(v.reason || 'mismatch').slice(0, 80)}) -> query="${retryQuery}"`);
+            const replacement2 = await fetchCopyrightSafePhoto({
+              text: art.newsPeg || art.headline || '',
+              category: art.category,
+              aiPhotoQuery: retryQuery,
+              aiPhotoQueries: [retryQuery, art.photoFallbackQuery, art.photoQuery].filter(Boolean),
+              rootDir: ROOT_DIR,
+              dedupState,
+              excludeFiles: excl
+            });
+            if (replacement2) {
+              art.image = replacement2.image;
+              art.fallbackImage = '';
+              art.imageSource = replacement2.imageSource;
+              art.imageLicense = replacement2.imageLicense;
+              art.imageLicenseUrl = replacement2.imageLicenseUrl;
+              art.imagePageUrl = replacement2.imagePageUrl;
+              art.imageCaption = replacement2.imageCaption;
+              swappedCount++;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn(`  [photo-verify-r2] skipped (${err.message.slice(0, 90)})`);
+      }
+    }
+
     // Final deterministic audit tally after repairs
     const remainingFlagged = allArticles.filter((art) => {
       const det = auditArticlePhotoMatch({

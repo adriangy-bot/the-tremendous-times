@@ -9,7 +9,9 @@ A satirical broadsheet news website featuring 7 sections, 36 stories, a breaking
 - `articles.js` — Active 36-story satire catalog (auto-updated by the refresh script)
 - `app.js` — Interactive frontend controller
 - `scripts/refresh-news.mjs` — Automated Daily News Refresh script (Node.js 20+, zero dependencies)
-- `.github/workflows/daily-news-refresh.yml` — Scheduled GitHub Actions workflow (runs daily at 11:00 UTC)
+- `scripts/verify-photos.mjs` — Mandatory pre-publish photo-to-story double-check gate (`npm run verify:photos`)
+- `PHOTO_RULES.md` — Photo matching and pre-publish verification rules
+- `.github/workflows/daily-news-refresh.yml` — Scheduled GitHub Actions workflow (blocks publish if any photo check fails)
 
 ## Automated Daily News Refresh
 

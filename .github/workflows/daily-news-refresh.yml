@@ -79,6 +79,10 @@ jobs:
         if: steps.check_needed.outputs.should_run == 'true'
         run: node --check articles.js
 
+      - name: Double-check every story photo before publishing
+        if: steps.check_needed.outputs.should_run == 'true'
+        run: node scripts/verify-photos.mjs
+
       - name: Write Edition Summary
         if: steps.check_needed.outputs.should_run == 'true'
         run: |
