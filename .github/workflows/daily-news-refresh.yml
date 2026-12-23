@@ -2,9 +2,12 @@ name: Daily News Refresh
 
 on:
   schedule:
-    # GitHub Actions free cron can lag 2-5+ hours, so start right after US Eastern midnight.
-    # Each run checks today's America/New_York date and exits in ~2s once today's AI edition is live.
-    - cron: '17 5 * * *'   # 12:17 AM EST (publishes by ~5:15 AM EST even with 5h GitHub lag)
+    # GitHub Actions free-tier cron can lag ~7h, so pre-queue two earlier UTC slots
+    # so fresh editions publish around ~2:30-5:00 AM EST. If fired before midnight EST,
+    # the check_needed step sees the previous day is already live and skips in ~2s.
+    - cron: '23 0 * * *'   # Pre-queue (~2:30 AM EST after ~7h GitHub lag)
+    - cron: '41 2 * * *'   # Pre-queue (~4:45 AM EST after ~7h GitHub lag)
+    - cron: '17 5 * * *'   # 12:17 AM EST (publishes by ~7:45 AM EST with ~7.5h lag)
     - cron: '43 7 * * *'   # 2:43 AM EST backup
     - cron: '19 10 * * *'  # 5:19 AM EST backup
     - cron: '37 14 * * *'  # 9:37 AM EST safety net / AI retry
