@@ -3703,6 +3703,29 @@ html[data-theme="dark"] .horoscope-meta-pill {
   color: var(--ink-body);
 }
 
+html[data-theme="dark"] .horoscope-meta-pill strong {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .horoscope-dates,
+html[data-theme="dark"] .award-org,
+html[data-theme="dark"] .award-modal-org {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .award-type-tag {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .award-card-footer {
+  border-top-color: var(--border-mid);
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .award-inspect-cta {
+  color: var(--gold);
+}
+
 html[data-theme="dark"] .award-modal-speech,
 html[data-theme="dark"] .archive-notice {
   background: #16233f;
@@ -3728,5 +3751,3 @@ html[data-theme="dark"] .tier-card.selected {
 html[data-theme="dark"] .donate-ack-row {
   color: var(--ink-body);
 }
-
-
