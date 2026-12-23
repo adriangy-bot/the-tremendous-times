@@ -22,6 +22,9 @@
     reactions: loadReactions()
   };
 
+  let pushedModalHistory = false;
+  let ignoreNextPopstate = false;
+
   // DOM Elements
   const datelineBar = document.getElementById('datelineBar');
   const tickerTrack = document.getElementById('tickerTrack');
@@ -346,9 +349,12 @@
       .join('');
   }
 
-  function openArticleModal(articleId) {
+  function openArticleModal(articleId, opts = {}) {
     const article = articles.find((a) => a.id === articleId);
     if (!article) return;
+
+    const modalEl = document.getElementById('articleModal');
+    const alreadyOpen = Boolean(modalEl && modalEl.classList.contains('open'));
 
     state.currentArticleId = articleId;
     const catObj = categories.find((c) => c.id === article.category);
@@ -419,11 +425,18 @@
     readerContent.innerHTML = figureHtml + pegHtml + blocks.join('');
 
     updateArticleShareLinks(article);
-    syncArticleUrl(article.id);
+    if (!opts.fromPopstate) {
+      const historyMode = opts.skipHistoryPush
+        ? 'replace'
+        : !alreadyOpen && !pushedModalHistory
+          ? 'push'
+          : 'replace';
+      syncArticleUrl(article.id, historyMode);
+    }
     document.title = `${article.headline} | The Tremendous Times`;
 
     renderReaderReactions(articleId);
-    openModal('articleModal');
+    openModal('articleModal', { skipHistoryPush: true });
   }
 
   function getArticleShareUrl(article) {
@@ -438,7 +451,7 @@
     return `${base}?${params.toString()}`;
   }
 
-  function syncArticleUrl(articleId) {
+  function syncArticleUrl(articleId, mode = 'replace') {
     if (window.location.protocol === 'file:' || !window.history || !window.history.replaceState) return;
     try {
       const url = new URL(window.location.href);
@@ -446,10 +459,17 @@
         const dateKey = state.activeDateKey || (edition && edition.dateKey);
         if (dateKey) url.searchParams.set('edition', dateKey);
         url.searchParams.set('article', articleId);
+        const stateObj = { tttModal: 'articleModal', articleId };
+        if (mode === 'push' && window.history.pushState) {
+          window.history.pushState(stateObj, '', url.toString());
+          pushedModalHistory = true;
+        } else {
+          window.history.replaceState(stateObj, '', url.toString());
+        }
       } else {
         url.searchParams.delete('article');
+        window.history.replaceState(null, '', url.toString());
       }
-      window.history.replaceState(null, '', url.toString());
     } catch (_) {
       // Ignore URL update errors
     }
@@ -504,25 +524,56 @@
     openArticleModal(list[nextIdx].id);
   }
 
-  function openModal(modalId) {
-    closeAllModals(modalId === 'articleModal');
+  function openModal(modalId, opts = {}) {
+    closeAllModals({ keepArticleUrl: modalId === 'articleModal', skipHistoryBack: true });
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       const dialog = modal.querySelector('.modal-dialog');
       if (dialog) dialog.scrollTop = 0;
+
+      if (
+        modalId !== 'articleModal' &&
+        !opts.fromPopstate &&
+        !opts.skipHistoryPush &&
+        !pushedModalHistory &&
+        window.location.protocol !== 'file:' &&
+        window.history &&
+        window.history.pushState
+      ) {
+        try {
+          window.history.pushState({ tttModal: modalId }, '', window.location.href);
+          pushedModalHistory = true;
+        } catch (_) {
+          // Ignore history API errors
+        }
+      }
     }
   }
 
-  function closeAllModals(keepArticleUrl) {
+  function closeAllModals(opts) {
+    const isPlainObj = Boolean(opts && typeof opts === 'object' && !opts.type && typeof opts.preventDefault !== 'function');
+    const keepArticleUrl = opts === true || (isPlainObj && Boolean(opts.keepArticleUrl));
+    const fromPopstate = isPlainObj && Boolean(opts.fromPopstate);
+    const skipHistoryBack = isPlainObj && Boolean(opts.skipHistoryBack);
+
     document.querySelectorAll('.modal-backdrop.open').forEach((el) => {
       el.classList.remove('open');
     });
     document.body.style.overflow = '';
-    if (keepArticleUrl !== true) {
-      syncArticleUrl(null);
+
+    if (!keepArticleUrl) {
       document.title = 'The Tremendous Times — The Best Newspaper. Everyone Says So.';
+      if (fromPopstate) {
+        pushedModalHistory = false;
+      } else if (pushedModalHistory && !skipHistoryBack && window.location.protocol !== 'file:' && window.history && window.history.back) {
+        pushedModalHistory = false;
+        ignoreNextPopstate = true;
+        window.history.back();
+      } else {
+        syncArticleUrl(null, 'replace');
+      }
     }
   }
 
@@ -814,6 +865,25 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
+  window.addEventListener('popstate', (event) => {
+    if (ignoreNextPopstate) {
+      ignoreNextPopstate = false;
+      return;
+    }
+    const st = event.state;
+    if (st && st.tttModal === 'articleModal' && st.articleId) {
+      pushedModalHistory = true;
+      openArticleModal(st.articleId, { fromPopstate: true });
+    } else if (st && st.tttModal && document.getElementById(st.tttModal)) {
+      pushedModalHistory = true;
+      openModal(st.tttModal, { fromPopstate: true });
+    } else if (document.querySelector('.modal-backdrop.open')) {
+      closeAllModals({ fromPopstate: true });
+    } else {
+      pushedModalHistory = false;
+    }
+  });
+
   function applyEditionPayload(payload, dateKeyOverride) {
     if (!payload || !Array.isArray(payload.articles) || payload.articles.length === 0) return;
     if (payload.edition) edition = payload.edition;
@@ -936,7 +1006,8 @@
         // Ignore history API restrictions
       }
 
-      closeAllModals();
+      pushedModalHistory = false;
+      closeAllModals({ skipHistoryBack: true });
       showToast(`LOADED EDITION: ${payload.edition?.dateShort || dateKey}`);
     } catch (_) {
       showToast('COULD NOT LOAD THAT ARCHIVED EDITION');
@@ -976,7 +1047,7 @@
           renderCategoryTabs();
           renderArticles();
         }
-        openArticleModal(target.id);
+        openArticleModal(target.id, { skipHistoryPush: true });
       }
     };
 

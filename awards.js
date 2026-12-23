@@ -501,9 +501,13 @@
     if (allBtn) allBtn.textContent = `★ ALL PRIZES (${FAKE_AWARDS.length})`;
   }
 
-  function openAwardModal(awardId) {
+  let pushedAwardHistory = false;
+  let ignoreNextAwardPopstate = false;
+
+  function openAwardModal(awardId, opts = {}) {
     const item = FAKE_AWARDS.find((a) => a.id === awardId);
     if (!item || !awardModal) return;
+    const alreadyOpen = awardModal.classList.contains('open');
     currentAwardId = awardId;
 
     awardModalYear.textContent = String(item.year);
@@ -520,13 +524,50 @@
     document.body.style.overflow = 'hidden';
     const dialog = awardModal.querySelector('.modal-dialog');
     if (dialog) dialog.scrollTop = 0;
+
+    if (window.location.protocol !== 'file:' && window.history && window.history.pushState && !opts.fromPopstate) {
+      try {
+        if (!alreadyOpen && !pushedAwardHistory) {
+          window.history.pushState({ tttAwardModal: awardId }, '', window.location.href);
+          pushedAwardHistory = true;
+        } else if (window.history.replaceState) {
+          window.history.replaceState({ tttAwardModal: awardId }, '', window.location.href);
+        }
+      } catch (_) {
+        // Ignore history API restrictions
+      }
+    }
   }
 
-  function closeAwardModal() {
+  function closeAwardModal(opts) {
     if (!awardModal) return;
+    const fromPopstate = Boolean(opts && typeof opts === 'object' && !opts.type && opts.fromPopstate);
     awardModal.classList.remove('open');
     document.body.style.overflow = '';
+    if (fromPopstate) {
+      pushedAwardHistory = false;
+    } else if (pushedAwardHistory && window.location.protocol !== 'file:' && window.history && window.history.back) {
+      pushedAwardHistory = false;
+      ignoreNextAwardPopstate = true;
+      window.history.back();
+    }
   }
+
+  window.addEventListener('popstate', (event) => {
+    if (ignoreNextAwardPopstate) {
+      ignoreNextAwardPopstate = false;
+      return;
+    }
+    const st = event.state;
+    if (st && st.tttAwardModal) {
+      pushedAwardHistory = true;
+      openAwardModal(st.tttAwardModal, { fromPopstate: true });
+    } else if (awardModal && awardModal.classList.contains('open')) {
+      closeAwardModal({ fromPopstate: true });
+    } else {
+      pushedAwardHistory = false;
+    }
+  });
 
   function navigateAward(direction) {
     const list = getFilteredAwards();
