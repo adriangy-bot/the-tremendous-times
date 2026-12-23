@@ -1906,18 +1906,24 @@ async function main() {
     // Ignore editions dir read errors
   }
 
-  // Auto-bump articles.js?v=YYYYMMDD in index.html so returning visitors never flash stale cached stories
+  // Auto-bump articles.js?v=YYYYMMDD in index.html & awards.html so returning visitors never flash stale cached stories
   try {
-    const htmlPath = path.join(ROOT_DIR, 'index.html');
-    const html = await fs.readFile(htmlPath, 'utf8');
     const stamp = dateKey.replace(/-/g, '');
-    const updatedHtml = html.replace(/(\.\/articles\.js)(?:\?v=[^"']*)?/, `$1?v=${stamp}`);
-    if (updatedHtml !== html) {
-      await fs.writeFile(htmlPath, updatedHtml, 'utf8');
-      console.log(`✓ Bumped articles.js cache-buster in index.html -> ?v=${stamp}`);
+    for (const fileName of ['index.html', 'awards.html']) {
+      try {
+        const htmlPath = path.join(ROOT_DIR, fileName);
+        const html = await fs.readFile(htmlPath, 'utf8');
+        const updatedHtml = html.replace(/(\.\/articles\.js)(?:\?v=[^"']*)?/, `$1?v=${stamp}`);
+        if (updatedHtml !== html) {
+          await fs.writeFile(htmlPath, updatedHtml, 'utf8');
+          console.log(`✓ Bumped articles.js cache-buster in ${fileName} -> ?v=${stamp}`);
+        }
+      } catch (_) {
+        // Ignore missing HTML file
+      }
     }
   } catch (_) {
-    // Ignore missing index.html
+    // Ignore cache-buster errors
   }
 
   const feeds = await generateRssAndSitemap(ROOT_DIR, payload, mergedIndex);

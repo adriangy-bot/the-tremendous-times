@@ -726,5 +726,52 @@
     });
   }
 
+  /* ==================== SHARED BREAKING NEWS TICKER ==================== */
+  const tickerTrack = document.getElementById('tickerTrack');
+
+  function renderBreakingTicker(items) {
+    if (!tickerTrack) return;
+    const list =
+      Array.isArray(items) && items.length > 0
+        ? items
+        : [
+            { text: 'RETURN TO THE FRONT PAGE FOR TODAY\'S FULL 42-STORY SATIRE EDITION', articleId: '' },
+          ];
+    const buildSequence = () =>
+      list
+        .map((item) => {
+          const artAttr = item && item.articleId ? ` data-article-id="${escapeHtml(item.articleId)}"` : '';
+          return `<span class="ticker-item"${artAttr}>${escapeHtml((item && item.text) || '')}</span><span class="ticker-star" aria-hidden="true">★</span>`;
+        })
+        .join('');
+    tickerTrack.innerHTML = buildSequence() + buildSequence();
+  }
+
+  if (tickerTrack) {
+    tickerTrack.addEventListener('click', (e) => {
+      const item = e.target.closest('.ticker-item');
+      if (!item) return;
+      const artId = item.getAttribute('data-article-id');
+      if (artId) {
+        window.location.href = `./index.html?article=${encodeURIComponent(artId)}`;
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+  }
+
+  renderBreakingTicker(window.TREMENDOUS_TICKER || []);
+
+  if (window.location.protocol !== 'file:') {
+    fetch(`./articles.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.ticker) && payload.ticker.length > 0) {
+          renderBreakingTicker(payload.ticker);
+        }
+      })
+      .catch(() => {});
+  }
+
   renderAwards();
 })();
