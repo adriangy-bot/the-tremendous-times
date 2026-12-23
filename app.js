@@ -396,7 +396,7 @@
       ? ` (<a class="reader-source-link" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read Original Report ↗</a>)`
       : '';
     const pegHtml = article.newsPeg
-      ? `<div style="margin:0 0 18px;padding:10px 14px;background:#f4f6fb;border:1px solid #d5ddf0;border-left:4px solid var(--navy);font-size:12.5px;color:#334155;"><strong style="color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;">🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}${pegSourceLink}</div>`
+      ? `<div class="reader-news-peg"><strong>🗞️ Satirizing Today's Real U.S. News:</strong> ${escapeHtml(article.newsPeg)}${pegSourceLink}</div>`
       : '';
 
     const blocks = [];
@@ -1999,6 +1999,130 @@
       }
     });
   }
+
+  /* ==================== LATE-NIGHT DARK MODE ==================== */
+  const THEME_STORAGE_KEY = 'ttt_theme_v1';
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode, announce) {
+    const isDark = mode === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#0b1222' : '#08245c');
+    }
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = isDark ? '☀️ DAY EDITION' : '🌙 LATE NIGHT';
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch (_) {
+      // Ignore storage errors
+    }
+    if (announce) {
+      showToast(isDark ? '🌙 LATE-NIGHT EDITION ENABLED!' : '☀️ CLASSIC DAY EDITION RESTORED!');
+    }
+  }
+
+  let initialTheme = 'light';
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') initialTheme = 'dark';
+  } catch (_) {}
+  applyTheme(initialTheme, false);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+  }
+
+  /* ==================== READER A− / A+ FONT CONTROLS ==================== */
+  const FONT_STORAGE_KEY = 'ttt_font_scale_v1';
+  const FONT_STEPS = [0.85, 0.92, 1.0, 1.12, 1.25, 1.4];
+  const fontDecBtn = document.getElementById('fontDecBtn');
+  const fontResetBtn = document.getElementById('fontResetBtn');
+  const fontIncBtn = document.getElementById('fontIncBtn');
+
+  let fontStepIdx = 2; // 1.0 (100%)
+  try {
+    const savedScale = parseFloat(localStorage.getItem(FONT_STORAGE_KEY) || '');
+    const matchIdx = FONT_STEPS.findIndex((v) => Math.abs(v - savedScale) < 0.02);
+    if (matchIdx !== -1) fontStepIdx = matchIdx;
+  } catch (_) {}
+
+  function applyReaderFontScale(idx, announce) {
+    fontStepIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, idx));
+    const scale = FONT_STEPS[fontStepIdx];
+    document.documentElement.style.setProperty('--reader-font-scale', String(scale));
+    const pct = Math.round(scale * 100);
+    if (fontResetBtn) fontResetBtn.textContent = `${pct}%`;
+    if (fontDecBtn) fontDecBtn.disabled = fontStepIdx === 0;
+    if (fontIncBtn) fontIncBtn.disabled = fontStepIdx === FONT_STEPS.length - 1;
+    try {
+      localStorage.setItem(FONT_STORAGE_KEY, String(scale));
+    } catch (_) {}
+    if (announce) {
+      showToast(`🔎 ARTICLE TEXT SIZE: ${pct}%`);
+    }
+  }
+
+  applyReaderFontScale(fontStepIdx, false);
+  if (fontDecBtn) fontDecBtn.addEventListener('click', () => applyReaderFontScale(fontStepIdx - 1, true));
+  if (fontResetBtn) fontResetBtn.addEventListener('click', () => applyReaderFontScale(2, true));
+  if (fontIncBtn) fontIncBtn.addEventListener('click', () => applyReaderFontScale(fontStepIdx + 1, true));
+
+  /* ==================== PWA INSTALL & OFFLINE SUPPORT ==================== */
+  const installAppBtn = document.getElementById('installAppBtn');
+  let deferredInstallPrompt = null;
+
+  if (installAppBtn) {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn.hidden = false;
+    });
+
+    installAppBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('📲 APP INSTALLED — READ TREMENDOUS NEWS ANYTIME!');
+        }
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+      showToast('📲 ADDED TO YOUR HOME SCREEN!');
+    });
+  }
+
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore registration errors in restricted contexts
+      });
+    });
+  }
+
+  window.addEventListener('offline', () => {
+    showToast('📡 OFFLINE MODE — READING CACHED EDITION!');
+  });
+
+  window.addEventListener('online', () => {
+    showToast('🌐 BACK ONLINE — FRESH EDITION READY!');
+  });
 
   // Support deep-linking to a section (?category=...) or modal (?modal=...) from awards.html
   try {

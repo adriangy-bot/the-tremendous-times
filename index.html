@@ -6,9 +6,23 @@
   <title>The Tremendous Times — The Best Newspaper. Everyone Says So.</title>
   <meta name="description" content="The Tremendous Times — 100% satirical U.S. broadsheet refreshed daily with 42 custom AI satire stories, fake classifieds, horoscopes, and open-licensed photos." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./images/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tremendous" />
   <link rel="canonical" href="https://adriangy-bot.github.io/the-tremendous-times/" />
   <link rel="alternate" type="application/rss+xml" title="The Tremendous Times — Daily Satire RSS" href="./rss.xml" />
   <meta name="theme-color" content="#08245c" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ttt_theme_v1') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Tremendous Times" />
   <meta property="og:title" content="The Tremendous Times — The Best Newspaper. Everyone Says So." />
@@ -45,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261222f" />
+  <link rel="stylesheet" href="./styles.css?v=20261222g" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -90,6 +104,8 @@
       <button type="button" class="primary-nav-link" data-open-modal="legalModal">VERY LEGAL &amp; VERY COOL</button>
       <span class="nav-star" aria-hidden="true">★</span>
       <button type="button" class="primary-nav-link" data-open-modal="aboutModal">ABOUT US (WE'RE THE BEST)</button>
+      <button type="button" class="primary-nav-link primary-nav-theme" id="themeToggleBtn" aria-pressed="false" title="Toggle Late-Night Dark Mode">🌙 LATE NIGHT</button>
+      <button type="button" class="primary-nav-link primary-nav-install" id="installAppBtn" hidden>📲 INSTALL APP</button>
       <button type="button" class="primary-nav-link primary-nav-cta" data-open-modal="subscribeModal">★ SUPPORT / DONATE</button>
     </div>
   </nav>
@@ -252,7 +268,14 @@
     <div class="modal-dialog modal-dialog--reader">
       <div class="reader-sticky-bar">
         <span class="reader-sticky-brand">★ THE TREMENDOUS TIMES</span>
-        <button type="button" class="reader-sticky-close" data-close-modal aria-label="Close article">✕ CLOSE</button>
+        <div class="reader-sticky-controls">
+          <div class="reader-font-controls" role="group" aria-label="Article text size">
+            <button type="button" class="reader-font-btn" id="fontDecBtn" title="Smaller text" aria-label="Decrease article text size">A−</button>
+            <button type="button" class="reader-font-btn reader-font-reset" id="fontResetBtn" title="Reset text size" aria-label="Reset article text size">100%</button>
+            <button type="button" class="reader-font-btn" id="fontIncBtn" title="Larger text" aria-label="Increase article text size">A+</button>
+          </div>
+          <button type="button" class="reader-sticky-close" data-close-modal aria-label="Close article">✕ CLOSE</button>
+        </div>
       </div>
       <div class="modal-header">
         <div>
@@ -484,6 +507,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./articles.js?v=20261222"></script>
-  <script src="./app.js?v=20261222e"></script>
+  <script src="./app.js?v=20261222g"></script>
 </body>
 </html>

@@ -659,5 +659,72 @@
     }
   });
 
+  /* ==================== LATE-NIGHT DARK MODE & PWA ==================== */
+  const THEME_STORAGE_KEY = 'ttt_theme_v1';
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode, announce) {
+    const isDark = mode === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0b1222' : '#08245c');
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = isDark ? '☀️ DAY EDITION' : '🌙 LATE NIGHT';
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch (_) {}
+    if (announce && typeof showToast === 'function') {
+      showToast(isDark ? '🌙 LATE-NIGHT EDITION ENABLED!' : '☀️ CLASSIC DAY EDITION RESTORED!');
+    }
+  }
+
+  let initialTheme = 'light';
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') initialTheme = 'dark';
+  } catch (_) {}
+  applyTheme(initialTheme, false);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+  }
+
+  const installAppBtn = document.getElementById('installAppBtn');
+  let deferredInstallPrompt = null;
+  if (installAppBtn) {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn.hidden = false;
+    });
+    installAppBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+  }
+
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   renderAwards();
 })();

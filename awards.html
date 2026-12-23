@@ -6,9 +6,23 @@
   <title>Hall of Tremendous Prizes &amp; Medals — The Tremendous Times</title>
   <meta name="description" content="Explore 147 completely fake, 100% self-certified prizes, gold medals, and historic trophies won by The Tremendous Times from 1776 to 2026." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./images/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tremendous" />
   <link rel="canonical" href="https://adriangy-bot.github.io/the-tremendous-times/awards.html" />
   <link rel="alternate" type="application/rss+xml" title="The Tremendous Times — Daily Satire RSS" href="./rss.xml" />
   <meta name="theme-color" content="#08245c" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ttt_theme_v1') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Tremendous Times" />
   <meta property="og:title" content="Hall of Tremendous Prizes &amp; Medals — 147 Fake Trophies" />
@@ -22,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261222f" />
+  <link rel="stylesheet" href="./styles.css?v=20261222g" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -54,6 +68,8 @@
       <a class="primary-nav-link" href="./index.html?modal=legalModal">VERY LEGAL &amp; VERY COOL</a>
       <span class="nav-star" aria-hidden="true">★</span>
       <a class="primary-nav-link" href="./index.html?modal=aboutModal">ABOUT US (WE'RE THE BEST)</a>
+      <button type="button" class="primary-nav-link primary-nav-theme" id="themeToggleBtn" aria-pressed="false" title="Toggle Late-Night Dark Mode">🌙 LATE NIGHT</button>
+      <button type="button" class="primary-nav-link primary-nav-install" id="installAppBtn" hidden>📲 INSTALL APP</button>
       <a class="primary-nav-link primary-nav-cta" href="./index.html?modal=subscribeModal">★ SUPPORT / DONATE</a>
     </div>
   </nav>
@@ -251,6 +267,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./awards.js?v=20261222d"></script>
+  <script src="./awards.js?v=20261222g"></script>
 </body>
 </html>
