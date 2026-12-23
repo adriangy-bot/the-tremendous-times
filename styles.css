@@ -3652,3 +3652,81 @@ html[data-theme="dark"] .donate-disclaimer-box {
   color: var(--ink);
 }
 
+/* Complete front-page card, classifieds, horoscope, archive, award & donate dark contrast fixes */
+html[data-theme="dark"] .card-headline,
+html[data-theme="dark"] .award-title,
+html[data-theme="dark"] .horoscope-sign-title,
+html[data-theme="dark"] .tier-name,
+html[data-theme="dark"] .special-banner-title {
+  color: #f6f1e4;
+}
+
+html[data-theme="dark"] .article-card:hover .card-headline,
+html[data-theme="dark"] .award-card:hover .award-title {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .card-excerpt {
+  color: var(--ink-body);
+}
+
+html[data-theme="dark"] .card-footer {
+  border-top-color: var(--border-light);
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .card-read-more {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .article-card:hover .card-read-more {
+  color: var(--gold-bright);
+}
+
+html[data-theme="dark"] .card-image-wrap,
+html[data-theme="dark"] .img-failed-placeholder {
+  background: #142038;
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .classified-ad,
+html[data-theme="dark"] .horoscope-card,
+html[data-theme="dark"] .empty-state {
+  background: var(--paper-warm);
+  border-color: var(--border-mid);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .horoscope-meta-pill {
+  background: #16233f;
+  border-color: var(--border-mid);
+  color: var(--ink-body);
+}
+
+html[data-theme="dark"] .award-modal-speech,
+html[data-theme="dark"] .archive-notice {
+  background: #16233f;
+  border-color: var(--border-mid);
+  border-left-color: var(--gold);
+  color: var(--ink-body);
+}
+
+html[data-theme="dark"] .archive-item.active {
+  background: #192949;
+  border-color: var(--gold);
+}
+
+html[data-theme="dark"] .archive-item-date {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .tier-card.selected {
+  background: #192949;
+  border-color: var(--gold);
+}
+
+html[data-theme="dark"] .donate-ack-row {
+  color: var(--ink-body);
+}
+
+
