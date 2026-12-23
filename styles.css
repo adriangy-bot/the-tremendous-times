@@ -316,7 +316,7 @@ a {
   white-space: nowrap;
   padding-left: 12px;
   will-change: transform;
-  animation: ticker-scroll 48s linear infinite;
+  animation: ticker-scroll 85s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
