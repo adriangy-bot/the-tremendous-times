@@ -91,6 +91,7 @@ jobs:
               `- **Edition:** ${ed.dateLabel || ed.dateKey}`,
               `- **Provider:** \`${ed.provider}\` (${ed.aiArticlesGenerated || 0} / ${ed.totalArticles} custom AI-written stories)`,
               `- **Copyright-Safe Photos:** ${ed.copyrightSafePhotos || 0} / ${ed.totalArticles} open-licensed Wikimedia Commons photos`,
+              ...(ed.photoVerification ? [`- **Photo Double-Check:** ${ed.photoVerification.checked} checked, ${ed.photoVerification.swapped} auto-swapped, ${ed.photoVerification.remainingFlagged} remaining flagged`] : []),
               `- **Average Length:** ~${ed.avgWordsPerArticle} words/article`,
               `- **Live Site:** https://adriangy-bot.github.io/the-tremendous-times/`
             ];

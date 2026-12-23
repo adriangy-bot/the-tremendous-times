@@ -10,7 +10,13 @@
     "totalArticles": 42,
     "avgWordsPerArticle": 429,
     "photoLicenseMode": "wikimedia-open-license",
-    "copyrightSafePhotos": 42
+    "copyrightSafePhotos": 42,
+    "photoVerification": {
+      "checked": 42,
+      "flaggedInitial": 13,
+      "swapped": 14,
+      "remainingFlagged": 0
+    }
   },
   "categories": [
     {
@@ -131,12 +137,12 @@
       "date": "DEC 23, 2026",
       "byline": "Brenda Ledger, Real Estate Realist",
       "readTime": "4 MIN READ",
-      "photoQuery": "historic federal building exterior",
+      "photoQuery": "American Red Cross headquarters Washington",
       "photoFallbackQuery": "classical architecture columns",
-      "image": "./images/photos/old-federal-building-in-victoria-tex-9687dc034853.jpg",
+      "image": "./images/photos/headquarter-red-cross-washington-03-8c6f354a276d.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Jim Evans · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "This three-story building with full basement was formally occupied on January 1, 1913. It served as Victoria’s post office and U. S. dis­trict… — Photo by Jim Evans (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Burkhard Mücke · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "Headquarter of Red Cross in Washington — Photo by Burkhard Mücke (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "CBS News",
       "sourceUrl": "https://www.cbsnews.com/news/red-cross-dc-headquaters-trump-administration/",
       "newsPeg": "CBS News (DEC 23, 2026): Trump confirms deal to sell Red Cross headquarters to his library",
@@ -159,7 +165,7 @@
       ],
       "imageLicense": "CC BY-SA 4.0",
       "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Old_Federal_Building_in_Victoria,_Texas.jpg"
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Headquarter_Red_Cross_Washington_03.jpg"
     },
     {
       "id": "tn-3",
@@ -250,10 +256,10 @@
       "readTime": "4 MIN READ",
       "photoQuery": "television broadcast studio",
       "photoFallbackQuery": "corporate office building",
-      "image": "./images/photos/edificio-sede-sic-pa-o-de-arcos-2-f388e3e71b2c.jpg",
+      "image": "./images/photos/bbc-television-studios-bangor-153975-4ef9770c3d67.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Vrsooo · CC0 (Public Domain) (Wikimedia Commons)",
-      "imageCaption": "SIC and Grupo Impresa headquarters in Paço de Arcos, Lisbon, Portugal — Photo by Vrsooo (CC0 (Public Domain), via Wikimedia Commons).",
+      "imageSource": "Photo: Geoff Charles · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "BBC television studios Bangor — Photo by Geoff Charles (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "The Hill",
       "sourceUrl": "https://thehill.com/homenews/administration/6297974-fox-wall-street-journal-vance/",
       "newsPeg": "The Hill (DEC 23, 2026): Vance faces hurdles to winning Rupert Murdoch media primary",
@@ -274,9 +280,9 @@
         "In Cincinnati, local voter Brenda Klink shrugs at the spectacle. “I thought he was supposed to be running the government, not auditioning for a spot on a show about angry people yelling at each other in the dark,” she remarked, while tuning her television to a channel that plays nothing but static. “It’s all very theatrical, but I’m mostly just worried about the price of eggs, which aren’t featured in any of these segments.”",
         "By Tuesday, reports surfaced that Vance had successfully improved his performance by adopting a 'deeply confused' squint that the Murdoch team found incredibly persuasive. He is now scheduled for a follow-up interview where he will be required to wear a suit made entirely of ticker tape to prove his devotion to the market. The Vice President’s office declined to comment, citing a mandatory NDA regarding the number of times he has had to say the word 'populism' in front of a mirror."
       ],
-      "imageLicense": "CC0 (Public Domain)",
-      "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Sede_-_SIC_(Pa%C3%A7o_de_Arcos)_2.jpg"
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:BBC_television_studios_Bangor_(1539756).jpg"
     },
     {
       "id": "tn-6",
@@ -287,12 +293,12 @@
       "date": "DEC 23, 2026",
       "byline": "Chip Diplomacy, Global Relations & Appetizers Desk",
       "readTime": "4 MIN READ",
-      "photoQuery": "luxury mansion interior",
+      "photoQuery": "Mar-a-Lago Palm Beach",
       "photoFallbackQuery": "resort building exterior",
-      "image": "./images/photos/palm-beach-county-park-lantana-airpo-ffccb4605b84.jpg",
+      "image": "./images/photos/mar-a-lago-palm-beach-florida-united-7da3ea47749d.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Don Ramey Logan · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Palm Beach County Park Lantana Airport, west Palm Beach Florida USA: photo Don Ramey Logan — Photo by Don Ramey Logan (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: J. Cook for US National Park Service · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Mar-A-Lago, Palm Beach, Florida, United States - Exterior, March 1999 — Photo by J. Cook for US National Park Service (Public Domain, via Wikimedia Commons).",
       "sourceName": "NBC News",
       "sourceUrl": "https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864",
       "newsPeg": "NBC News (DEC 23, 2026): Eisenkot calls Trump 'the best friend of Israel' at Mar-a-Lago meeting",
@@ -313,9 +319,9 @@
         "In Palm Beach, resident Jerry O’Shea, who was mowing his lawn near the estate, said the whole thing seemed perfectly reasonable. “I don't know much about Hezbollah, but I do know that you shouldn't put a cheap lamp in an expensive house,” O'Shea said, wiping sweat from his brow. “If they can agree on decor, they can probably agree on who gets to keep the most important stuff. It’s basically just real estate with higher stakes.”",
         "As the meeting concluded, President Trump handed the Prime Minister a custom-made pen that had a smaller version of the same pen attached to it. The two parted ways with a firm handshake, promising to call each other as soon as they found a good upholsterer. Staffers later confirmed that the Middle East peace plan was written on the back of a cocktail napkin that was promptly misplaced near the pool, but everyone agrees the vibes were 'tremendously, impossibly shiny'."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Palm_Beach_County_Park_Lantana_Airport_by_Don_Ramey_Logan.jpg"
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Mar-A-Lago,_Palm_Beach,_Florida,_United_States_-_Exterior,_March_1999.jpg"
     },
     {
       "id": "tn-7",
@@ -443,12 +449,12 @@
       "date": "DEC 23, 2026",
       "byline": "Gunter Von Syntax, Senior Semantics Correspondent",
       "readTime": "4 MIN READ",
-      "photoQuery": "New York City library interior",
+      "photoQuery": "New York Public Library",
       "photoFallbackQuery": "Empty office building corridor",
-      "image": "./images/photos/new-york-city-new-york-usa-manhattan-e20ccf978259.jpg",
+      "image": "./images/photos/new-york-public-library-main-branch--30d055927507.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Dietmar Rabich · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Car park in New York City , New York, USA — Photo by Dietmar Rabich (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: ajay_suresh · CC BY 2.0 (Wikimedia Commons)",
+      "imageCaption": "New York Public Library- Main Branch — Photo by ajay_suresh (CC BY 2.0, via Wikimedia Commons).",
       "sourceName": "The New York Times Opinion",
       "sourceUrl": "https://www.nytimes.com/2026/12/23/opinion/liang-jiecai-jacky-language.html",
       "newsPeg": "The New York Times Opinion (DEC 23, 2026): What My Father Taught Me About Liang Jiecai",
@@ -469,9 +475,9 @@
         "In Poughkeepsie, local resident Brenda Miller expressed confusion while trying to read Pringle’s latest column. “I thought I was reading about a guy’s dad, but now I’m pretty sure it’s just a treatise on why he doesn’t have to pay his taxes. It’s very moving, I guess, if you’re into people making up words to avoid being held accountable for their weekend plans.”",
         "Pringle is reportedly currently at work on a follow-up piece titled ‘The Silence of the Dad,’ in which he plans to spend six pages describing how his father’s inability to find the remote changed the trajectory of human history. He expects the piece to win a Pulitzer for its brave refusal to mention a single actual fact."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Manhattan_--_2012_--_6703.jpg"
+      "imageLicense": "CC BY 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Main_Branch_(51396225599).jpg"
     },
     {
       "id": "po-2",
@@ -560,12 +566,12 @@
       "date": "DEC 23, 2026",
       "byline": "Chip Barnaby, Senior Liaison to the Inevitable",
       "readTime": "4 MIN READ",
-      "photoQuery": "urban barbershop storefront",
+      "photoQuery": "Pete Buttigieg",
       "photoFallbackQuery": "city street corner",
-      "image": "./images/photos/shops-at-a-street-corner-near-the-lo-b30cd369a117.jpg",
+      "image": "./images/photos/us-capitol-east-side-6cc448a044c7.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Wilfredo Rodríguez (Wilfredor) · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Shops in old stone and brick buildings at a street corner near the Louis S. St-Laurent Building and Parc Montmorency, in the Upper Town of Old Quebec.… — Photo by Wilfredo Rodríguez (Wilfredor) (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Martin Falbisoner · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "\"Capitol Hill\" — Photo by Martin Falbisoner (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "Politico",
       "sourceUrl": "https://www.politico.com/news/2026/12/22/buttigieg-south-carolina-president-2028-01224483",
       "newsPeg": "Politico (DEC 23, 2026): The electoral weakness Buttigieg is working to shore up",
@@ -586,9 +592,9 @@
         "\"I was just trying to get a trim and suddenly this guy in a crisp polo starts explaining the federal highway funding formula while dipping a pickle in mustard,\" said local resident Gary Higgins of Toledo, Ohio. \"I didn't ask for a lecture on traffic patterns, but he did finish his sandwich with remarkable speed. I guess he’s got the stamina for the White House, even if he’s a bit messy.\"",
         "As the tour continues, the campaign is reportedly looking into other 'regular guy' activities, including standing in line at a DMV for the sheer joy of it. Should the barbershop strategy fail to resonate, insiders suggest Buttigieg may pivot to standing in a grocery store aisle and squinting at a box of cereal until he is deemed sufficiently relatable by the national media cycle."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Shops_at_a_street_corner_near_the_Louis_S._St-Laurent_Building,_Old_Quebec.jpg"
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG"
     },
     {
       "id": "po-5",
@@ -755,12 +761,12 @@
       "date": "DEC 23, 2026",
       "byline": "Brenda Bureaucrat, Hype Control Specialist",
       "readTime": "4 MIN READ",
-      "photoQuery": "semiconductor wafer cleanroom",
+      "photoQuery": "Nvidia GPU",
       "photoFallbackQuery": "modern office building glass",
-      "image": "./images/photos/7-philips-headquarters-office-buildi-172449529f3c.jpg",
+      "image": "./images/photos/nvidia-gpu-and-passive-cooled-vram-690f8bb5e023.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: The Chroniclers · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "The Philips Headquarters is a four story office building designed by The Bureau D’Etudes Henri Chomette (BEHC), who had offices located in Paris… — Photo by The Chroniclers (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Brett Samuel · CC BY-SA 2.0 (Wikimedia Commons)",
+      "imageCaption": "Nvidia-GPU and passive cooled VRAM — Photo by Brett Samuel (CC BY-SA 2.0, via Wikimedia Commons).",
       "sourceName": "NPR Economy",
       "sourceUrl": "https://www.npr.org/2026/12/22/nx-s1-6078543-e1/nvidia-to-hire-first-ever-compliance-officer-after-scandal",
       "newsPeg": "NPR Economy (DEC 23, 2026): Nvidia to hire first-ever compliance officer after scandal",
@@ -781,9 +787,9 @@
         "In a small town in rural Montana, retired schoolteacher Mildred Higgins shared her thoughts on the news while tending to her garden. “I don't know who this Nvidia fellow is, but if he needs a compliance officer, maybe he should hire my grandson. The boy can find a reason to complain about literally anything, from the temperature of his soup to the specific shade of blue on his homework folder. That’s real compliance.”",
         "As the newly minted officer begins their first week, the company has promised that all future operations will be conducted with the utmost transparency, provided that transparency doesn’t reveal anything about their secret underground mountain of chips. It remains a mystery whether the new hire will actually change anything, but at least the boardroom now has someone to blame when the next software update accidentally gains sentience."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:7._Philips_Headquarters_Office_Building,_Addis_Abeba._View_of_Verenda_showing_the_bush-hammered_concrete_columns_and_aluminium_framed_clear_glass_curtain_wall.jpg"
+      "imageLicense": "CC BY-SA 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Nvidia-GPU_and_passive_cooled_VRAM.jpg"
     },
     {
       "id": "ec-4",
@@ -833,12 +839,12 @@
       "date": "DEC 23, 2026",
       "byline": "Penny Pincher, Bureau of Excessive Consumption Reporter",
       "readTime": "4 MIN READ",
-      "photoQuery": "shopping mall crowd",
+      "photoQuery": "shopping mall Christmas",
       "photoFallbackQuery": "busy retail street",
-      "image": "./images/photos/food-and-retail-busyness-lisbon-5434-947254f2131a.jpg",
+      "image": "./images/photos/2024-christmas-tree-ashley-park-shop-dc33f8e9bbb7.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: londonexpat · CC BY-SA 2.0 (Wikimedia Commons)",
-      "imageCaption": "Food and Retail Busyness; Lisbon — Photo by londonexpat (CC BY-SA 2.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Mjrmtg · CC0 (Public Domain) (Wikimedia Commons)",
+      "imageCaption": "Christmas tree, Ashley Park shopping mall, Newnan, Coweta County, Georgia — Photo by Mjrmtg (CC0 (Public Domain), via Wikimedia Commons).",
       "sourceName": "PBS Economy",
       "sourceUrl": "https://www.pbs.org/newshour/economy/holiday-spending-is-up-at-a-surprising-pace-despite-economic-pressures",
       "newsPeg": "PBS Economy (DEC 23, 2026): Holiday spending is up at a surprising pace despite economic pressures",
@@ -859,9 +865,9 @@
         "In Des Moines, local father Greg Henderson was seen loading his fourth oversized lawn sleigh into a subcompact car. “The economy is tough, sure, but I saw a reindeer that wiggles its ears to a jazz version of 'Jingle Bells', and I knew I had to take out a second mortgage to make it mine,” Henderson stated, looking directly into the middle distance.",
         "Economists are hailing the movement as 'The Great Consumption,' noting that if everyone just keeps buying things they don't need, the recession will eventually get bored and move to another country. As long as the lights on the lawn stay bright, the underlying rot of the fiscal system remains pleasantly obscured. The holiday shopping season remains a resounding success for both creditors and plastic manufacturers everywhere."
       ],
-      "imageLicense": "CC BY-SA 2.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Food_and_Retail_Busyness;_Lisbon_(54348364810).jpg"
+      "imageLicense": "CC0 (Public Domain)",
+      "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:2024_Christmas_tree,_Ashley_Park_shopping_mall,_Newnan.jpg"
     },
     {
       "id": "ec-6",
@@ -872,12 +878,12 @@
       "date": "DEC 23, 2026",
       "byline": "Hurricane Hattie, Meteorological Chaos Correspondent",
       "readTime": "4 MIN READ",
-      "photoQuery": "snow covered airport tarmac",
+      "photoQuery": "snowy airport runway",
       "photoFallbackQuery": "winter storm highway",
-      "image": "./images/photos/secretary-kerry-walks-across-snowy-t-fd309529cd94.jpg",
+      "image": "./images/photos/sumburgh-airport-img-6687-1645111563-323a5016042e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: U.S. Department of State · Public Domain (Wikimedia Commons)",
-      "imageCaption": "U.S. Secretary of State John Kerry walks across the snow-covered airport tarmac after arriving in Kyiv, Ukraine, on February 5, 2015, for meetings with… — Photo by U.S. Department of State (Public Domain, via Wikimedia Commons).",
+      "imageSource": "Photo: Ronnie Robertson · CC BY-SA 2.0 (Wikimedia Commons)",
+      "imageCaption": "A snowy day at Sumburgh — Photo by Ronnie Robertson (CC BY-SA 2.0, via Wikimedia Commons).",
       "sourceName": "CBS News",
       "sourceUrl": "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/",
       "newsPeg": "CBS News (DEC 23, 2026): Cross-country storm threatens holiday travel ahead of Christmas",
@@ -898,9 +904,9 @@
         "In Minneapolis, traveler Sarah Jenkins was found sitting on her suitcase near a gate that had been inactive since Tuesday. “Honestly, it’s the most relaxing Christmas I’ve had in years,” she whispered, clutching a bag of lukewarm pretzels. “If I were home, I’d be arguing about the price of ham. Instead, I am staring at a flickering arrivals board and contemplating the futility of human ambition.”",
         "The storm is expected to linger for several days, ensuring that most people remain exactly where they are—which, ironically, is the safest place to be. Industry experts are already looking ahead to next year’s holiday season, suggesting that airlines should simply automate the cancellation process to trigger when the first snowflake touches the ground. It is the most efficient, and coldest, business model ever conceived."
       ],
-      "imageLicense": "Public Domain",
-      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Walks_Across_Snowy_Tarmac_After_Arriving_in_Ukraine_for_Government_Meetings_(15826371924).jpg"
+      "imageLicense": "CC BY-SA 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Sumburgh_Airport_IMG_6687_(16451115632).jpg"
     },
     {
       "id": "wn-1",
@@ -950,12 +956,12 @@
       "date": "DEC 23, 2026",
       "byline": "General T. D. Clueless, Conflict Resolution Desk",
       "readTime": "4 MIN READ",
-      "photoQuery": "United States Capitol exterior",
+      "photoQuery": "US Department of State",
       "photoFallbackQuery": "Government building exterior",
-      "image": "./images/photos/government-building-rockhampton1-3614bae0adbb.jpg",
+      "image": "./images/photos/pentagon-city-va-pentagon-from-penta-9b66f5a4a8e4.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: RegionalQueenslander · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "A building consisting of numerous state government offices at 209 Bolsover Street in the regional Australian city of Rockhampton, Queensland. — Photo by RegionalQueenslander (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Jrozwado · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference… — Photo by Jrozwado (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "NPR World",
       "sourceUrl": "https://www.npr.org/2026/12/23/nx-s1-6089887/trump-eisenkot",
       "newsPeg": "NPR World (DEC 23, 2026): Trump says he and Israel's Eisenkot have 'no immediate plan' for new military action against Iran",
@@ -978,7 +984,7 @@
       ],
       "imageLicense": "CC BY-SA 4.0",
       "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Government_building_Rockhampton1.jpg"
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Pentagon_City,_VA_-_Pentagon_from_Pentagon_City_Commercial_District.jpg"
     },
     {
       "id": "wn-3",
@@ -1145,12 +1151,12 @@
       "date": "DEC 23, 2026",
       "byline": "Chip Gritt, Senior Myth-Correction Specialist",
       "readTime": "4 MIN READ",
-      "photoQuery": "Hollywood Boulevard Walk of Fame",
+      "photoQuery": "Clint Eastwood",
       "photoFallbackQuery": "California film studio lot",
-      "image": "./images/photos/hans-zimmer-star-hollywood-walk-of-f-0ff0842777d1.jpg",
+      "image": "./images/photos/clint-eastwood-visits-mcb-camp-pendl-920580bbcd92.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: YosemiteYamper · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Hans Zimmer's Motion Pictures star on the Hollywood Walk of Fame at 6908 Hollywood Boulevard in Los Angeles, California, United States. The star was… — Photo by YosemiteYamper (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Lance Cpl. Melissa I. Ugalde · Public Domain (Wikimedia Commons)",
+      "imageCaption": "U.S. Marine Corps Col. Richard T. Anderson, commanding officer, Marine Corps Air Station Camp Pendleton and U.S. Marine Corps Col. Jeffrey C. Holt,… — Photo by Lance Cpl. Melissa I. Ugalde (Public Domain, via Wikimedia Commons).",
       "sourceName": "The New York Times",
       "sourceUrl": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-career-acting-characters.html",
       "newsPeg": "The New York Times (DEC 23, 2026): Clint Eastwood Challenged American Myths and Reality Throughout His Career",
@@ -1171,9 +1177,9 @@
         "In Topeka, Kansas, lifelong fan Gary Blather, 64, claimed the revelations changed nothing. \"I don't care if he’s a hologram or a pile of sand held together by grit,\" Blather said while aggressively narrowing his eyes at a local mailman. \"He taught me that if you stand perfectly still and say nothing for long enough, people will eventually just give you whatever you want. That’s the American way.\"",
         "As the final screening concluded, critics noted that the theater had mysteriously emptied itself, leaving only a lingering smell of stale whiskey and the faint sound of a harmonica. The industry now faces the daunting task of finding a new lead actor who can portray 'Aggressive Contemplation' without needing a script, a director, or a pulse to keep the audience enthralled for a standard two-hour runtime."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Hans_Zimmer_star,_Hollywood_Walk_of_Fame.jpg"
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_visits_MCB_Camp_Pendleton_(1).jpg"
     },
     {
       "id": "wn-8",
@@ -1184,12 +1190,12 @@
       "date": "DEC 23, 2026",
       "byline": "Brenda Bureau, International Diplomacy Correspondent",
       "readTime": "4 MIN READ",
-      "photoQuery": "White House West Wing exterior",
+      "photoQuery": "White House South Lawn",
       "photoFallbackQuery": "Washington DC federal government buildings",
-      "image": "./images/photos/barack-obama-and-valerie-jarrett-in--f58ed7f4682c.jpg",
+      "image": "./images/photos/exterior-of-the-united-states-depart-4cfa9ec55324.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: White House ( Pete Souza ) / Maison Blanche ( Pet… · Public Domain (Wikimedia Commons)",
-      "imageCaption": "President Barack Obama and Senior Advisor valerie Jarret chat outside the Oval Office in the West Wing corridor, White House. On the screen, this… — Photo by White House ( Pete Souza ) / Maison Blanche ( Pet… (Public Domain, via Wikimedia Commons).",
+      "imageSource": "Photo: U.S. Department of State · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Exterior of the U.S. Department of State Harry S. Truman Building, Washington, D.C., May 2024. (Official State Department photo by Linda D. Epstein) — Photo by U.S. Department of State (Public Domain, via Wikimedia Commons).",
       "sourceName": "BBC News",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
       "newsPeg": "BBC News (DEC 23, 2026): No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
@@ -1212,7 +1218,7 @@
       ],
       "imageLicense": "Public Domain",
       "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Barack_Obama_and_Valerie_Jarrett_in_the_West_Wing_corridor.jpg"
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_United_States_Department_of_State_Harry_S._Truman_Building,_Washington,_D.C.,_spring_2024_-_15.jpg"
     },
     {
       "id": "wn-9",
@@ -1225,10 +1231,10 @@
       "readTime": "4 MIN READ",
       "photoQuery": "Semiconductor manufacturing cleanroom",
       "photoFallbackQuery": "Microchip production factory interior",
-      "image": "./images/photos/20250603-dresden-european-semiconduc-095196a1702a.jpg",
+      "image": "./images/photos/clean-room-c2cabb4c7929.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Bybbisch94 · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Dresden.European Semiconductor Manufacturing Company — Photo by Bybbisch94 (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Uploaded by Duk 08:45, 16 Feb 2005 (UTC) · Public Domain (Wikimedia Commons)",
+      "imageCaption": "Clean room of a semiconductor manufacturing — Photo by Uploaded by Duk 08:45, 16 Feb 2005 (UTC) (Public Domain, via Wikimedia Commons).",
       "sourceName": "NPR World",
       "sourceUrl": "https://www.npr.org/2026/12/22/g-s1-160810/china-warns-of-countermeasures-if-u-s-enacts-congress-ai-export-controls",
       "newsPeg": "NPR World (DEC 23, 2026): China warns of countermeasures if U.S. enacts Congress' AI export controls",
@@ -1249,9 +1255,9 @@
         "In Austin, Texas, software engineer Mark Byte, 28, stood before his computer, which was currently refusing to render anything more complex than a gray box. \"It’s rough, man. I tried to generate a photo of a dog eating a burrito, and the server sent me a picture of an ASCII cat holding a sign that just says 'TRY HARDER.' I don't know how I'm supposed to build the future of civilization with these restrictions.\"",
         "As the trade war escalates, the tech sector is bracing for the 'Dark Ages of Analog,' where companies might actually have to release products that have been tested for more than three seconds. The situation remains fluid, pending the outcome of a high-stakes standoff between a group of Chinese microchip engineers and a group of American regulators who still aren't entirely sure if 'The Cloud' is a weather phenomenon or a giant hard drive in the sky."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:20250603.Dresden.European_Semiconductor_Manufacturing_Company.-013.jpg"
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Clean_room.jpg"
     },
     {
       "id": "fn-1",

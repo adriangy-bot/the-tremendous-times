@@ -50,7 +50,123 @@ const DERIVATIVE_RE =
   /\b(derivative work|cropped|retouched|colorized|edited version|adjusted|re-?upload|copy of)\b/i;
 
 const UNSUITABLE_PHOTO_RE =
-  /\b(gunfire|terrorist|terrorism|terror attack|shooting|shot dead|fleeing|casualties|victims?|funeral|pay tribute|memorial service|killed|dead body|corpse|shellfire|nanking|massacre|bombing|explosion|wounded|bloodshed|cemetery|grave|coffin|mourn(?:ers|ing)|hostage|riot(?:s|ing)?|protest(?:ers?|ing)?|demonstrat(?:ion|ors?|ing)|pro-palestin\w*|gaza|hamas|intifada|rally|rallies|picket(?:ing|ers?)?|boycott|activists?|marchers?|placard|sit-in|vigil)\b/i;
+  /\b(gunfire|terrorist|terrorism|terror attack|shooting|shot dead|fleeing|casualties|victims?|funeral|pay tribute|memorial service|killed|dead body|corpse|shellfire|nanking|massacre|bombing|explosion|wounded|bloodshed|cemetery|grave|coffin|mourn(?:ers|ing)|hostage|riot(?:s|ing)?|protest(?:ers?|ing)?|demonstrat(?:ion|ors?|ing)|pro-palestin\w*|gaza|hamas|intifada|rally|rallies|picket(?:ing|ers?)?|boycott|activists?|marchers?|placard|sit-in|vigil|car park|parking garage|parking lot)\b/i;
+
+// Known named individuals who frequently appear in Wikimedia landmark/event photos.
+// Reject a photo showing any of these people unless their surname appears in the story's newsPeg.
+const NAMED_PEOPLE_GUARD = [
+  { name: 'Barack Obama', photoRe: /\b(barack\s+obama|obama)\b/i, storyRe: /\bobama\b/i },
+  { name: 'Valerie Jarrett', photoRe: /\bvalerie\s+jarrett?\b/i, storyRe: /\bjarrett?\b/i },
+  { name: 'John Kerry', photoRe: /\b(john|secretary)[\s_-]+kerry\b/i, storyRe: /\bkerry\b/i },
+  { name: 'Antony Blinken', photoRe: /\b(antony\s+blinken|blinken)\b/i, storyRe: /\bblinken\b/i },
+  { name: 'Joe Biden', photoRe: /\b(joe\s+biden|biden)\b/i, storyRe: /\bbiden\b/i },
+  { name: 'Kamala Harris', photoRe: /\bkamala\s+harris\b/i, storyRe: /\bharris\b/i },
+  { name: 'Hillary Clinton', photoRe: /\bhillary\s+clinton\b/i, storyRe: /\bclinton\b/i },
+  { name: 'George W. Bush', photoRe: /\bgeorge\s+w\.?\s+bush\b/i, storyRe: /\bbush\b/i },
+  { name: 'Mike Pence', photoRe: /\bmike\s+pence\b/i, storyRe: /\bpence\b/i },
+  { name: 'Emmanuel Macron', photoRe: /\bemmanuel\s+macron\b/i, storyRe: /\bmacron\b/i },
+  { name: 'Volodymyr Zelenskyy', photoRe: /\bzelenskyy?\b/i, storyRe: /\bzelenskyy?\b/i },
+  { name: 'Vladimir Putin', photoRe: /\bputin\b/i, storyRe: /\bputin\b/i },
+  { name: 'Xi Jinping', photoRe: /\bxi\s+jinping\b/i, storyRe: /\b(xi\s+jinping|china|chinese)\b/i },
+  { name: 'Hans Zimmer', photoRe: /\bhans\s+zimmer\b/i, storyRe: /\bzimmer\b/i },
+];
+
+// Foreign cities/countries that should never appear on unrelated U.S./other-country stories
+const FOREIGN_PLACE_GUARD = [
+  { label: 'Portugal / Lisbon', photoRe: /\b(lisbon|lisboa|portugal|paço de arcos)\b/i, storyRe: /\b(portugal|portuguese|lisbon|lisboa)\b/i },
+  { label: 'Rockhampton, Australia', photoRe: /\b(rockhampton|queensland|australia)\b/i, storyRe: /\b(australia|australian|rockhampton|sydney|melbourne)\b/i },
+  { label: 'Russia / Moscow', photoRe: /\b(moscow|russian white house|kremlin|st\.?\s*petersburg|russia)\b/i, storyRe: /\b(russia|russian|moscow|kremlin|putin)\b/i },
+  { label: 'Ukraine / Kyiv', photoRe: /\b(kyiv|kiev|ukraine|ternopil)\b/i, storyRe: /\b(ukraine|ukrainian|kyiv|kiev|zelensky)\b/i },
+  { label: 'Ottawa, Canada', photoRe: /\b(ottawa|parliament hill|st-laurent)\b/i, storyRe: /\b(canada|canadian|ottawa)\b/i },
+  { label: 'Bali / Indonesia', photoRe: /\b(bali|indonesia|jakarta)\b/i, storyRe: /\b(bali|indonesia|indonesian)\b/i },
+  { label: 'Morocco / Rabat', photoRe: /\b(morocco|rabat|maghrib)\b/i, storyRe: /\b(morocco|moroccan|rabat)\b/i },
+  { label: 'Bangladesh / Sylhet', photoRe: /\b(bangladesh|sylhet|dhaka|tamabil)\b/i, storyRe: /\b(bangladesh|dhaka)\b/i },
+  { label: 'Copenhagen / Denmark', photoRe: /\b(copenhagen|denmark|fælledparken|uefa euro)\b/i, storyRe: /\b(denmark|danish|copenhagen|uefa)\b/i },
+  { label: 'Germany / Münster / Dresden', photoRe: /\b(münster|munster|dresden|berlin|germany)\b/i, storyRe: /\b(germany|german|berlin|dresden|munich|europe|eu)\b/i },
+  { label: 'Tokyo, Japan', photoRe: /\b(tokyo\s+tower)\b/i, storyRe: /\b(japan|japanese|tokyo)\b/i },
+];
+
+// Major corporate brands that must not appear in stories about a different company
+const COMPANY_BRAND_GUARD = [
+  { name: 'Philips', photoRe: /\bphilips\b/i, storyRe: /\bphilips\b/i },
+  { name: 'Siemens', photoRe: /\bsiemens\b/i, storyRe: /\bsiemens\b/i },
+  { name: 'Samsung', photoRe: /\bsamsung\b/i, storyRe: /\bsamsung\b/i },
+  { name: 'Cummins', photoRe: /\bcummins\b/i, storyRe: /\bcummins\b/i },
+];
+
+const WALK_OF_FAME_RE = /\b(walk of fame|hollywood boulevard.*star|star.*hollywood boulevard)\b/i;
+
+/**
+ * Deterministic double-check rule: verifies a candidate Wikimedia photo
+ * title/caption does NOT show the wrong celebrity, politician, Walk of Fame star,
+ * foreign country, rival company, car park, or unrelated protest.
+ */
+export function auditArticlePhotoMatch({ newsPeg = '', headline = '', photoQuery = '', image = '', imageCaption = '', fileTitle = '' }) {
+  const storyHay = `${newsPeg} ${photoQuery}`.trim();
+  const storyLower = storyHay.toLowerCase();
+  const photoHay = `${fileTitle} ${image} ${imageCaption}`.trim();
+  const reasons = [];
+
+  if (!image) {
+    reasons.push('missing-image');
+    return { ok: false, reasons };
+  }
+
+  // 1. Walk of Fame stars almost always show the WRONG celebrity unless the name matches
+  if (WALK_OF_FAME_RE.test(photoHay)) {
+    const starOwnerMatch = photoHay.match(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})(?:'s)?\s+(?:motion pictures\s+)?star\b/) ||
+      photoHay.match(/hollywood[\s_-]+boulevard[,\s_-]+([A-Za-z]+[\s_-]+[A-Za-z]+)/i);
+    if (!starOwnerMatch) {
+      reasons.push('unverified-walk-of-fame-star');
+    } else {
+      const ownerTokens = starOwnerMatch[1].toLowerCase().split(/[\s_-]+/).filter((t) => t.length >= 4);
+      const matchesStory = ownerTokens.length > 0 && ownerTokens.every((t) => storyLower.includes(t));
+      if (!matchesStory) reasons.push(`wrong-walk-of-fame-star:${starOwnerMatch[1]}`);
+    }
+  }
+
+  // 2. Named politicians / celebrities guard
+  for (const person of NAMED_PEOPLE_GUARD) {
+    if (person.photoRe.test(photoHay) && !person.storyRe.test(storyHay)) {
+      reasons.push(`wrong-person:${person.name}`);
+    }
+  }
+
+  // 3. Unrelated foreign place guard
+  for (const place of FOREIGN_PLACE_GUARD) {
+    if (place.photoRe.test(photoHay) && !place.storyRe.test(storyHay)) {
+      reasons.push(`wrong-place:${place.label}`);
+    }
+  }
+
+  // 4. Rival corporate brand guard
+  for (const brand of COMPANY_BRAND_GUARD) {
+    if (brand.photoRe.test(photoHay) && !brand.storyRe.test(storyHay)) {
+      reasons.push(`wrong-company:${brand.name}`);
+    }
+  }
+
+  // 5. Unrelated protest / car park guard
+  if (/\b(protest|demonstrat|pro-palestin|gaza|hamas|rally|picket)\b/i.test(photoHay) &&
+      !/\b(protest|demonstrat|palestin|gaza|hamas|rally|picket)\b/i.test(storyHay)) {
+    reasons.push('unrelated-protest-photo');
+  }
+  if (/\b(car park|parking garage|parking lot)\b/i.test(photoHay) &&
+      !/\b(park(?:ing)?|garage|traffic)\b/i.test(storyHay)) {
+    reasons.push('unrelated-parking-photo');
+  }
+  if (/\b(turkeys?|thanksgiving)\b/i.test(photoHay) &&
+      !/\b(turkeys?|thanksgiving|pardon)\b/i.test(storyHay)) {
+    reasons.push('unrelated-turkey-photo');
+  }
+
+  // 6. Specific historical Texas post office shouldn't masquerade as Washington DC Red Cross HQ
+  if (/victoria-tex/i.test(photoHay) && !/\bvictoria\b/i.test(storyHay)) {
+    reasons.push('wrong-place:Victoria, Texas');
+  }
+
+  return { ok: reasons.length === 0, reasons };
+}
 
 const STOP_TOKENS = new Set([
   'file', 'jpg', 'jpeg', 'png', 'the', 'and', 'for', 'with', 'from', 'into', 'over',
@@ -649,11 +765,12 @@ export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity, searchW
  *   6. backupQueries (strictly capped at max 2 uses per backup query per edition)
  *   7. relaxed safety net (exact file & stem dedup only, backup max 3/edition)
  */
-export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '', aiPhotoQueries = [], rootDir, usedFiles, dedupState }) {
+export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '', aiPhotoQueries = [], rootDir, usedFiles, dedupState, excludeFiles }) {
   const state = dedupState || (usedFiles && usedFiles.files ? usedFiles : createPhotoDedupState());
   if (usedFiles instanceof Set) {
     for (const f of usedFiles) state.files.add(f);
   }
+  const excluded = excludeFiles instanceof Set ? excludeFiles : new Set();
 
   const photosDir = path.join(rootDir, 'images', 'photos');
   const combinedAiQueries = [...(Array.isArray(aiPhotoQueries) ? aiPhotoQueries : []), aiPhotoQuery].filter(Boolean);
@@ -698,9 +815,19 @@ export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '
 
       const candidates = await searchWikimediaPhotos(query);
       for (const candidate of candidates) {
+        if (excluded.has(candidate.fileTitle)) continue;
         if (isSeriesDuplicate(candidate, state, category, pass.relaxed)) continue;
+        const audit = auditArticlePhotoMatch({
+          newsPeg: text,
+          photoQuery: query,
+          image: candidate.fileTitle,
+          imageCaption: candidate.description,
+          fileTitle: candidate.fileTitle,
+        });
+        if (!audit.ok) continue;
         const localPath = await downloadPhotoLocally(candidate, photosDir);
         if (!localPath) continue;
+        if (excluded.has(path.basename(localPath))) continue;
 
         markPhotoUsed(candidate, query, state, category);
         if (usedFiles instanceof Set) usedFiles.add(candidate.fileTitle);

@@ -40,7 +40,7 @@ import {
   UNIQUE_CLOSERS,
   UNIQUE_FACT_GENERATORS
 } from './satire-pools.mjs';
-import { createPhotoDedupState, fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
+import { auditArticlePhotoMatch, createPhotoDedupState, fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
 import { generateRssAndSitemap } from './generate-feeds.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1270,8 +1270,8 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
       "excerpt": "2-sentence deadpan hilarious teaser for the front-page card",
       "quote": "\"Ridiculously oblivious or bitingly funny pull quote in double quotes\"",
       "facts": ["Funny hyper-specific stat #1", "Funny hyper-specific stat #2", "Funny hyper-specific stat #3"],
-      "photoQuery": "2-4 word concrete, MODERN, LANDSCAPE-friendly Wikimedia Commons photograph search query depicting a real-world PLACE, BUILDING, LANDMARK, CITYSCAPE, INFRASTRUCTURE, OR OBJECT matching the REAL story (e.g. 'US Supreme Court', 'Wall Street trading floor', 'Dallas Cowboys stadium', 'semiconductor wafer', 'Nvidia GPU', 'oil refinery', 'Mar-a-Lago', 'container ship port'). STRICT RULES: NEVER output a person's name (politicians/celebrities return vertical portraits), NEVER use filler words like 'exterior'/'interior'/'cleanroom'/'modern', and NO jokes, quotes, or historical years.",
-      "photoFallbackQuery": "Broader 2-3 word concrete modern landscape place/scene backup query for Wikimedia Commons if photoQuery is too narrow (e.g. 'United States Capitol', 'stock exchange floor', 'container ship', 'hospital building', 'Beijing skyline'). NO person names, NO jokes.",
+      "photoQuery": "2-4 word concrete, MODERN, LANDSCAPE-friendly Wikimedia Commons photograph search query matching the REAL story's main visual subject. For policy/economy/world/tech stories, pick a real-world PLACE, BUILDING, LANDMARK, CITYSCAPE, OR OBJECT (e.g. 'US Supreme Court', 'Wall Street trading floor', 'semiconductor wafer', 'Nvidia GPU', 'oil refinery', 'Mar-a-Lago', 'container ship port'). For a profile, retrospective, or career story specifically ABOUT a named actor, filmmaker, athlete, or artist, use that person's EXACT full name (e.g. 'Clint Eastwood' — NEVER 'Hollywood Boulevard Walk of Fame', which shows the wrong celebrity's star). NO filler words like 'exterior'/'interior'/'cleanroom'/'modern', NO jokes, quotes, or historical years.",
+      "photoFallbackQuery": "Broader 2-3 word concrete modern landscape backup query for Wikimedia Commons if photoQuery is too narrow (e.g. 'United States Capitol', 'stock exchange floor', 'container ship', 'hospital building', 'Beijing skyline'). NO jokes.",
       "body": [
         "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — hilarious deadpan lead twisting the real story, 60-80 words)",
         "Paragraph 2 (absurdly shameless official or executive quote with a specific comical prop/detail, 60-80 words)",
@@ -1741,7 +1741,137 @@ async function main() {
       }
     }
     console.log(`  Copyright-safe photos attached: ${copyrightSafePhotos}/${allArticles.length}`);
+
+    // Mandatory double-check rule: verify EVERY article's photo matches its story
+    console.log(`  Double-checking photo-to-story accuracy across all ${allArticles.length} stories...`);
+    let swappedCount = 0;
+    const rejectedByArticle = new Map();
+    const verifyQueue = [];
+
+    // Pass A: Deterministic guard rules (always runs)
+    for (const art of allArticles) {
+      const det = auditArticlePhotoMatch({
+        newsPeg: art.newsPeg,
+        headline: art.headline,
+        photoQuery: art.photoQuery,
+        image: art.image,
+        imageCaption: art.imageCaption,
+        fileTitle: art.imagePageUrl ? decodeURIComponent(art.imagePageUrl.split('/wiki/')[1] || '').replace(/_/g, ' ') : ''
+      });
+      if (!det.ok) {
+        verifyQueue.push({ art, reasons: det.reasons, betterQuery: '' });
+      }
+    }
+
+    // Pass B: Gemini AI editor double-check (runs when GEMINI_API_KEY is available)
+    if (process.env.GEMINI_API_KEY && !aiCircuitOpen) {
+      const BATCH_SIZE = 14;
+      for (let i = 0; i < allArticles.length; i += BATCH_SIZE) {
+        const batch = allArticles.slice(i, i + BATCH_SIZE);
+        const rows = batch
+          .map((a) => `- id: "${a.id}" | story: ${String(a.newsPeg || a.headline).slice(0, 140)} | photoCaption: ${String(a.imageCaption || 'NONE').slice(0, 160)}`)
+          .join('\n');
+        const checkPrompt = `You are a strict newspaper photo editor double-checking every photo caption against the real news story.
+Mark "match": false if ANY of these are true:
+- Shows the WRONG person, celebrity, or politician (e.g. Hans Zimmer star for Clint Eastwood, Obama for Trump, John Kerry for a snowstorm)
+- Shows a WRONG country, city, or unrelated foreign building (e.g. Lisbon Portugal for U.S. retail, Rockhampton Australia for Iran/Israel, Moscow White House for Washington DC)
+- Shows a WRONG company or brand (e.g. Philips HQ for Nvidia)
+- Shows a car park, parking lot, unrelated protest/demonstration/flags, or an obviously off-topic image
+Mark "match": true if the photo reasonably illustrates the subject, country, agency, industry, or topic (e.g. container ship for chip trade/smuggling, US Capitol for Congress, silicon wafer for AI chips, East African Rift for Botswana tectonics).
+
+Items to verify:
+${rows}
+
+Return ONLY valid JSON:
+{"results":[{"id":"...","match":true,"reason":"","betterQuery":""}]}
+When match is false, provide a sharp 2-4 word Wikimedia Commons "betterQuery" (use the EXACT person's name if the story is specifically about a celebrity/actor/athlete like "Clint Eastwood", otherwise a concrete landmark/building/object).`;
+        try {
+          const verdict = await callGemini(checkPrompt);
+          const list = Array.isArray(verdict?.results) ? verdict.results : [];
+          for (const v of list) {
+            if (v && v.match === false && v.id) {
+              const art = allArticles.find((a) => a.id === v.id);
+              if (art && !verifyQueue.some((q) => q.art.id === art.id)) {
+                verifyQueue.push({
+                  art,
+                  reasons: [`ai-editor:${String(v.reason || 'mismatch').slice(0, 80)}`],
+                  betterQuery: String(v.betterQuery || '').trim()
+                });
+              }
+            }
+          }
+          await sleep(1500);
+        } catch (err) {
+          console.warn(`  [photo-verify] AI double-check batch skipped (${err.message.slice(0, 90)})`);
+        }
+      }
+    }
+
+    // Automatically re-fetch every flagged photo (excluding the rejected file)
+    for (const flagged of verifyQueue) {
+      const { art, reasons, betterQuery } = flagged;
+      const excl = rejectedByArticle.get(art.id) || new Set();
+      if (art.image) excl.add(path.basename(art.image));
+      if (art.imagePageUrl) {
+        const titlePart = decodeURIComponent(art.imagePageUrl.split('/wiki/')[1] || '').replace(/_/g, ' ');
+        if (titlePart) excl.add(titlePart);
+      }
+      rejectedByArticle.set(art.id, excl);
+      console.warn(`  [photo-verify] Re-fetching [${art.id}] (${reasons.join(', ')}) -> query="${betterQuery || art.photoQuery}"`);
+
+      const replacement = await fetchCopyrightSafePhoto({
+        text: art.newsPeg || art.headline || '',
+        category: art.category,
+        aiPhotoQuery: betterQuery || art.photoQuery || '',
+        aiPhotoQueries: [betterQuery, art.photoQuery, art.photoFallbackQuery].filter(Boolean),
+        rootDir: ROOT_DIR,
+        dedupState,
+        excludeFiles: excl
+      });
+      if (replacement) {
+        art.image = replacement.image;
+        art.fallbackImage = '';
+        art.imageSource = replacement.imageSource;
+        art.imageLicense = replacement.imageLicense;
+        art.imageLicenseUrl = replacement.imageLicenseUrl;
+        art.imagePageUrl = replacement.imagePageUrl;
+        art.imageCaption = replacement.imageCaption;
+        if (betterQuery) art.photoQuery = betterQuery;
+        swappedCount++;
+      }
+    }
+
+    // Final deterministic audit tally after repairs
+    const remainingFlagged = allArticles.filter((art) => {
+      const det = auditArticlePhotoMatch({
+        newsPeg: art.newsPeg,
+        headline: art.headline,
+        photoQuery: art.photoQuery,
+        image: art.image,
+        imageCaption: art.imageCaption,
+        fileTitle: art.imagePageUrl ? decodeURIComponent(art.imagePageUrl.split('/wiki/')[1] || '').replace(/_/g, ' ') : ''
+      });
+      return !det.ok;
+    }).map((a) => a.id);
+
+    globalThis.__photoVerification = {
+      checked: allArticles.length,
+      flaggedInitial: verifyQueue.length,
+      swapped: swappedCount,
+      remainingFlagged: remainingFlagged.length
+    };
+    console.log(`  Photo double-check: checked=${allArticles.length}, flagged=${verifyQueue.length}, swapped=${swappedCount}, remainingFlagged=${remainingFlagged.length}`);
+    if (remainingFlagged.length > 0) {
+      console.warn(`  [photo-verify] Still flagged: ${remainingFlagged.join(', ')}`);
+    }
   }
+
+  const photoVerification = globalThis.__photoVerification || {
+    checked: 0,
+    flaggedInitial: 0,
+    swapped: 0,
+    remainingFlagged: 0
+  };
 
   const avgWords = Math.round(
     allArticles.reduce((sum, a) => sum + a.body.join(' ').split(/\s+/).length, 0) / allArticles.length
@@ -1760,7 +1890,8 @@ async function main() {
       totalArticles: allArticles.length,
       avgWordsPerArticle: avgWords,
       photoLicenseMode: copyrightSafePhotos > 0 ? 'wikimedia-open-license' : 'none',
-      copyrightSafePhotos
+      copyrightSafePhotos,
+      photoVerification
     },
     categories: CATEGORIES.map(({ id, label, navLabel, description }) => ({
       id,
