@@ -50,7 +50,7 @@ const DERIVATIVE_RE =
   /\b(derivative work|cropped|retouched|colorized|edited version|adjusted|re-?upload|copy of)\b/i;
 
 const UNSUITABLE_PHOTO_RE =
-  /\b(gunfire|terrorist|terrorism|terror attack|shooting|shot dead|fleeing|casualties|victims?|funeral|pay tribute|memorial service|killed|dead body|corpse|shellfire|nanking|massacre|bombing|explosion|wounded|bloodshed|cemetery|grave|coffin|mourn(?:ers|ing)|hostage|riot(?:s|ing)?)\b/i;
+  /\b(gunfire|terrorist|terrorism|terror attack|shooting|shot dead|fleeing|casualties|victims?|funeral|pay tribute|memorial service|killed|dead body|corpse|shellfire|nanking|massacre|bombing|explosion|wounded|bloodshed|cemetery|grave|coffin|mourn(?:ers|ing)|hostage|riot(?:s|ing)?|protest(?:ers?|ing)?|demonstrat(?:ion|ors?|ing)|pro-palestin\w*|gaza|hamas|intifada|rally|rallies|picket(?:ing|ers?)?|boycott|activists?|marchers?|placard|sit-in|vigil)\b/i;
 
 const STOP_TOKENS = new Set([
   'file', 'jpg', 'jpeg', 'png', 'the', 'and', 'for', 'with', 'from', 'into', 'over',
@@ -71,10 +71,11 @@ const TOPIC_QUERIES = [
   { re: /\b(medicaid|medicare|healthcare|hospital|clinic|medical|doctor|maternity|pharmacy|drug|patient)\b/i, queries: ['hospital building', 'medical clinic', 'ambulance emergency', 'pharmacy interior'] },
   { re: /\b(farm bill|agriculture|farmer|crop|corn|soybean|livestock|pesticide|insecticide|bayer)\b/i, queries: ['corn field farm', 'tractor agriculture', 'wheat harvest combine', 'red barn farm'] },
   { re: /\b(alaska|anchorage|juneau)\b/i, queries: ['Anchorage Alaska', 'Alaska State Capitol', 'Denali Alaska mountains'] },
-  { re: /\b(nvidia|semiconductor|microchip|gpu|computing chips?|chip exports?|tsmc|intel)\b/i, queries: ['integrated circuit microchip', 'computer motherboard', 'semiconductor wafer', 'silicon wafer cleanroom', 'computer processor cpu', 'electronic circuit board'] },
+  { re: /\b(nvidia|semiconductor|microchip|gpu|computing chips?|chip exports?|tsmc|intel|ai chips?)\b/i, queries: ['semiconductor wafer', 'Nvidia GPU', 'integrated circuit microchip', 'computer processor cpu', 'electronic circuit board', 'printed circuit board'] },
   { re: /\b(datacenter|data center|server farm)\b/i, queries: ['server rack', 'supercomputer', 'power plant', 'electrical substation'] },
   { re: /\b(lake tahoe|forest service|national forest|wildfire|timber|national park|wildlife)\b/i, queries: ['Lake Tahoe', 'United States Forest Service', 'Redwood National Park', 'pine forest mountains'] },
-  { re: /\b(wolf|wolves|osprey|bird|eagle|shipwreck|ocean|biology|mosquito|dna|genetics|species|conservation|chesapeake)\b/i, queries: ['osprey bird nest', 'gray wolf wildlife', 'bald eagle wildlife', 'shipwreck ocean coast', 'biology laboratory microscope', 'Chesapeake Bay'] },
+  { re: /\b(wolf|wolves|osprey|bird|eagle|biology|mosquito|dna|genetics|species|conservation|chesapeake)\b/i, queries: ['osprey bird nest', 'bald eagle wildlife', 'gray wolf wildlife', 'biology laboratory microscope', 'Chesapeake Bay'] },
+  { re: /\b(shipwreck|ocean|coastline|king tides?|coastal flooding)\b/i, queries: ['San Francisco Waterfront', 'Pacific Ocean waves', 'ocean coast cliffs', 'coastal marsh landscape'] },
   { re: /\b(tennis|college sports|ncaa|stadium|football|nfl|browns|giants|coach|quarterback|nba|mlb|nhl|soccer|golf|basketball|baseball|olympic|athlete)\b/i, queries: ['tennis court stadium', 'US Open tennis', 'college football stadium', 'NFL football stadium', 'basketball arena', 'baseball stadium'] },
   { re: /\b(microsoft|cyber|cybersecurity|hack\w*|breach|ransomware|meta|amazon|elon|musk|tesla|starship)\b/i, queries: ['cybersecurity code screen', 'server rack datacenter', 'SpaceX Starship launch', 'modern tech campus', 'laptop terminal code'] },
   { re: /\b(call cent|customer service|chatbot|openai|anthropic|claude|chatgpt|ai mode|ai search|artificial intelligence|\bai\b)\b/i, queries: ['computer office desk', 'server rack', 'robotics laboratory', 'laptop coffee desk', 'fiber optic cables', 'Silicon Valley'] },
@@ -147,7 +148,7 @@ const CATEGORY_FALLBACK_QUERIES = {
     'US Department of State',
     'NATO headquarters Brussels',
     'Tokyo skyline',
-    'Ottawa Parliament Hill',
+    'Vienna City Hall',
     'Brandenburg Gate Berlin',
     'Sydney Opera House',
     'Colosseum Rome',
@@ -355,6 +356,8 @@ function cleanAiPhotoQuery(raw) {
   return words.join(' ').slice(0, 55).trim();
 }
 
+const AI_QUERY_FLUFF_RE = /\b(exterior|interior|modern|cleanroom|closeup|close-up|sunset|view|photo|architecture|glass)\b/gi;
+
 function buildQueriesForArticle(text, category, aiPhotoQueryOrList = '') {
   const hay = String(text || '').replace(/^[^:]{3,45}\([^)]+\):\s*/i, '');
   const aiQueries = [];
@@ -367,11 +370,18 @@ function buildQueriesForArticle(text, category, aiPhotoQueryOrList = '') {
   for (const rawAi of rawAiList) {
     const cleanedAi = cleanAiPhotoQuery(rawAi);
     if (!cleanedAi) continue;
+    // Prefer fluff-free version first (Wikimedia rarely puts "exterior"/"cleanroom" in filenames)
+    const stripped = cleanedAi.replace(AI_QUERY_FLUFF_RE, ' ').replace(/\s+/g, ' ').trim();
+    if (stripped && stripped.length >= 4 && !seen.has(stripped)) {
+      seen.add(stripped);
+      aiQueries.push(stripped);
+    }
     if (!seen.has(cleanedAi)) {
       seen.add(cleanedAi);
       aiQueries.push(cleanedAi);
     }
-    const aiWords = cleanedAi.split(' ');
+    const baseForTrim = stripped.length >= 4 ? stripped : cleanedAi;
+    const aiWords = baseForTrim.split(' ');
     if (aiWords.length >= 4) {
       const shorter = aiWords.slice(0, 3).join(' ');
       if (shorter.length >= 4 && !seen.has(shorter)) {
@@ -413,6 +423,12 @@ const searchCache = new Map();
 async function searchWikimediaPhotos(query) {
   if (searchCache.has(query)) return searchCache.get(query);
 
+  const queryTokens = String(query || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(' ')
+    .filter((w) => w.length >= 3 && !STOP_TOKENS.has(w));
+
   const params = new URLSearchParams({
     action: 'query',
     generator: 'search',
@@ -422,10 +438,11 @@ async function searchWikimediaPhotos(query) {
     prop: 'imageinfo',
     iiprop: 'url|size|mime|extmetadata',
     iiurlwidth: '800',
+    maxlag: '5',
     format: 'json',
   });
 
-  const maxAttempts = 3;
+  const maxAttempts = 4;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const res = await fetch(`${WIKIMEDIA_API}?${params.toString()}`, {
@@ -433,7 +450,7 @@ async function searchWikimediaPhotos(query) {
         headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'application/json' },
       });
       if (res.status === 429 || res.status >= 500) {
-        const waitMs = 2000 * attempt;
+        const waitMs = 2500 * attempt;
         console.warn(`  [photos] Wikimedia HTTP ${res.status} for "${query}" (attempt ${attempt}/${maxAttempts}); waiting ${waitMs}ms...`);
         await sleep(waitMs);
         continue;
@@ -443,6 +460,18 @@ async function searchWikimediaPhotos(query) {
         return [];
       }
       const data = await res.json();
+      if (data?.error) {
+        const code = String(data.error.code || 'api-error');
+        const transient = /too-busy|ratelimit|maxlag|timeout|readonly|internal_api_error/i.test(code);
+        if (transient && attempt < maxAttempts) {
+          const waitMs = 2500 * attempt;
+          console.warn(`  [photos] Wikimedia API error "${code}" for "${query}" (attempt ${attempt}/${maxAttempts}); waiting ${waitMs}ms...`);
+          await sleep(waitMs);
+          continue;
+        }
+        console.warn(`  [photos] Wikimedia API error "${code}" for "${query}" — not caching`);
+        return [];
+      }
       const pages = Object.values(data?.query?.pages || {}).sort(
         (a, b) => Number(a?.index ?? 9999) - Number(b?.index ?? 9999)
       );
@@ -471,11 +500,19 @@ async function searchWikimediaPhotos(query) {
         if (DERIVATIVE_RE.test(`${title} ${rawDesc} ${rawArtist}`)) continue;
         if (UNSUITABLE_PHOTO_RE.test(checkHay)) continue;
 
+        // Verify candidate actually relates to the query's main subject tokens
+        const hayLower = checkHay.toLowerCase();
+        let tokenMatches = 0;
+        for (const tok of queryTokens) {
+          if (hayLower.includes(tok)) tokenMatches++;
+        }
+        if (queryTokens.length >= 2 && tokenMatches === 0) continue;
+
         const thumbUrl = ii.thumburl || ii.url;
         if (!thumbUrl) continue;
 
         const rankIndex = Number(page?.index || 40);
-        let qualityScore = Math.max(0, 45 - (rankIndex - 1) * 1.2);
+        let qualityScore = Math.max(0, 45 - (rankIndex - 1) * 1.2) + tokenMatches * 14;
         if (ratio >= 1.35 && ratio <= 1.85) {
           qualityScore += 22;
         } else if ((ratio >= 1.2 && ratio < 1.35) || (ratio > 1.85 && ratio <= 2.1)) {
@@ -525,7 +562,7 @@ async function searchWikimediaPhotos(query) {
 
       candidates.sort((a, b) => b.qualityScore - a.qualityScore);
       searchCache.set(query, candidates);
-      await sleep(320);
+      await sleep(550);
       return candidates;
     } catch (err) {
       if (attempt < maxAttempts) {
@@ -634,8 +671,8 @@ export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '
   const passes = [
     { queries: sortByFreshness(aiQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     { queries: sortByFreshness(topicQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
-    { queries: sortByFreshness(categoryQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     { queries: [...sortByFreshness(aiQueries), ...sortByFreshness(topicQueries)], maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
+    { queries: sortByFreshness(categoryQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     { queries: sortByFreshness(categoryQueries), maxPerCat: Infinity, maxPerEdition: Infinity, relaxed: false },
     { queries: sortByFreshness(backupQueries), maxPerCat: 1, maxPerEdition: 2, relaxed: false },
     {

@@ -1270,8 +1270,8 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
       "excerpt": "2-sentence deadpan hilarious teaser for the front-page card",
       "quote": "\"Ridiculously oblivious or bitingly funny pull quote in double quotes\"",
       "facts": ["Funny hyper-specific stat #1", "Funny hyper-specific stat #2", "Funny hyper-specific stat #3"],
-      "photoQuery": "2-4 word concrete, MODERN, LANDSCAPE-friendly Wikimedia Commons photograph search query depicting a real-world PLACE, BUILDING, LANDMARK, CITYSCAPE, INFRASTRUCTURE, OR OBJECT matching the REAL story (e.g. 'US Supreme Court exterior', 'Wall Street trading floor', 'Dallas Cowboys stadium', 'semiconductor wafer cleanroom', 'oil refinery sunset', 'federal courthouse exterior'). STRICT RULES: NEVER output a person's name (politicians/celebrities return vertical portraits), NEVER use abstract words, jokes, quotes, or historical years.",
-      "photoFallbackQuery": "Broader 2-3 word concrete modern landscape place/scene backup query for Wikimedia Commons if photoQuery is too narrow (e.g. 'United States Capitol exterior', 'stock exchange floor', 'container ship port', 'hospital exterior building'). NO person names, NO jokes.",
+      "photoQuery": "2-4 word concrete, MODERN, LANDSCAPE-friendly Wikimedia Commons photograph search query depicting a real-world PLACE, BUILDING, LANDMARK, CITYSCAPE, INFRASTRUCTURE, OR OBJECT matching the REAL story (e.g. 'US Supreme Court', 'Wall Street trading floor', 'Dallas Cowboys stadium', 'semiconductor wafer', 'Nvidia GPU', 'oil refinery', 'Mar-a-Lago', 'container ship port'). STRICT RULES: NEVER output a person's name (politicians/celebrities return vertical portraits), NEVER use filler words like 'exterior'/'interior'/'cleanroom'/'modern', and NO jokes, quotes, or historical years.",
+      "photoFallbackQuery": "Broader 2-3 word concrete modern landscape place/scene backup query for Wikimedia Commons if photoQuery is too narrow (e.g. 'United States Capitol', 'stock exchange floor', 'container ship', 'hospital building', 'Beijing skyline'). NO person names, NO jokes.",
       "body": [
         "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — hilarious deadpan lead twisting the real story, 60-80 words)",
         "Paragraph 2 (absurdly shameless official or executive quote with a specific comical prop/detail, 60-80 words)",
@@ -1718,7 +1718,7 @@ async function main() {
     const dedupState = createPhotoDedupState();
     for (const art of allArticles) {
       const safe = await fetchCopyrightSafePhoto({
-        text: `${art.newsPeg || ''} ${art.headline || ''}`,
+        text: art.newsPeg || art.headline || '',
         category: art.category,
         aiPhotoQuery: art.photoQuery || '',
         aiPhotoQueries: [art.photoQuery, art.photoFallbackQuery].filter(Boolean),
