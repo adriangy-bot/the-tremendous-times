@@ -38,7 +38,7 @@ const UNSAFE_LICENSE_RE =
   /(NC|ND|Non-free|Fair use|Copyrighted|All rights reserved|Restricted|GFDL-only|Permission)/i;
 
 const NON_PHOTO_RE =
-  /\b(painting|oil on canvas|engraving|etching|lithograph|woodcut|watercolor|drawing|illustration|poster|stamp|postage|map of|locator map|coat of arms|flag of|logo|wordmark|seal of|signature|document|press release|page \d+|scanned|scan of|caricature|cartoon|sketch|diagram|chart|graph|screenshot|icon|emblem|medal|coin|banknote|book cover|newspaper front page|frontpage|sheet music|portrait painting|bust of|engraved|plan of|blueprint|floorplan|architectural drawing|architectural design|design for|elevation of|daguerreotype|stereograph|glass negative|halftone|wood engraving|engraved view|postcards?|comic|svg|pdf|tiff)\b/i;
+  /\b(painting|oil on canvas|engraving|etching|lithograph|woodcut|watercolor|drawing|illustration|poster|stamp|postage|map of|locator map|bathymetry|elevation model|coat of arms|flag of|logo|wordmark|seal of|signature|document|press release|page \d+|scanned|scan of|caricature|cartoon|sketch|diagram|chart|graph|screenshot|icon|emblem|medal|coin|banknote|book cover|newspaper front page|frontpage|sheet music|portrait painting|bust of|engraved|plan of|blueprint|floorplan|architectural drawing|architectural design|design for|elevation of|daguerreotype|stereograph|glass negative|halftone|wood engraving|engraved view|postcards?|comic|svg|pdf|tiff)\b/i;
 
 const VINTAGE_ARCHIVE_RE =
   /\b(18\d{2}|19[0-5]\d|black and white|monochrome|bain news|harris & ewing|historic american buildings survey|\bhabs\b|library of congress prints)\b/i;
@@ -83,7 +83,11 @@ const FOREIGN_PLACE_GUARD = [
   { label: 'Bangladesh / Sylhet', photoRe: /\b(bangladesh|sylhet|dhaka|tamabil)\b/i, storyRe: /\b(bangladesh|dhaka)\b/i },
   { label: 'Copenhagen / Denmark', photoRe: /\b(copenhagen|denmark|fælledparken|uefa euro)\b/i, storyRe: /\b(denmark|danish|copenhagen|uefa)\b/i },
   { label: 'Germany / Münster / Dresden', photoRe: /\b(münster|munster|dresden|berlin|germany)\b/i, storyRe: /\b(germany|german|berlin|dresden|munich|europe|eu)\b/i },
-  { label: 'Tokyo, Japan', photoRe: /\b(tokyo\s+tower)\b/i, storyRe: /\b(japan|japanese|tokyo)\b/i },
+  { label: 'Japan / Tokyo', photoRe: /\b(tokyo|osaka|kyoto|yokohama|japan|japanese|sakuragawa|shibuya)\b/i, storyRe: /\b(japan|japanese|tokyo|osaka|kyoto)\b/i },
+  { label: 'Brazil / São Paulo', photoRe: /\b(brazil|brasil|são paulo|sao paulo|rio de janeiro|secretaria da justi)/i, storyRe: /\b(brazil|brazilian|são paulo|sao paulo|rio)\b/i },
+  { label: 'UK / BBC / Scotland / Wales', photoRe: /\b(sumburgh|shetland|scotland|wales|bangor|uk|united kingdom|(?<!new\s)england|britain|british|bbc\s+television)\b/i, storyRe: /\b(uk|britain|british|(?<!new\s)england|london|scotland|wales|bbc|downing street|parliament|burnham)\b/i },
+  { label: 'Malaysia', photoRe: /\b(malaysia|port dickson|negeri sembilan|kuala lumpur)\b/i, storyRe: /\b(malaysia|malaysian|kuala lumpur)\b/i },
+  { label: 'Italy / Spain / Netherlands / Sweden / Poland', photoRe: /\b(italy|italian|rome|milan|spain|spanish|madrid|barcelona|netherlands|dutch|amsterdam|sweden|swedish|stockholm|poland|polish|warsaw)\b/i, storyRe: /\b(italy|italian|rome|spain|spanish|madrid|netherlands|dutch|amsterdam|sweden|poland|warsaw|europe|eu)\b/i },
 ];
 
 // Major corporate brands that must not appear in stories about a different company
@@ -92,6 +96,10 @@ const COMPANY_BRAND_GUARD = [
   { name: 'Siemens', photoRe: /\bsiemens\b/i, storyRe: /\bsiemens\b/i },
   { name: 'Samsung', photoRe: /\bsamsung\b/i, storyRe: /\bsamsung\b/i },
   { name: 'Cummins', photoRe: /\bcummins\b/i, storyRe: /\bcummins\b/i },
+  { name: 'Hitachi', photoRe: /\bhitachi\b/i, storyRe: /\bhitachi\b/i },
+  { name: 'Sony', photoRe: /\bsony\b/i, storyRe: /\bsony\b/i },
+  { name: 'Toshiba', photoRe: /\btoshiba\b/i, storyRe: /\btoshiba\b/i },
+  { name: 'Panasonic', photoRe: /\bpanasonic\b/i, storyRe: /\bpanasonic\b/i },
 ];
 
 const WALK_OF_FAME_RE = /\b(walk of fame|hollywood boulevard.*star|star.*hollywood boulevard)\b/i;

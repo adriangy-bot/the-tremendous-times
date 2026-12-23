@@ -13,8 +13,8 @@
     "copyrightSafePhotos": 42,
     "photoVerification": {
       "checked": 42,
-      "flaggedInitial": 13,
-      "swapped": 14,
+      "flaggedInitial": 19,
+      "swapped": 20,
       "remainingFlagged": 0
     }
   },
@@ -254,12 +254,12 @@
       "date": "DEC 23, 2026",
       "byline": "Suki Scoops, Media Mogul Whisperer",
       "readTime": "4 MIN READ",
-      "photoQuery": "television broadcast studio",
+      "photoQuery": "Fox News Channel studio New York",
       "photoFallbackQuery": "corporate office building",
-      "image": "./images/photos/bbc-television-studios-bangor-153975-4ef9770c3d67.jpg",
+      "image": "./images/photos/fncdayside-95b50cdc3af5.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Geoff Charles · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "BBC television studios Bangor — Photo by Geoff Charles (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: The original uploader was Orangeorangeorange at E… · Public Domain (Wikimedia Commons)",
+      "imageCaption": "This is the outside of the Fox News Channel studio where DaySide is filmed. — Photo by The original uploader was Orangeorangeorange at E… (Public Domain, via Wikimedia Commons).",
       "sourceName": "The Hill",
       "sourceUrl": "https://thehill.com/homenews/administration/6297974-fox-wall-street-journal-vance/",
       "newsPeg": "The Hill (DEC 23, 2026): Vance faces hurdles to winning Rupert Murdoch media primary",
@@ -280,9 +280,9 @@
         "In Cincinnati, local voter Brenda Klink shrugs at the spectacle. “I thought he was supposed to be running the government, not auditioning for a spot on a show about angry people yelling at each other in the dark,” she remarked, while tuning her television to a channel that plays nothing but static. “It’s all very theatrical, but I’m mostly just worried about the price of eggs, which aren’t featured in any of these segments.”",
         "By Tuesday, reports surfaced that Vance had successfully improved his performance by adopting a 'deeply confused' squint that the Murdoch team found incredibly persuasive. He is now scheduled for a follow-up interview where he will be required to wear a suit made entirely of ticker tape to prove his devotion to the market. The Vice President’s office declined to comment, citing a mandatory NDA regarding the number of times he has had to say the word 'populism' in front of a mirror."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:BBC_television_studios_Bangor_(1539756).jpg"
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Fncdayside.jpg"
     },
     {
       "id": "tn-6",
@@ -371,12 +371,12 @@
       "date": "DEC 23, 2026",
       "byline": "Biff Sterling, Secretary of Sudden Statehood",
       "readTime": "4 MIN READ",
-      "photoQuery": "Office building glass",
+      "photoQuery": "Caracas Venezuela skyline",
       "photoFallbackQuery": "City skyline sunset",
-      "image": "./images/photos/secretaria-da-justi-a-e-da-defesa-da-2e12d28e01ba.jpg",
+      "image": "./images/photos/amanecer-caracas-8dd94a9e107b.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Wilfredo Rodríguez (Wilfredor) · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "Left side view of the two former buildings of the Secretary's of Agriculture and Finance, now the Secretart of Justice and Defense of Citizenship of… — Photo by Wilfredo Rodríguez (Wilfredor) (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Luis Jaimes · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Amanecer - Caracas — Photo by Luis Jaimes (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "The New York Times",
       "sourceUrl": "https://www.nytimes.com/2026/12/23/us/politics/venezuela-trump-maduro-rodriguez-oil.html",
       "newsPeg": "The New York Times (DEC 23, 2026): The U.S. Takeover of Venezuela: Backroom Deals and Democracy Deferred",
@@ -397,9 +397,9 @@
         "In downtown Miami, local exile Javier Gomez sighed while reading the news: “At first I was confused, but then I saw the guy’s Instagram feed. He has 40,000 followers and spends all day posting pictures of brunch in Caracas. Honestly? It’s an improvement over the last guy. At least this one has a verified checkmark. If we’re going to be a puppet state, we might as well be a trendy one.”",
         "As the administration prepares to send a shipment of official 'State-Approved Approval' stamps to Caracas, the opposition party has been invited to take up a new hobby, such as competitive knitting or silence. Critics who pointed out that this might be an international embarrassment were promptly given free coupons for a local bowling alley, effectively ending the debate once and for all."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Secretaria_da_Justi%C3%A7a_e_da_Defesa_da_Cidadania,_S%C3%A3o_Paulo,_Brasil.jpg"
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Amanecer_-_Caracas.jpg"
     },
     {
       "id": "tn-9",
@@ -878,12 +878,12 @@
       "date": "DEC 23, 2026",
       "byline": "Hurricane Hattie, Meteorological Chaos Correspondent",
       "readTime": "4 MIN READ",
-      "photoQuery": "snowy airport runway",
+      "photoQuery": "Denver International Airport winter snow",
       "photoFallbackQuery": "winter storm highway",
-      "image": "./images/photos/sumburgh-airport-img-6687-1645111563-323a5016042e.jpg",
+      "image": "./images/photos/snow-in-colorado-modis-2020-04-16-e973bf8085a5.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Ronnie Robertson · CC BY-SA 2.0 (Wikimedia Commons)",
-      "imageCaption": "A snowy day at Sumburgh — Photo by Ronnie Robertson (CC BY-SA 2.0, via Wikimedia Commons).",
+      "imageSource": "Photo: MODIS Land Rapid Response Team, NASA GSFC · Public Domain (Wikimedia Commons)",
+      "imageCaption": "A springtime winter storm swept across the United States in mid-April, 2020, bringing record cold temperatures and heavy snow from the Pacific… — Photo by MODIS Land Rapid Response Team, NASA GSFC (Public Domain, via Wikimedia Commons).",
       "sourceName": "CBS News",
       "sourceUrl": "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/",
       "newsPeg": "CBS News (DEC 23, 2026): Cross-country storm threatens holiday travel ahead of Christmas",
@@ -904,9 +904,9 @@
         "In Minneapolis, traveler Sarah Jenkins was found sitting on her suitcase near a gate that had been inactive since Tuesday. “Honestly, it’s the most relaxing Christmas I’ve had in years,” she whispered, clutching a bag of lukewarm pretzels. “If I were home, I’d be arguing about the price of ham. Instead, I am staring at a flickering arrivals board and contemplating the futility of human ambition.”",
         "The storm is expected to linger for several days, ensuring that most people remain exactly where they are—which, ironically, is the safest place to be. Industry experts are already looking ahead to next year’s holiday season, suggesting that airlines should simply automate the cancellation process to trigger when the first snowflake touches the ground. It is the most efficient, and coldest, business model ever conceived."
       ],
-      "imageLicense": "CC BY-SA 2.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Sumburgh_Airport_IMG_6687_(16451115632).jpg"
+      "imageLicense": "Public Domain",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Snow_in_Colorado_(MODIS_2020-04-16).jpg"
     },
     {
       "id": "wn-1",
@@ -1502,12 +1502,12 @@
       "date": "DEC 23, 2026",
       "byline": "Skip 'Tippy' Wallet, Senior Debt & Gadget Correspondent",
       "readTime": "4 MIN READ",
-      "photoQuery": "consumer electronics store interior",
+      "photoQuery": "Silicon Valley San Jose",
       "photoFallbackQuery": "modern shopping mall",
-      "image": "./images/photos/sakuragawa-electronics-store-2022-11-f54c04e28956.jpg",
+      "image": "./images/photos/silicon-valley-facing-southward-towa-b93858a89f08.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: Asanagi · CC0 (Public Domain) (Wikimedia Commons)",
-      "imageCaption": "Sakuragawa Electronics Store (Tokyo, Japan) — Photo by Asanagi (CC0 (Public Domain), via Wikimedia Commons).",
+      "imageSource": "Photo: Coolcaesar · CC BY-SA 3.0 (Wikimedia Commons)",
+      "imageCaption": "Silicon Valley; specifically, the North First Street area of San Jose, looking southbound down Interstate 880 towards downtown San Jose. Photographed… — Photo by Coolcaesar (CC BY-SA 3.0, via Wikimedia Commons).",
       "sourceName": "TechCrunch",
       "sourceUrl": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
       "newsPeg": "TechCrunch (DEC 23, 2026): Friend’s AI pendant now does errands — for a whopping $999 a month",
@@ -1528,9 +1528,9 @@
         "In Des Moines, local accountant Gary Perkins expressed confusion over the pricing model while staring at his empty bank account. “I bought the pendant so I wouldn't feel lonely, but now I’m so broke I can’t afford to go out and meet actual people,” Perkins said, while the device on his chest loudly ordered a $45 subscription to a luxury candle magazine. “On the bright side, the AI tells me it loves me every time it successfully processes a non-refundable service fee.”",
         "The company plans to expand the service next month with a $2,000 'Concierge' tier, which will allow the pendant to hire a second, smaller pendant to handle its administrative tasks. Industry analysts expect the trend to continue until every American is wearing at least six pounds of hardware that they are technically renting from a conglomerate in the Cayman Islands. For now, users can enjoy the serenity of a necklace that spends more on data roaming than they do on healthcare."
       ],
-      "imageLicense": "CC0 (Public Domain)",
-      "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Sakuragawa_Electronics_Store_2022-11-13.jpg"
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Silicon_Valley,_facing_southward_towards_Downtown_San_Jose,_2014.jpg"
     },
     {
       "id": "cw-2",
@@ -1619,12 +1619,12 @@
       "date": "DEC 23, 2026",
       "byline": "Silas Harddrive, Silicon Valley Sycophant",
       "readTime": "4 MIN READ",
-      "photoQuery": "oil refinery sunset",
+      "photoQuery": "oil refinery Texas",
       "photoFallbackQuery": "modern oil rig",
-      "image": "./images/photos/oil-refinery-port-dickson-608842438dd8.jpg",
+      "image": "./images/photos/valero-three-rivers-refinery-texas-2-48231dc1700e.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: AyyanD · CC BY-SA 4.0 (Wikimedia Commons)",
-      "imageCaption": "An oil refinery east of Port Dickson, Negeri Sembilan, seen from the Negri section of Federal Route 5. It is one of the two oil refineries in the town,… — Photo by AyyanD (CC BY-SA 4.0, via Wikimedia Commons).",
+      "imageSource": "Photo: Larry D. Moore · CC BY 4.0 (Wikimedia Commons)",
+      "imageCaption": "The Valero Refinery in Three Rivers, Texas, United States. — Photo by Larry D. Moore (CC BY 4.0, via Wikimedia Commons).",
       "sourceName": "The New York Times Climate",
       "sourceUrl": "https://www.nytimes.com/2026/12/22/climate/artificial-intelligence-ai-oil-production.html",
       "newsPeg": "The New York Times Climate (DEC 23, 2026): Can A.I. Help Save the Climate, or Will It Keep the Oil Flowing",
@@ -1645,9 +1645,9 @@
         "In Houston, local resident Brenda Miller expressed her relief while watching a fleet of AI-controlled autonomous bulldozers clear a nearby park for a new 'Sustainable Pipeline' project. \"I used to worry about my grandkids having air to breathe, but then I saw a TikTok from a robot explaining that smog is actually just 'atmospheric metadata' that reflects our growing GDP, and I felt much better about the hazy orange sky.\"",
         "As the temperature outside the press conference rose to a brisk 114 degrees in December, spokespeople reminded the public that the AI is currently working on a 'Cloud-Seeding 2.0' update. This feature will use the heat generated by its server farms to boil the Atlantic Ocean, creating a natural steam-room effect that the marketing department has already branded as 'The Earth’s Largest Outdoor Spa Experience' for the wealthy."
       ],
-      "imageLicense": "CC BY-SA 4.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Oil_refinery,_Port_Dickson.jpg"
+      "imageLicense": "CC BY 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Valero_Three_Rivers_Refinery_Texas_2020.jpg"
     },
     {
       "id": "we-2",
@@ -1697,12 +1697,12 @@
       "date": "DEC 23, 2026",
       "byline": "Robin Egg, Avian HR Consultant",
       "readTime": "4 MIN READ",
-      "photoQuery": "Cape Cod coastline landscape",
+      "photoQuery": "osprey bird nest",
       "photoFallbackQuery": "coastal marshes Massachusetts",
-      "image": "./images/photos/massachusetts-cape-cod-peninsula-and-1c3970aa9b78.jpg",
+      "image": "./images/photos/osprey-on-nest-d63c3cb090a5.jpg",
       "fallbackImage": "",
-      "imageSource": "Photo: NASA Johnson Space Center · Public Domain (Wikimedia Commons)",
-      "imageCaption": "iss074e0671775 (June 4, 2026) --- Massachusetts’ Cape Cod peninsula and the southern New England coastline extending from Rhode Island to Connecticut… — Photo by NASA Johnson Space Center (Public Domain, via Wikimedia Commons).",
+      "imageSource": "Photo: RoySmith · CC BY-SA 4.0 (Wikimedia Commons)",
+      "imageCaption": "Osprey (Pandion haliaetus) standing on nest. City Island, Bronx, New York — Photo by RoySmith (CC BY-SA 4.0, via Wikimedia Commons).",
       "sourceName": "PBS Science",
       "sourceUrl": "https://www.pbs.org/newshour/show/conservationists-explore-new-ways-to-save-shrinking-osprey-populations",
       "newsPeg": "PBS Science (DEC 23, 2026): Conservationists explore new ways to save shrinking osprey populations",
@@ -1723,9 +1723,9 @@
         "Local birdwatcher Dave Henderson of Hyannis expressed his disappointment while peering through binoculars at an empty pole. \"I used to see a thriving family here, but now it's just a sign saying 'Going Out of Business.' I offered the male bird a high-interest loan to expand his territory, but he just screeched at me and flew toward Brazil. They just don't want to work anymore.\"",
         "The initiative will culminate in a mandatory 'Career Fair' held on the marshes of Virginia, where ospreys will be encouraged to pivot from 'Traditional Fishing' to 'High-Frequency Scavenging' or 'Influencer Bird-Watching.' If the population does not increase by Q3, the Department of the Interior has threatened to replace the entire species with more cost-effective, battery-operated drones that don't require maternity leave."
       ],
-      "imageLicense": "Public Domain",
-      "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Massachusetts%E2%80%99_Cape_Cod_peninsula_and_the_southern_New_England_coastline_(iss074e0671775).jpg"
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "imagePageUrl": "https://commons.wikimedia.org/wiki/File:Osprey_on_nest.jpg"
     }
   ],
   "dailyQuiz": [
