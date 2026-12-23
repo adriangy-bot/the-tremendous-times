@@ -914,6 +914,7 @@
     renderArticles();
     renderArchiveControls();
     if (typeof renderQuiz === 'function') renderQuiz();
+    if (typeof renderLetters === 'function') renderLetters();
     generateHeadline();
   }
 
@@ -1419,6 +1420,414 @@
       activeSignIdx = (activeSignIdx + 1 + Math.floor(Math.random() * 10)) % SATIRE_HOROSCOPES.length;
       renderHoroscopes();
       showToast(`🔮 COSMIC SPIN LANDED ON ${SATIRE_HOROSCOPES[activeSignIdx].sign.toUpperCase()}!`);
+    });
+  }
+
+  /* ==================== SATIRICAL LETTERS TO THE EDITOR ==================== */
+  const lettersGrid = document.getElementById('lettersGrid');
+  const shuffleLettersBtn = document.getElementById('shuffleLettersBtn');
+  const toggleLetterFormBtn = document.getElementById('toggleLetterFormBtn');
+  const letterComposer = document.getElementById('letterComposer');
+  const cancelLetterBtn = document.getElementById('cancelLetterBtn');
+  const letterAuthorInput = document.getElementById('letterAuthorInput');
+  const letterCityInput = document.getElementById('letterCityInput');
+  const letterMoodSelect = document.getElementById('letterMoodSelect');
+  const letterBodyInput = document.getElementById('letterBodyInput');
+  const letterCharCount = document.getElementById('letterCharCount');
+
+  const LETTERS_STORAGE_KEY = 'ttt_reader_letters_v1';
+  const LETTER_VOTES_STORAGE_KEY = 'ttt_letter_votes_v1';
+  const LETTER_MOOD_LABELS = {
+    OUTRAGED: '🔥 FURIOUS OUTRAGE',
+    FLATTERING: '📈 SUSPICIOUSLY FLATTERING',
+    WEATHER: '☀️ WEATHER COMPLAINT',
+    CORRECTION: '📐 DEMANDING A CORRECTION',
+    COVFEFE: '☕ 2:14 AM COVFEFE TIP',
+  };
+
+  const LETTERS_TO_EDITOR_BANK = [
+    {
+      id: 'lte-1',
+      mood: 'WEATHER',
+      moodLabel: '☀️ WEATHER COMPLAINT',
+      title: 'YOUR "AGGRESSIVE SUNSHINE" BROKE MY SNOW SHOVEL',
+      author: 'Brenda Halvorsen',
+      city: 'Duluth, MN',
+      body: 'To the Editor: After trusting Stormy Clearsky\'s forecast of "104% Championship Sunshine," I wore flip-flops to fetch the mail and lost both ankles to a four-foot snowdrift. My neighbor\'s Labrador is now pulling me to the ER on a baking sheet.',
+      editorReply: 'We stand by Stormy\'s forecast. What you experienced was merely enthusiastic precipitation celebrating our meteorologist\'s flawless hair.',
+      baseAmens: 412,
+    },
+    {
+      id: 'lte-2',
+      mood: 'CORRECTION',
+      moodLabel: '📐 DEMANDING A CORRECTION',
+      title: '104% IS STILL NOT HOW PERCENTAGES WORK',
+      author: 'Prof. Martin Abacus (Ret.)',
+      city: 'Ann Arbor, MI',
+      body: 'Dear Sirs: I taught statistics for 38 years, and I am once again begging your polling desk to explain how a newspaper achieves a "104% unanimous approval rating" with a "0.00% margin of error." My calculator just sighed and unplugged itself.',
+      editorReply: 'Sounds like Prof. Abacus owns a low-energy calculator imported from Rival Media Land. We rounded up with confidence and patented patriots\' math.',
+      baseAmens: 589,
+    },
+    {
+      id: 'lte-3',
+      mood: 'OUTRAGED',
+      moodLabel: '🔥 FURIOUS OUTRAGE',
+      title: 'I BOLTED MY MONITOR UPSIDE DOWN AND NOW I\'M BROKE',
+      author: 'Chadwick Pennystock',
+      city: 'Hoboken, NJ',
+      body: 'To the Editor: Following Chip Upsidedown\'s brilliant financial column, I inverted my laptop screen to turn my tech losses into a soaring bull rally. My brokerage app is still red, only now my coffee is upside down too and I owe the drywall guy $600.',
+      editorReply: 'Classic rookie mistake: you inverted the screen without also chanting "BIGLY!" three times while wearing a red power tie. Not financial advice.',
+      baseAmens: 347,
+    },
+    {
+      id: 'lte-4',
+      mood: 'COVFEFE',
+      moodLabel: '☕ 2:14 AM COVFEFE TIP',
+      title: 'MY TOASTER JUST TYPED "COVFEFE" AT 2:14 AM',
+      author: 'Anonymous Night Owl',
+      city: 'Des Moines, IA',
+      body: 'Dear Desk: Exactly as your overnight correspondents warned, I woke up at 2:14 AM to find my smart toaster flashing the word "COVFEFE" beside a half-burnt bagel. Should I unplug it, call Congress, or nominate it for Deputy Press Secretary?',
+      editorReply: 'Do NOT unplug the toaster. It is now a senior unnamed source for our morning briefing. Please feed it buttered sourdough until further notice.',
+      baseAmens: 726,
+    },
+    {
+      id: 'lte-5',
+      mood: 'FLATTERING',
+      moodLabel: '📈 SUSPICIOUSLY FLATTERING',
+      title: 'FINALLY, A PAPER WITH ENOUGH GOLD STARS',
+      author: 'Definitely Not John Barron',
+      city: 'Palm Beach, FL',
+      body: 'To the Editor: I read every single newspaper in the world—twice—and frankly The Tremendous Times is the greatest piece of journalism since Moses came down with the ten best bullet points. Give the publisher two more trophies immediately.',
+      editorReply: 'Thank you, totally independent stranger whose handwriting suspiciously matches the check on our payroll printer. Two trophies have been ordered.',
+      baseAmens: 298,
+    },
+    {
+      id: 'lte-6',
+      mood: 'OUTRAGED',
+      moodLabel: '🔥 FURIOUS OUTRAGE',
+      title: 'STOP SENDING 6-FOOT GOLD SCISSORS TO MY P.O. BOX',
+      author: 'Earl McGuffin',
+      city: 'Peoria, IL',
+      body: 'Dear Baroness Ribboncut: Ever since I donated $0.00 to the Platinum Yacht Tier, my mailbox has been jammed shut by ceremonial six-foot brass scissors and laminated notices claiming I now own an honorary podium. I just wanted my Costco flyer.',
+      editorReply: 'You cannot un-honor a patriot, Earl. We are dispatching Col. Winston Podium with a velvet rope to cut your Costco flyer open professionally.',
+      baseAmens: 463,
+    },
+    {
+      id: 'lte-7',
+      mood: 'CORRECTION',
+      moodLabel: '📐 DEMANDING A CORRECTION',
+      title: 'BARNABY ATE MY QUARTERLY TAX FORECAST',
+      author: 'Diane Ledger',
+      city: 'Columbus, OH',
+      body: 'To the Business Desk: Your Chief Economic Forecaster, Barnaby the Golden Retriever, predicted a "100% Squirrel-Led Recovery" last Tuesday. My neighborhood squirrels immediately hoarded my tulip bulbs and refused to pay capital gains tax.',
+      editorReply: 'Barnaby issued a formal statement consisting of two barks and a vigorous tail wag. Our legal team interprets this as "long-term bullish."',
+      baseAmens: 534,
+    },
+    {
+      id: 'lte-8',
+      mood: 'OUTRAGED',
+      moodLabel: '🔥 FURIOUS OUTRAGE',
+      title: 'YOUR 2031 SUBCOMMITTEE STILL HASN\'T PICKED A FONT',
+      author: 'Greg from Facilities',
+      city: 'Arlington, VA',
+      body: 'Dear Editors: I attended your emergency bipartisan town hall on rising grocery prices. After six hours of solemn eyebrow-furrowing, the panel voted unanimously to reconvene in 2031 to debate whether the binder cover should be eggshell or ivory.',
+      editorReply: 'Democracy takes time, Greg. We have already formed a secondary task force to study whether you used the word "ivory" in a hostile tone.',
+      baseAmens: 381,
+    },
+    {
+      id: 'lte-9',
+      mood: 'FLATTERING',
+      moodLabel: '📈 SUSPICIOUSLY FLATTERING',
+      title: 'MY PRINTED ISSUE BENCH-PRESSES 240 POUNDS',
+      author: 'Marge Kettlebell',
+      city: 'Bozeman, MT',
+      body: 'To the Editor: I printed out one edition of your 110-pound imaginary gold-embossed stationery and used it to prop up a sagging barn roof during a hailstorm. Rival broadsheets folded in five seconds. Truly magnificent paper density.',
+      editorReply: 'We never skip legibility day. Your barn is now legally classified as a branch bureau of The Tremendous Times—expect a fake medal by Friday.',
+      baseAmens: 267,
+    },
+    {
+      id: 'lte-10',
+      mood: 'WEATHER',
+      moodLabel: '☀️ WEATHER COMPLAINT',
+      title: 'I FOUND A CARDBOARD SUN IN MY DRIVEWAY',
+      author: 'Tommy Slushpile',
+      city: 'Buffalo, NY',
+      body: 'Dear Weather Desk: During yesterday\'s blizzard—which your headline called "A Historic Victory Over Cold"—a painted plywood sun fell off a delivery truck and flattened my mailbox. On the bright side, it does look cheerful.',
+      editorReply: 'You\'re welcome, Tommy! That is official Tremendous Times atmospheric infrastructure. Please angle it 15 degrees southeast to warm your porch.',
+      baseAmens: 448,
+    },
+    {
+      id: 'lte-11',
+      mood: 'CORRECTION',
+      moodLabel: '📐 DEMANDING A CORRECTION',
+      title: 'FEBRUARY 30, 1776 IS NOT ON MY WALL CALENDAR',
+      author: 'Hector Almanac',
+      city: 'Providence, RI',
+      body: 'To the Masthead: Your website proudly claims to be established on February 30, 1776. I checked three encyclopedias, two historians, and my dentist\'s free kitten calendar. February only had 29 days that year.',
+      editorReply: 'The extra day was reserved strictly for VIP subscribers who believe hard enough. Rival calendars were simply afraid of our founding energy.',
+      baseAmens: 615,
+    },
+    {
+      id: 'lte-12',
+      mood: 'COVFEFE',
+      moodLabel: '☕ 2:14 AM COVFEFE TIP',
+      title: 'SPELLCHECK FAINTED READING YOUR FRONT PAGE',
+      author: 'Valerie Proofread',
+      city: 'Seattle, WA',
+      body: 'Dear Copy Desk: After reading the words "unpresidented," "bigly," and "hamberderomics" in a single paragraph, my laptop\'s spellchecker froze, displayed a tiny white flag, and applied for early retirement in Vermont.',
+      editorReply: 'That sounds like a you-problem, Valerie. We have the best words—so tremendous they require two dictionaries and an ambulance on standby.',
+      baseAmens: 509,
+    },
+  ];
+
+  const EDITOR_AUTO_REPLIES = {
+    OUTRAGED: [
+      'Thank you for your furious letter. We have framed it in solid plastic and unanimously voted to ignore it with historic confidence.',
+      'Your outrage has been logged, rated "9.8/10 Very Passionate," and immediately forwarded to our 2031 subcommittee on mildly irritated readers.',
+      'We hear you loud and clear—and in response, we have turned the headline font up two sizes out of sheer journalistic bravery.',
+    ],
+    FLATTERING: [
+      'A truly brilliant, unbiased letter from a reader with impeccable taste. We are awarding you an honorary Trophy Vault keychain (imaginary).',
+      '104% agree! Our Editorial Board wiped away a single proud tear before quoting this letter to itself in the break room mirror.',
+      'Finally, real journalism criticism! Expect a ceremonial gold sticker to arrive at your mailbox never—or sooner, if you believe bigly enough.',
+    ],
+    WEATHER: [
+      'Stormy Clearsky reviewed your complaint, glared at the sky for 4.2 seconds, and upgraded your forecast to "Championship Breezy."',
+      'Please stop blaming our weather desk for clouds. Clouds are an unverified rumor spread by rival meteorologists without gold podiums.',
+      'We appreciate the report! Our cardboard sun helicopter has been dispatched to your ZIP code with tremendous optimism.',
+    ],
+    CORRECTION: [
+      'Correction request denied. Upon vigorous internal review of our own feelings, yesterday\'s typo has been promoted to a "Next-Generation Fact."',
+      'Veritas McSquint triple-checked your math on an upside-down napkin and concluded we are actually even MORE right than we originally thought.',
+      'Bold of you to bring "evidence" to a broadsheet fight. We have bravely added a gold star next to the sentence you disliked.',
+    ],
+    COVFEFE: [
+      'Thank you, brave whistleblower! Dr. Espresso Covfefe has moved your sighting to DEFCON-Bagel and alerted the midnight typo squad.',
+      'Do NOT make eye contact with the 2:14 AM typography until it finishes brewing. Our investigative team is already half-asleep on the case.',
+      'Confirmed by two anonymous coffee mugs and a blinking microwave: this is the biggest covfefe lead since February 30, 1776.',
+    ],
+  };
+
+  let lettersOffset = 0;
+  let userLetters = [];
+  let letterVotes = {};
+  try {
+    const savedLetters = JSON.parse(localStorage.getItem(LETTERS_STORAGE_KEY) || '[]');
+    if (Array.isArray(savedLetters)) userLetters = savedLetters.slice(0, 10);
+  } catch (_) {}
+  try {
+    const savedVotes = JSON.parse(localStorage.getItem(LETTER_VOTES_STORAGE_KEY) || '{}');
+    if (savedVotes && typeof savedVotes === 'object') letterVotes = savedVotes;
+  } catch (_) {}
+
+  function saveUserLetters() {
+    try {
+      localStorage.setItem(LETTERS_STORAGE_KEY, JSON.stringify(userLetters.slice(0, 10)));
+    } catch (_) {}
+  }
+
+  function saveLetterVotes() {
+    try {
+      localStorage.setItem(LETTER_VOTES_STORAGE_KEY, JSON.stringify(letterVotes));
+    } catch (_) {}
+  }
+
+  function getLettersDaySeed() {
+    const dk = (edition && edition.dateKey) || '';
+    const digits = dk.replace(/\D/g, '');
+    const num = Number(digits.slice(-4) || 0);
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  function makeLetterHeadline(mood, body) {
+    const clean = String(body || '')
+      .replace(/[^a-zA-Z0-9\s'-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const snippet = clean.split(' ').slice(0, 6).join(' ').toUpperCase();
+    if (snippet && snippet.length >= 10) {
+      return `${snippet}${clean.split(' ').length > 6 ? '…' : ''}`;
+    }
+    const defaults = {
+      OUTRAGED: 'CITIZEN DEMANDS ANSWERS FROM THE FRONT PAGE',
+      FLATTERING: 'TREMENDOUS PRAISE FROM A COMPLETELY REAL READER',
+      WEATHER: 'URGENT DISPATCH REGARDING SUSPICIOUS WEATHER',
+      CORRECTION: 'READER ATTEMPTS TO FACT-CHECK A JOKE',
+      COVFEFE: 'UNEXPLAINED 2:14 AM COVFEFE PHENOMENON',
+    };
+    return defaults[mood] || defaults.OUTRAGED;
+  }
+
+  function renderLetters() {
+    if (!lettersGrid) return;
+    const bank = LETTERS_TO_EDITOR_BANK;
+    const start = (getLettersDaySeed() + lettersOffset) % bank.length;
+    const curated = [];
+    for (let i = 0; i < 4; i++) {
+      curated.push(bank[(start + i) % bank.length]);
+    }
+    const combined = [...userLetters, ...curated];
+
+    lettersGrid.innerHTML = combined
+      .map((item) => {
+        const voted = Boolean(letterVotes[item.id]);
+        const voteCount = (Number(item.baseAmens) || 1) + (voted ? 1 : 0);
+        const isUser = Boolean(item.isUserSubmitted);
+        return `
+          <article class="letter-card ${isUser ? 'letter-card--user' : ''}" data-letter-id="${escapeHtml(item.id)}">
+            <div class="letter-card-head">
+              <span class="letter-mood-tag">${escapeHtml(item.moodLabel || LETTER_MOOD_LABELS[item.mood] || '✉️ READER MAIL')}</span>
+              ${isUser ? '<span class="letter-user-stamp">★ READER MAILBAG SUBMISSION</span>' : ''}
+            </div>
+            <h3 class="letter-title">${escapeHtml(item.title)}</h3>
+            <p class="letter-body">"${escapeHtml(item.body)}"</p>
+            <p class="letter-sig">— ${escapeHtml(item.author)}, <span>${escapeHtml(item.city)}</span></p>
+            <div class="letter-editor-reply">
+              <strong>EDITOR'S NOTE:</strong> ${escapeHtml(item.editorReply)}
+            </div>
+            <div class="letter-footer">
+              <button
+                type="button"
+                class="letter-amen-btn ${voted ? 'is-voted' : ''}"
+                data-letter-amen="${escapeHtml(item.id)}"
+                aria-pressed="${voted ? 'true' : 'false'}"
+              >👏 ${voted ? 'SECONDED' : 'SECOND THIS OUTRAGE'} (${voteCount})</button>
+              <div class="letter-footer-actions">
+                <button type="button" class="letter-copy-btn" data-letter-copy="${escapeHtml(item.id)}">📋 COPY</button>
+                ${
+                  isUser
+                    ? `<button type="button" class="letter-delete-btn" data-delete-letter="${escapeHtml(item.id)}" aria-label="Withdraw letter">✕ WITHDRAW</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function setLetterComposerOpen(isOpen) {
+    if (!letterComposer || !toggleLetterFormBtn) return;
+    letterComposer.hidden = !isOpen;
+    toggleLetterFormBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleLetterFormBtn.textContent = isOpen ? '✕ CLOSE MAILBOX' : '✍️ WRITE TO THE EDITOR';
+    if (isOpen && letterAuthorInput) {
+      setTimeout(() => letterAuthorInput.focus(), 40);
+    }
+  }
+
+  if (shuffleLettersBtn) {
+    shuffleLettersBtn.addEventListener('click', () => {
+      lettersOffset = (lettersOffset + 4) % LETTERS_TO_EDITOR_BANK.length;
+      renderLetters();
+      showToast('📬 FRESH BATCH OF OUTRAGED MAIL OPENED!');
+    });
+  }
+
+  if (toggleLetterFormBtn) {
+    toggleLetterFormBtn.addEventListener('click', () => {
+      const willOpen = letterComposer ? letterComposer.hidden : false;
+      setLetterComposerOpen(willOpen);
+    });
+  }
+
+  if (cancelLetterBtn) {
+    cancelLetterBtn.addEventListener('click', () => {
+      setLetterComposerOpen(false);
+    });
+  }
+
+  if (letterBodyInput && letterCharCount) {
+    letterBodyInput.addEventListener('input', () => {
+      letterCharCount.textContent = `${letterBodyInput.value.length} / 380`;
+    });
+  }
+
+  if (letterComposer) {
+    letterComposer.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const body = String(letterBodyInput ? letterBodyInput.value : '').trim();
+      if (body.length < 8) {
+        showToast('✍️ Write at least a few words of outrage first!');
+        if (letterBodyInput) letterBodyInput.focus();
+        return;
+      }
+      const author =
+        String(letterAuthorInput ? letterAuthorInput.value : '').trim() ||
+        'Concerned Citizen (Name Withheld by Lawyers)';
+      const city =
+        String(letterCityInput ? letterCityInput.value : '').trim() ||
+        'Undisclosed Bunker, USA';
+      const mood = (letterMoodSelect && letterMoodSelect.value) || 'OUTRAGED';
+      const replyPool = EDITOR_AUTO_REPLIES[mood] || EDITOR_AUTO_REPLIES.OUTRAGED;
+      const editorReply = replyPool[Math.floor(Math.random() * replyPool.length)];
+      const newLetter = {
+        id: `lte-user-${Date.now()}`,
+        mood,
+        moodLabel: LETTER_MOOD_LABELS[mood] || LETTER_MOOD_LABELS.OUTRAGED,
+        title: makeLetterHeadline(mood, body),
+        author: author.slice(0, 48),
+        city: city.slice(0, 42),
+        body: body.slice(0, 380),
+        editorReply,
+        baseAmens: 1,
+        isUserSubmitted: true,
+      };
+      userLetters = [newLetter, ...userLetters].slice(0, 10);
+      saveUserLetters();
+      letterComposer.reset();
+      if (letterCharCount) letterCharCount.textContent = '0 / 380';
+      setLetterComposerOpen(false);
+      renderLetters();
+      showToast('✉️ LETTER PRINTED! OUR EDITORIAL BOARD HAS ALREADY DISMISSED IT.');
+    });
+  }
+
+  if (lettersGrid) {
+    lettersGrid.addEventListener('click', (e) => {
+      const amenBtn = e.target.closest('[data-letter-amen]');
+      if (amenBtn) {
+        const id = amenBtn.getAttribute('data-letter-amen');
+        if (!id) return;
+        if (letterVotes[id]) {
+          delete letterVotes[id];
+        } else {
+          letterVotes[id] = true;
+          showToast('👏 YOUR OUTRAGE HAS BEEN OFFICIALLY SECONDED!');
+        }
+        saveLetterVotes();
+        renderLetters();
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete-letter]');
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute('data-delete-letter');
+        userLetters = userLetters.filter((l) => l.id !== id);
+        delete letterVotes[id];
+        saveUserLetters();
+        saveLetterVotes();
+        renderLetters();
+        showToast('🗑️ LETTER SHREDDED & SENT TO THE ARCHIVE.');
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-letter-copy]');
+      if (copyBtn) {
+        const id = copyBtn.getAttribute('data-letter-copy');
+        const found = [...userLetters, ...LETTERS_TO_EDITOR_BANK].find((l) => l.id === id);
+        if (!found) return;
+        const text = `✉️ Letter to The Tremendous Times — ${found.title}\n"${found.body}"\n— ${found.author}, ${found.city}\n\nEDITOR'S NOTE: ${found.editorReply}\nhttps://adriangy-bot.github.io/the-tremendous-times/#lettersSection`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('📋 LETTER & EDITOR\'S NOTE COPIED!'),
+            () => showToast('📋 COPY FAILED — SELECT TEXT TO COPY.')
+          );
+        } else {
+          showToast('📋 COPY UNSUPPORTED — SELECT TEXT TO COPY.');
+        }
+      }
     });
   }
 
@@ -2147,6 +2556,7 @@
   renderQuiz();
   renderClassifieds();
   renderHoroscopes();
+  renderLetters();
   renderPoll();
   generateHeadline();
   renderArchiveControls();

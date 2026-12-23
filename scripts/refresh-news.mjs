@@ -1270,7 +1270,8 @@ Return ONLY valid JSON: an object {"articles": [ ... ]} containing an array of E
       "excerpt": "2-sentence deadpan hilarious teaser for the front-page card",
       "quote": "\"Ridiculously oblivious or bitingly funny pull quote in double quotes\"",
       "facts": ["Funny hyper-specific stat #1", "Funny hyper-specific stat #2", "Funny hyper-specific stat #3"],
-      "photoQuery": "2-4 word concrete Wikimedia Commons photograph search query matching the REAL story's main visual subject (e.g. 'Dallas Cowboys stadium', 'Red Cross headquarters Washington', 'semiconductor wafer cleanroom', 'Wall Street trading floor', 'US Supreme Court building'). Concrete real-world places, buildings, or objects only — NO jokes, NO quotes, NO abstract concepts.",
+      "photoQuery": "2-4 word concrete, MODERN, LANDSCAPE-friendly Wikimedia Commons photograph search query depicting a real-world PLACE, BUILDING, LANDMARK, CITYSCAPE, INFRASTRUCTURE, OR OBJECT matching the REAL story (e.g. 'US Supreme Court exterior', 'Wall Street trading floor', 'Dallas Cowboys stadium', 'semiconductor wafer cleanroom', 'oil refinery sunset', 'federal courthouse exterior'). STRICT RULES: NEVER output a person's name (politicians/celebrities return vertical portraits), NEVER use abstract words, jokes, quotes, or historical years.",
+      "photoFallbackQuery": "Broader 2-3 word concrete modern landscape place/scene backup query for Wikimedia Commons if photoQuery is too narrow (e.g. 'United States Capitol exterior', 'stock exchange floor', 'container ship port', 'hospital exterior building'). NO person names, NO jokes.",
       "body": [
         "Paragraph 1 (starts with ALL-CAPS CITY DATELINE — hilarious deadpan lead twisting the real story, 60-80 words)",
         "Paragraph 2 (absurdly shameless official or executive quote with a specific comical prop/detail, 60-80 words)",
@@ -1465,16 +1466,21 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
         const safeByline = String(row.byline || 'John Barron, Staff Correspondent')
           .replace(/^By\s+/i, '')
           .trim();
-        const safePhotoQuery = String(row.photoQuery || '')
-          .replace(/["'“”‘’`]+/g, ' ')
-          .replace(/[^a-zA-Z0-9\s-]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim()
-          .split(' ')
-          .slice(0, 5)
-          .join(' ')
-          .slice(0, 55)
-          .trim();
+        const sanitizePhotoQuery = (raw) => {
+          const cleaned = String(raw || '')
+            .replace(/["'“”‘’`]+/g, ' ')
+            .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .split(' ')
+            .slice(0, 5)
+            .join(' ')
+            .slice(0, 55)
+            .trim();
+          return cleaned.length >= 4 ? cleaned : '';
+        };
+        const safePhotoQuery = sanitizePhotoQuery(row.photoQuery);
+        const safePhotoFallbackQuery = sanitizePhotoQuery(row.photoFallbackQuery);
         results.push({
           id: `${cat.prefix}-${idx + 1}`,
           category: cat.id,
@@ -1484,7 +1490,8 @@ async function generateCategoryArticles(cat, items, todayShort, provider, global
           date: todayShort,
           byline: safeByline,
           readTime: estimateReadTime(body),
-          photoQuery: safePhotoQuery.length >= 4 ? safePhotoQuery : '',
+          photoQuery: safePhotoQuery,
+          photoFallbackQuery: safePhotoFallbackQuery,
           image: photo.image,
           fallbackImage: photo.fallbackImage,
           imageSource: photo.imageSource,
@@ -1714,6 +1721,7 @@ async function main() {
         text: `${art.newsPeg || ''} ${art.headline || ''}`,
         category: art.category,
         aiPhotoQuery: art.photoQuery || '',
+        aiPhotoQueries: [art.photoQuery, art.photoFallbackQuery].filter(Boolean),
         rootDir: ROOT_DIR,
         dedupState
       });

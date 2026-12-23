@@ -3751,3 +3751,415 @@ html[data-theme="dark"] .tier-card.selected {
 html[data-theme="dark"] .donate-ack-row {
   color: var(--ink-body);
 }
+
+/* ==========================================================================
+   Satirical Letters to the Editor
+   ========================================================================== */
+.letters-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.letter-composer {
+  background: #fffdf6;
+  border: 2px solid var(--navy);
+  border-top: 5px solid var(--gold);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(8, 36, 92, 0.08);
+}
+
+.letter-composer[hidden] {
+  display: none;
+}
+
+.letter-composer-note {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.letter-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.letter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.letter-form-row .letter-field {
+  margin-bottom: 0;
+}
+
+.letter-field > span {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.letter-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.letter-char-count {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.letter-composer input,
+.letter-composer select,
+.letter-composer textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #c9c1a9;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  padding: 9px 11px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.letter-composer textarea {
+  resize: vertical;
+  min-height: 82px;
+  line-height: 1.5;
+}
+
+.letter-composer input:focus,
+.letter-composer select:focus,
+.letter-composer textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(8, 36, 92, 0.12);
+}
+
+.letter-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.letter-card {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf6;
+  border: 1.5px solid #d4cab0;
+  border-top: 4px solid var(--navy);
+  padding: 16px 18px 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.letter-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(8, 36, 92, 0.1);
+}
+
+.letter-card--user {
+  border-top-color: var(--gold);
+  border-color: #d6ad22;
+  background: #fffbee;
+}
+
+.letter-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.letter-mood-tag {
+  font-family: var(--font-condensed);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.letter-user-stamp {
+  font-family: var(--font-condensed);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.letter-title {
+  margin: 0 0 8px;
+  font-family: var(--font-condensed);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.letter-body {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.letter-sig {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #8f1d28;
+}
+
+.letter-sig span {
+  font-weight: 400;
+}
+
+.letter-editor-reply {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: #f2f5fb;
+  border-left: 4px solid var(--navy);
+  font-family: var(--font-serif);
+  font-size: 12.6px;
+  line-height: 1.54;
+  color: var(--ink-body);
+  flex: 1;
+}
+
+.letter-editor-reply strong {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--navy);
+  margin-right: 4px;
+}
+
+.letter-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed #d5c79e;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.letter-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.letter-amen-btn,
+.letter-copy-btn,
+.letter-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.letter-amen-btn,
+.letter-copy-btn {
+  background: #f4f6fb;
+  border: 1.5px solid #cbd5e8;
+  color: var(--navy);
+}
+
+.letter-amen-btn:hover,
+.letter-copy-btn:hover {
+  background: #e7eefb;
+  border-color: var(--navy);
+}
+
+.letter-amen-btn.is-voted {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.letter-delete-btn {
+  background: #fff2f2;
+  border: 1.5px solid #e6b8bc;
+  color: var(--crimson);
+}
+
+.letter-delete-btn:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .letter-form-row,
+  .letters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .letters-header-controls {
+    width: 100%;
+  }
+
+  .letters-header-controls .feature-action-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .letter-composer {
+    padding: 14px;
+  }
+
+  .letter-form-actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Dark Mode — Letters to the Editor */
+html[data-theme="dark"] .letter-composer,
+html[data-theme="dark"] .letter-card {
+  background: var(--paper-warm);
+  border-color: var(--border-mid);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .letter-card--user {
+  background: #17243f;
+  border-color: var(--gold);
+  border-top-color: var(--gold);
+}
+
+html[data-theme="dark"] .letter-composer-note,
+html[data-theme="dark"] .letter-body {
+  color: var(--ink-body);
+}
+
+html[data-theme="dark"] .letter-field > span {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .letter-char-count {
+  color: var(--ink-muted);
+}
+
+html[data-theme="dark"] .letter-composer input,
+html[data-theme="dark"] .letter-composer select,
+html[data-theme="dark"] .letter-composer textarea {
+  background: #0d162a;
+  border-color: var(--border-mid);
+  color: #f6f1e4;
+}
+
+html[data-theme="dark"] .letter-composer input:focus,
+html[data-theme="dark"] .letter-composer select:focus,
+html[data-theme="dark"] .letter-composer textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 196, 25, 0.2);
+}
+
+html[data-theme="dark"] .letter-mood-tag {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .letter-title {
+  color: #f6f1e4;
+}
+
+html[data-theme="dark"] .letter-sig {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .letter-editor-reply {
+  background: #16233f;
+  border-left-color: var(--gold);
+  color: var(--ink-body);
+}
+
+html[data-theme="dark"] .letter-editor-reply strong {
+  color: var(--gold);
+}
+
+html[data-theme="dark"] .letter-footer {
+  border-top-color: var(--border-mid);
+}
+
+html[data-theme="dark"] .letter-amen-btn,
+html[data-theme="dark"] .letter-copy-btn {
+  background: #16233f;
+  border-color: var(--border-mid);
+  color: #f6f1e4;
+}
+
+html[data-theme="dark"] .letter-amen-btn:hover,
+html[data-theme="dark"] .letter-copy-btn:hover {
+  background: #1f3157;
+  border-color: var(--gold);
+}
+
+html[data-theme="dark"] .letter-amen-btn.is-voted {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #08245c;
+}
+
+html[data-theme="dark"] .letter-delete-btn {
+  background: rgba(181, 26, 43, 0.2);
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .letter-delete-btn:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+

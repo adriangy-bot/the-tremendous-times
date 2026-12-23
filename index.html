@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261222i" />
+  <link rel="stylesheet" href="./styles.css?v=20261222j" />
 </head>
 <body>
   <!-- ==================== MASTHEAD ==================== -->
@@ -216,6 +216,57 @@
       </div>
     </section>
 
+    <!-- ==================== SATIRICAL LETTERS TO THE EDITOR ==================== -->
+    <section class="broadsheet-feature" id="lettersSection" aria-labelledby="lettersHeading">
+      <div class="feature-bar">
+        <div class="feature-bar-left">
+          <span class="feature-kicker">★ READER OUTRAGE &amp; UNSOLICITED PRAISE DESK ★</span>
+          <h2 class="feature-heading" id="lettersHeading">✉️ LETTERS TO THE EDITOR (IGNORED PROMPTLY)</h2>
+        </div>
+        <div class="letters-header-controls">
+          <button type="button" class="btn-secondary feature-action-btn" id="shuffleLettersBtn">📬 OPEN MORE MAIL</button>
+          <button type="button" class="btn-primary feature-action-btn" id="toggleLetterFormBtn" aria-expanded="false" aria-controls="letterComposer">✍️ WRITE TO THE EDITOR</button>
+        </div>
+      </div>
+
+      <form class="letter-composer" id="letterComposer" hidden>
+        <p class="letter-composer-note">Send your furious complaint, shameless flattery, or 2:14 AM covfefe sighting. Our Editorial Board will immediately publish it alongside a smug dismissal.</p>
+        <div class="letter-form-row">
+          <label class="letter-field">
+            <span>YOUR NAME OR ALIAS</span>
+            <input type="text" id="letterAuthorInput" maxlength="48" placeholder="e.g., Outraged Taxpayer in Ohio" />
+          </label>
+          <label class="letter-field">
+            <span>CITY, STATE</span>
+            <input type="text" id="letterCityInput" maxlength="42" placeholder="e.g., Peoria, IL" />
+          </label>
+          <label class="letter-field">
+            <span>OUTRAGE LEVEL</span>
+            <select id="letterMoodSelect">
+              <option value="OUTRAGED">🔥 Furious Outrage</option>
+              <option value="FLATTERING">📈 Suspiciously Flattering</option>
+              <option value="WEATHER">☀️ Weather Complaint</option>
+              <option value="CORRECTION">📐 Demanding a Correction</option>
+              <option value="COVFEFE">☕ 2:14 AM Covfefe Tip</option>
+            </select>
+          </label>
+        </div>
+        <label class="letter-field">
+          <span class="letter-field-head">
+            <span>YOUR LETTER TO THE EDITORIAL BOARD</span>
+            <span class="letter-char-count" id="letterCharCount">0 / 380</span>
+          </span>
+          <textarea id="letterBodyInput" rows="3" maxlength="380" required placeholder="Dear Tremendous Times, I demand to know why..."></textarea>
+        </label>
+        <div class="letter-form-actions">
+          <button type="submit" class="btn-primary">✉️ PRINT MY LETTER</button>
+          <button type="button" class="btn-secondary" id="cancelLetterBtn">CANCEL</button>
+        </div>
+      </form>
+
+      <div class="letters-grid" id="lettersGrid" aria-live="polite"></div>
+    </section>
+
     <!-- ==================== INTERACTIVE EXTRAS ==================== -->
     <section class="extras-grid" aria-label="Reader Poll and Headline Generator">
       <div class="extra-box" id="pollBox">
@@ -254,6 +305,8 @@
       </div>
       <div class="footer-links">
         <a href="./awards.html">🏆 Trophy Vault</a>
+        <span aria-hidden="true">•</span>
+        <a href="#lettersSection">✉️ Letters to the Editor</a>
         <span aria-hidden="true">•</span>
         <a href="./rss.xml" target="_blank" rel="noopener noreferrer">📡 Daily RSS Feed</a>
         <span aria-hidden="true">•</span>
@@ -507,6 +560,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./articles.js?v=20261222"></script>
-  <script src="./app.js?v=20261222g"></script>
+  <script src="./app.js?v=20261222h"></script>
 </body>
 </html>

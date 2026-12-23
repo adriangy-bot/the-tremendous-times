@@ -38,7 +38,13 @@ const UNSAFE_LICENSE_RE =
   /(NC|ND|Non-free|Fair use|Copyrighted|All rights reserved|Restricted|GFDL-only|Permission)/i;
 
 const NON_PHOTO_RE =
-  /\b(painting|oil on canvas|engraving|etching|lithograph|woodcut|watercolor|drawing|illustration|poster|stamp|postage|map of|locator map|coat of arms|flag of|logo|wordmark|seal of|signature|document|press release|page \d+|scanned|scan of|caricature|cartoon|sketch|diagram|chart|graph|screenshot|icon|emblem|medal|coin|banknote|book cover|newspaper front page|frontpage|sheet music|portrait painting|bust of|engraved|plan of|blueprint|floorplan|comic|svg|pdf|tiff)\b/i;
+  /\b(painting|oil on canvas|engraving|etching|lithograph|woodcut|watercolor|drawing|illustration|poster|stamp|postage|map of|locator map|coat of arms|flag of|logo|wordmark|seal of|signature|document|press release|page \d+|scanned|scan of|caricature|cartoon|sketch|diagram|chart|graph|screenshot|icon|emblem|medal|coin|banknote|book cover|newspaper front page|frontpage|sheet music|portrait painting|bust of|engraved|plan of|blueprint|floorplan|architectural drawing|architectural design|design for|elevation of|daguerreotype|stereograph|glass negative|halftone|wood engraving|engraved view|postcards?|comic|svg|pdf|tiff)\b/i;
+
+const VINTAGE_ARCHIVE_RE =
+  /\b(18\d{2}|19[0-5]\d|black and white|monochrome|bain news|harris & ewing|historic american buildings survey|\bhabs\b|library of congress prints)\b/i;
+
+const PORTRAIT_HEADSHOT_RE =
+  /\b(official portrait|headshot|mugshot|portrait of|close-?up portrait|speaking at podium)\b/i;
 
 const DERIVATIVE_RE =
   /\b(derivative work|cropped|retouched|colorized|edited version|adjusted|re-?upload|copy of)\b/i;
@@ -349,7 +355,7 @@ function cleanAiPhotoQuery(raw) {
   return words.join(' ').slice(0, 55).trim();
 }
 
-function buildQueriesForArticle(text, category, aiPhotoQuery = '') {
+function buildQueriesForArticle(text, category, aiPhotoQueryOrList = '') {
   const hay = String(text || '').replace(/^[^:]{3,45}\([^)]+\):\s*/i, '');
   const aiQueries = [];
   const topicQueries = [];
@@ -357,10 +363,14 @@ function buildQueriesForArticle(text, category, aiPhotoQuery = '') {
   const backupQueries = [];
   const seen = new Set();
 
-  const cleanedAi = cleanAiPhotoQuery(aiPhotoQuery);
-  if (cleanedAi) {
-    seen.add(cleanedAi);
-    aiQueries.push(cleanedAi);
+  const rawAiList = Array.isArray(aiPhotoQueryOrList) ? aiPhotoQueryOrList : [aiPhotoQueryOrList];
+  for (const rawAi of rawAiList) {
+    const cleanedAi = cleanAiPhotoQuery(rawAi);
+    if (!cleanedAi) continue;
+    if (!seen.has(cleanedAi)) {
+      seen.add(cleanedAi);
+      aiQueries.push(cleanedAi);
+    }
     const aiWords = cleanedAi.split(' ');
     if (aiWords.length >= 4) {
       const shorter = aiWords.slice(0, 3).join(' ');
@@ -433,7 +443,9 @@ async function searchWikimediaPhotos(query) {
         return [];
       }
       const data = await res.json();
-      const pages = Object.values(data?.query?.pages || {});
+      const pages = Object.values(data?.query?.pages || {}).sort(
+        (a, b) => Number(a?.index ?? 9999) - Number(b?.index ?? 9999)
+      );
       const candidates = [];
 
       for (const page of pages) {
@@ -462,6 +474,30 @@ async function searchWikimediaPhotos(query) {
         const thumbUrl = ii.thumburl || ii.url;
         if (!thumbUrl) continue;
 
+        const rankIndex = Number(page?.index || 40);
+        let qualityScore = Math.max(0, 45 - (rankIndex - 1) * 1.2);
+        if (ratio >= 1.35 && ratio <= 1.85) {
+          qualityScore += 22;
+        } else if ((ratio >= 1.2 && ratio < 1.35) || (ratio > 1.85 && ratio <= 2.1)) {
+          qualityScore += 8;
+        } else {
+          qualityScore -= 10;
+        }
+        if (w >= 1600 && h >= 900) {
+          qualityScore += 10;
+        } else if (w >= 1200) {
+          qualityScore += 5;
+        }
+        if (/\b20(1\d|2\d)\b/.test(`${title} ${categories}`)) {
+          qualityScore += 10;
+        }
+        if (VINTAGE_ARCHIVE_RE.test(`${title} ${categories}`)) {
+          qualityScore -= 38;
+        }
+        if (PORTRAIT_HEADSHOT_RE.test(checkHay)) {
+          qualityScore -= 18;
+        }
+
         const downloadUrl = thumbUrl.replace(/^https:\/\/thumb\.wikimedia\.org\//i, 'https://upload.wikimedia.org/');
         const pageUrl =
           ii.descriptionurl ||
@@ -483,9 +519,11 @@ async function searchWikimediaPhotos(query) {
           description: cleanDescription(rawDesc, title),
           width: w,
           height: h,
+          qualityScore: Number(qualityScore.toFixed(2)),
         });
       }
 
+      candidates.sort((a, b) => b.qualityScore - a.qualityScore);
       searchCache.set(query, candidates);
       await sleep(320);
       return candidates;
@@ -558,7 +596,7 @@ async function downloadPhotoLocally(candidate, photosDir) {
   return null;
 }
 
-export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity };
+export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity, searchWikimediaPhotos };
 
 /**
  * Finds and downloads a unique, visually distinct, topic-matched, copyright-safe
@@ -574,14 +612,15 @@ export { buildQueriesForArticle, isSeriesDuplicate, analyzeFileIdentity };
  *   6. backupQueries (strictly capped at max 2 uses per backup query per edition)
  *   7. relaxed safety net (exact file & stem dedup only, backup max 3/edition)
  */
-export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '', rootDir, usedFiles, dedupState }) {
+export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '', aiPhotoQueries = [], rootDir, usedFiles, dedupState }) {
   const state = dedupState || (usedFiles && usedFiles.files ? usedFiles : createPhotoDedupState());
   if (usedFiles instanceof Set) {
     for (const f of usedFiles) state.files.add(f);
   }
 
   const photosDir = path.join(rootDir, 'images', 'photos');
-  const { aiQueries, topicQueries, categoryQueries, backupQueries } = buildQueriesForArticle(text, category, aiPhotoQuery);
+  const combinedAiQueries = [...(Array.isArray(aiPhotoQueries) ? aiPhotoQueries : []), aiPhotoQuery].filter(Boolean);
+  const { aiQueries, topicQueries, categoryQueries, backupQueries } = buildQueriesForArticle(text, category, combinedAiQueries);
   const catUsedQueries = state.queriesByCategory.get(category) || new Set();
 
   const sortByFreshness = (arr) =>
