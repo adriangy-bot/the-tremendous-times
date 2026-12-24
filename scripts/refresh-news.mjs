@@ -42,6 +42,7 @@ import {
 } from './satire-pools.mjs';
 import { auditArticlePhotoMatch, createPhotoDedupState, fetchCopyrightSafePhoto, pruneUnusedPhotos } from './copyright-safe-photos.mjs';
 import { generateRssAndSitemap } from './generate-feeds.mjs';
+import { isSuitableForSatire, auditArticleContent } from './content-policy.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -622,13 +623,6 @@ async function fetchFeed(feedEntry) {
   }
 }
 
-const SENSITIVE_OR_PROMO_REGEX =
-  /\b(murder|homicide|killed|kills|killing|shooting|shot dead|massacre|fatal|fatality|dies at|dead at|death of|obituary|funeral|memorial service|mourners|cemetery|measles outbreak|suicide|overdose|rape|sexual assault|child abuse|epstein|terror attack|hostage|genocide|famine|starvation|crash kills|slaying|stabbing|casualties|anthrax|war in gaza|prisoner swap|detention|forever chemicals|toxic gas\w*|refugees? fleeing|fleeing fighting|traumatis\w*|traumatiz\w*|tortur\w*|terminally ill|hospice|airstrike|civilian casualties|school shelter|bombing victims|mass grave|child soldier|war crime|beheading|kidnapp\w*|morning edition|up first|podcast|favorite interviews|listen now|crossword|wordle|quiz)\b/i;
-
-function isSuitableForSatire(title) {
-  return !SENSITIVE_OR_PROMO_REGEX.test(title);
-}
-
 async function collectHeadlinesByCategory() {
   const usedTitles = new Set();
   const feedCache = new Map();
@@ -655,7 +649,7 @@ async function collectHeadlinesByCategory() {
     if (!OFFLINE) {
       const settled = await Promise.all(cat.feeds.map((entry) => getCachedFeed(entry)));
       for (const items of settled) {
-        const clean = items.filter((item) => isSuitableForSatire(item.title));
+        const clean = items.filter((item) => isSuitableForSatire(item.title, item.description));
         if (clean.length > 0) feedBuckets.push(clean);
       }
     }
@@ -1254,6 +1248,7 @@ COMEDY & HEADLINE RULES (FOLLOW STRICTLY):
 3. ABSURDLY SPECIFIC DETAILS: Invent funny fake statistics ("4.7 seconds of intense eyebrow-furrowing", "$19.4 million spent on a 3-word slide deck"), ridiculous fictional experts & think tanks ("Dr. Barnaby Fudge of the Institute for Confident Guessing", "Chip Upsidedown", "Brenda from Compliance"), and relatable, dryly hilarious quotes from ordinary Americans in real U.S. cities.
 4. EVERY PARAGRAPH MUST LAND A JOKE: Zero generic filler, zero repeated clichés across stories. Keep it clever, biting satire (roast powerful institutions, spin doctors, corporate jargon, politicians, and media hype — never punch down at ordinary victims).
 5. Each article MUST have 6 punchy paragraphs (~380-460 words total), an ALL-CAPS laugh-out-loud headline, a funny ALL-CAPS subheading, a snappy 2-sentence card excerpt, a hilariously oblivious pull quote, and 3 punchy "By The Numbers" stats.
+6. STRICT SAFETY RULE: NEVER make jokes about shootings, killings, murders, bombings, domestic violence, or deaths/obituaries. Keep the humor focused on absurd bureaucracy, spin doctors, politics, tech hype, corporate jargon, and everyday quirks.
 
 Real news stories to satirize:
 ${numbered}
@@ -1710,6 +1705,19 @@ async function main() {
     allArticles.push(...generated);
     totalAiArticles += aiCount;
     globalOffset += catItems.length;
+  }
+
+  const contentFlags = [];
+  for (const art of allArticles) {
+    const check = auditArticleContent(art);
+    if (!check.ok) {
+      contentFlags.push(`${art.id} (${check.reasons.join(', ')})`);
+    }
+  }
+  if (contentFlags.length > 0) {
+    console.warn(`  [content-safety] Flagged ${contentFlags.length} story/stories: ${contentFlags.join(' | ')}`);
+  } else {
+    console.log(`  Content safety check: ${allArticles.length}/${allArticles.length} stories clean (no shootings, killings, or obituaries).`);
   }
 
   let copyrightSafePhotos = 0;
