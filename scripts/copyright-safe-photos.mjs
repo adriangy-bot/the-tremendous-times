@@ -566,7 +566,7 @@ async function searchWikimediaPhotos(query) {
     format: 'json',
   });
 
-  const maxAttempts = 4;
+  const maxAttempts = 3;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const res = await fetch(`${WIKIMEDIA_API}?${params.toString()}`, {
@@ -574,7 +574,7 @@ async function searchWikimediaPhotos(query) {
         headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'application/json' },
       });
       if (res.status === 429 || res.status >= 500) {
-        const waitMs = 2500 * attempt;
+        const waitMs = 1500 * attempt;
         console.warn(`  [photos] Wikimedia HTTP ${res.status} for "${query}" (attempt ${attempt}/${maxAttempts}); waiting ${waitMs}ms...`);
         await sleep(waitMs);
         continue;
@@ -588,7 +588,7 @@ async function searchWikimediaPhotos(query) {
         const code = String(data.error.code || 'api-error');
         const transient = /too-busy|ratelimit|maxlag|timeout|readonly|internal_api_error/i.test(code);
         if (transient && attempt < maxAttempts) {
-          const waitMs = 2500 * attempt;
+          const waitMs = 1500 * attempt;
           console.warn(`  [photos] Wikimedia API error "${code}" for "${query}" (attempt ${attempt}/${maxAttempts}); waiting ${waitMs}ms...`);
           await sleep(waitMs);
           continue;
@@ -686,7 +686,7 @@ async function searchWikimediaPhotos(query) {
 
       candidates.sort((a, b) => b.qualityScore - a.qualityScore);
       searchCache.set(query, candidates);
-      await sleep(550);
+      await sleep(350);
       return candidates;
     } catch (err) {
       if (attempt < maxAttempts) {
@@ -825,11 +825,12 @@ export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '
       for (const candidate of candidates) {
         if (excluded.has(candidate.fileTitle)) continue;
         if (isSeriesDuplicate(candidate, state, category, pass.relaxed)) continue;
+        const imageCaption = `${candidate.description} — Photo by ${candidate.artist} (${candidate.license}, via Wikimedia Commons).`;
         const audit = auditArticlePhotoMatch({
           newsPeg: text,
-          photoQuery: query,
+          photoQuery: aiPhotoQuery,
           image: candidate.fileTitle,
-          imageCaption: candidate.description,
+          imageCaption,
           fileTitle: candidate.fileTitle,
         });
         if (!audit.ok) continue;
@@ -841,7 +842,6 @@ export async function fetchCopyrightSafePhoto({ text, category, aiPhotoQuery = '
         if (usedFiles instanceof Set) usedFiles.add(candidate.fileTitle);
 
         const imageSource = `Photo: ${candidate.artist} · ${candidate.license} (Wikimedia Commons)`;
-        const imageCaption = `${candidate.description} — Photo by ${candidate.artist} (${candidate.license}, via Wikimedia Commons).`;
         return {
           image: localPath,
           fallbackImage: '',
