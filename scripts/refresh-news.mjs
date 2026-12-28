@@ -643,6 +643,8 @@ async function collectHeadlinesByCategory() {
     }
   }
 
+  const reserveByCategory = {};
+
   for (const cat of CATEGORIES) {
     const feedBuckets = [];
 
@@ -656,19 +658,25 @@ async function collectHeadlinesByCategory() {
 
     // Round-robin across all outlets in this beat so no single publisher dominates
     const chosen = [];
+    const reserve = [];
+    const targetWithReserve = cat.count + 6;
     const pointers = feedBuckets.map(() => 0);
     let progressed = true;
-    while (chosen.length < cat.count && progressed) {
+    while (chosen.length + reserve.length < targetWithReserve && progressed) {
       progressed = false;
-      for (let b = 0; b < feedBuckets.length && chosen.length < cat.count; b++) {
+      for (let b = 0; b < feedBuckets.length && chosen.length + reserve.length < targetWithReserve; b++) {
         const bucket = feedBuckets[b];
         while (pointers[b] < bucket.length) {
           const item = bucket[pointers[b]++];
           const key = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
           if (!key || usedTitles.has(key)) continue;
           usedTitles.add(key);
-          chosen.push(item);
-          liveFetchedCount++;
+          if (chosen.length < cat.count) {
+            chosen.push(item);
+            liveFetchedCount++;
+          } else {
+            reserve.push(item);
+          }
           progressed = true;
           break;
         }
@@ -687,9 +695,10 @@ async function collectHeadlinesByCategory() {
     }
 
     result[cat.id] = chosen.slice(0, cat.count);
+    reserveByCategory[cat.id] = reserve;
   }
 
-  return { byCategory: result, liveFetchedCount };
+  return { byCategory: result, reserveByCategory, liveFetchedCount };
 }
 
 // ============================================================================
@@ -1177,7 +1186,7 @@ async function discoverGeminiModels() {
         .filter((name) => {
           if (!/^gemini-/i.test(name)) return false;
           if (name === CONFIGURED_GEMINI_MODEL) return true;
-          if (/(tts|image|audio|embedding|vision|robotics|computer-use|aqa|bisheng|veo|lyria|gemma)/i.test(name)) return false;
+          if (/(tts|image|audio|embedding|vision|robotics|computer-use|aqa|bisheng|veo|lyria|gemma|transcribe|nano-banana)/i.test(name)) return false;
           if (/(-pro|-omni|-carbon|-neon|-customtools|-thinking|\bexp\b)/i.test(name)) return false;
           return true;
         });
@@ -1224,6 +1233,7 @@ function extractJsonArray(rawText) {
   if (Array.isArray(parsed)) return parsed;
   if (parsed && Array.isArray(parsed.articles)) return parsed.articles;
   if (parsed && Array.isArray(parsed.stories)) return parsed.stories;
+  if (parsed && Array.isArray(parsed.results)) return parsed.results;
   throw new Error('AI response JSON did not contain an array');
 }
 
@@ -1692,7 +1702,7 @@ async function main() {
   console.log(`  Mode:     ${DRY_RUN ? 'DRY RUN (no files written)' : 'WRITE'}`);
 
   const targetTotal = CATEGORIES.reduce((sum, c) => sum + c.count, 0);
-  const { byCategory, liveFetchedCount } = await collectHeadlinesByCategory();
+  const { byCategory, reserveByCategory, liveFetchedCount } = await collectHeadlinesByCategory();
   console.log(`  Headlines collected: ${targetTotal} (${liveFetchedCount} live RSS, ${Math.max(0, targetTotal - liveFetchedCount)} fallback seeds)`);
 
   const dateSalt = Number(tzParts.day) + Number(tzParts.month) * 31;
@@ -1707,17 +1717,83 @@ async function main() {
     globalOffset += catItems.length;
   }
 
-  const contentFlags = [];
-  for (const art of allArticles) {
+  // Auto-heal any story that still fails content-safety checks using clean reserve headlines
+  const usedNewsPegTitles = new Set(
+    allArticles.map((a) =>
+      String(a.newsPeg || '')
+        .replace(/^[^:]+:\s*/, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+    )
+  );
+  const healedIds = [];
+  for (let i = 0; i < allArticles.length; i++) {
+    const art = allArticles[i];
     const check = auditArticleContent(art);
-    if (!check.ok) {
-      contentFlags.push(`${art.id} (${check.reasons.join(', ')})`);
+    if (check.ok) continue;
+    console.warn(`  [content-safety] Flagged [${art.id}] (${check.reasons.join(', ')}) — auto-healing with clean replacement...`);
+
+    const cat = CATEGORIES.find((c) => c.id === art.category) || CATEGORIES[0];
+    const pool = [
+      ...(reserveByCategory[art.category] || []),
+      ...(OFFLINE_SEEDS[art.category] || []).map((s) => ({ ...s, description: '' }))
+    ].filter((cand) => {
+      const k = String(cand.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      return k && !usedNewsPegTitles.has(k) && isSuitableForSatire(cand.title, cand.description);
+    });
+
+    let replaced = false;
+    for (const candidateItem of pool) {
+      const candKey = String(candidateItem.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      usedNewsPegTitles.add(candKey);
+
+      let replacementArt = null;
+      if (provider !== 'builtin' && !aiCircuitOpen) {
+        const { articles: aiGen, aiCount: oneAi } = await generateCategoryArticles(
+          cat,
+          [candidateItem],
+          todayShort,
+          provider,
+          i,
+          dateSalt + 17
+        );
+        if (aiGen && aiGen[0] && auditArticleContent(aiGen[0]).ok) {
+          replacementArt = aiGen[0];
+          totalAiArticles += oneAi;
+        }
+      }
+      if (!replacementArt) {
+        const builtinGen = buildLongFormBuiltin(cat, [candidateItem], todayShort, i, dateSalt + 17);
+        if (builtinGen && builtinGen[0] && auditArticleContent(builtinGen[0]).ok) {
+          replacementArt = builtinGen[0];
+        }
+      }
+      if (replacementArt) {
+        replacementArt.id = art.id;
+        replacementArt.featured = art.featured;
+        allArticles[i] = replacementArt;
+        healedIds.push(art.id);
+        console.log(`  [content-safety] Auto-healed [${art.id}] -> ${replacementArt.newsPeg}`);
+        replaced = true;
+        break;
+      }
+    }
+    if (!replaced) {
+      console.warn(`  [content-safety] Could not find clean replacement for [${art.id}]`);
     }
   }
-  if (contentFlags.length > 0) {
-    console.warn(`  [content-safety] Flagged ${contentFlags.length} story/stories: ${contentFlags.join(' | ')}`);
+
+  const remainingContentFlags = allArticles
+    .filter((art) => !auditArticleContent(art).ok)
+    .map((art) => `${art.id} (${auditArticleContent(art).reasons.join(', ')})`);
+  if (remainingContentFlags.length > 0) {
+    console.warn(`  [content-safety] Remaining flagged stories: ${remainingContentFlags.join(' | ')}`);
   } else {
-    console.log(`  Content safety check: ${allArticles.length}/${allArticles.length} stories clean (no shootings, killings, or obituaries).`);
+    console.log(
+      `  Content safety check: ${allArticles.length}/${allArticles.length} stories clean` +
+        (healedIds.length > 0 ? ` (auto-healed ${healedIds.length}: ${healedIds.join(', ')})` : ' (no shootings, killings, or obituaries).')
+    );
   }
 
   let copyrightSafePhotos = 0;
@@ -1795,7 +1871,11 @@ Return ONLY valid JSON:
 When match is false, provide a sharp 2-4 word Wikimedia Commons "betterQuery" (use the EXACT person's name if the story is specifically about a celebrity/actor/athlete like "Clint Eastwood", otherwise a concrete landmark/building/object).`;
         try {
           const verdict = await callGemini(checkPrompt);
-          const list = Array.isArray(verdict?.results) ? verdict.results : [];
+          const list = Array.isArray(verdict)
+            ? verdict
+            : Array.isArray(verdict?.results)
+              ? verdict.results
+              : [];
           for (const v of list) {
             if (v && v.match === false && v.id) {
               const art = allArticles.find((a) => a.id === v.id);
@@ -1866,7 +1946,11 @@ ${reRows}
 Return ONLY valid JSON:
 {"results":[{"id":"...","match":true,"reason":"","betterQuery":""}]}`;
         const reVerdict = await callGemini(reCheckPrompt);
-        const reList = Array.isArray(reVerdict?.results) ? reVerdict.results : [];
+        const reList = Array.isArray(reVerdict)
+          ? reVerdict
+          : Array.isArray(reVerdict?.results)
+            ? reVerdict.results
+            : [];
         for (const v of reList) {
           if (v && v.match === false && v.id) {
             const art = allArticles.find((a) => a.id === v.id);
