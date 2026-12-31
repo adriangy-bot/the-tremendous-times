@@ -1,5 +1,14 @@
 [
   {
+    "dateKey": "2026-12-31",
+    "dateLabel": "THURSDAY, DECEMBER 31, 2026",
+    "dateShort": "DEC 31, 2026",
+    "generatedAt": "2026-12-31T06:58:07.989Z",
+    "totalArticles": 42,
+    "leadHeadline": "TRUMP PROMISES TO PERSONALLY HAND-PAINT CUBA WITH BRIGHT PASTEL SHADES AND BAN BREADLINES IN 12 MINUTES",
+    "file": "./editions/2026-12-31.json"
+  },
+  {
     "dateKey": "2026-12-30",
     "dateLabel": "WEDNESDAY, DECEMBER 30, 2026",
     "dateShort": "DEC 30, 2026",
