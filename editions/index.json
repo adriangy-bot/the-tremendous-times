@@ -1,5 +1,14 @@
 [
   {
+    "dateKey": "2027-01-01",
+    "dateLabel": "FRIDAY, JANUARY 1, 2027",
+    "dateShort": "JAN 1, 2027",
+    "generatedAt": "2027-01-01T07:23:13.166Z",
+    "totalArticles": 42,
+    "leadHeadline": "FEDERAL PANEL APPROVES PLAN TO BUILD 18-HOLE GOLF COURSE DIRECTLY INSIDE DISTRICT COURTROOM",
+    "file": "./editions/2027-01-01.json"
+  },
+  {
     "dateKey": "2026-12-31",
     "dateLabel": "THURSDAY, DECEMBER 31, 2026",
     "dateShort": "DEC 31, 2026",
