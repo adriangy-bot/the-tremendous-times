@@ -1,5 +1,14 @@
 [
   {
+    "dateKey": "2027-01-02",
+    "dateLabel": "SATURDAY, JANUARY 2, 2027",
+    "dateShort": "JAN 2, 2027",
+    "generatedAt": "2027-01-02T06:53:15.595Z",
+    "totalArticles": 42,
+    "leadHeadline": "TRUMP ANNOUNCES GLORIOUS NEW MAXIMUM EMBARGO ON CUBAN CIGARS, SUNSHINE, AND SEAFOOD TOWERING FORTY FEET TALL",
+    "file": "./editions/2027-01-02.json"
+  },
+  {
     "dateKey": "2027-01-01",
     "dateLabel": "FRIDAY, JANUARY 1, 2027",
     "dateShort": "JAN 1, 2027",
